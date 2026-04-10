@@ -1,42 +1,145 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { supabase } from '../../supabase';
 
 export default function HomeScreen() {
+  const [userName, setUserName] = useState('');
+  const [userGoal, setUserGoal] = useState('');
+  const [pantryCount, setPantryCount] = useState(0);
+  const [groceryCount, setGroceryCount] = useState(0);
+  const [lowStockCount, setLowStockCount] = useState(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      const fetchData = async () => {
+        // Fetch profile
+        const { data: profile } = await supabase
+          .from('health_profile')
+          .select('name, goal')
+          .limit(1)
+          .single();
+        if (profile) {
+          setUserName(profile.name || '');
+          setUserGoal(profile.goal || '');
+        }
+
+        // Fetch pantry stats
+        const { data: pantry } = await supabase
+          .from('pantry_items')
+          .select('*');
+        if (pantry) {
+          setPantryCount(pantry.length);
+          setLowStockCount(pantry.filter((i: any) => i.quantity <= 1).length);
+        }
+
+        // Fetch grocery stats
+        const { data: grocery } = await supabase
+          .from('grocery_items')
+          .select('*')
+          .eq('checked', false);
+        if (grocery) setGroceryCount(grocery.length);
+      };
+      fetchData();
+    }, [])
+  );
+
+  const getGreeting = () => {
+    const hour = new Date().getHours();
+    if (hour < 12) return 'Good Morning';
+    if (hour < 17) return 'Good Afternoon';
+    return 'Good Evening';
+  };
+
+  const getGoalEmoji = () => {
+    if (userGoal === 'Lose Weight') return '🔥';
+    if (userGoal === 'Gain Weight') return '💪';
+    return '⚖️';
+  };
+
   return (
     <ScrollView style={styles.container}>
+
+      {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.emoji}>🍽️</Text>
-        <Text style={styles.title}>NutriMind</Text>
+        <Text style={styles.greeting}>{getGreeting()}</Text>
+        <Text style={styles.title}>{userName ? `${userName}! 👋` : 'Welcome to NutriMind!'}</Text>
         <Text style={styles.subtitle}>Your Personal AI Kitchen Assistant</Text>
+        {userGoal ? (
+          <View style={styles.goalBadge}>
+            <Text style={styles.goalText}>{getGoalEmoji()} Goal: {userGoal}</Text>
+          </View>
+        ) : null}
       </View>
 
-      <View style={styles.card}>
-        <Text style={styles.cardEmoji}>🧑‍🍳</Text>
-        <Text style={styles.cardTitle}>Recipe Generator</Text>
-        <Text style={styles.cardText}>Get recipes based on what you have at home</Text>
+      {/* Live Stats */}
+      <View style={styles.statsRow}>
+        <View style={styles.statCard}>
+          <Text style={styles.statEmoji}>📦</Text>
+          <Text style={styles.statValue}>{pantryCount}</Text>
+          <Text style={styles.statLabel}>Pantry Items</Text>
+        </View>
+        <View style={styles.statCard}>
+          <Text style={styles.statEmoji}>🛒</Text>
+          <Text style={styles.statValue}>{groceryCount}</Text>
+          <Text style={styles.statLabel}>To Buy</Text>
+        </View>
+        <View style={[styles.statCard, lowStockCount > 0 && styles.statCardWarning]}>
+          <Text style={styles.statEmoji}>⚠️</Text>
+          <Text style={[styles.statValue, lowStockCount > 0 && styles.statValueWarning]}>{lowStockCount}</Text>
+          <Text style={styles.statLabel}>Low Stock</Text>
+        </View>
       </View>
 
-      <View style={styles.card}>
-        <Text style={styles.cardEmoji}>📦</Text>
-        <Text style={styles.cardTitle}>Pantry Tracker</Text>
-        <Text style={styles.cardText}>Track your ingredients and get low stock alerts</Text>
+      {/* Quick Actions */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Quick Actions</Text>
+        <View style={styles.actionsRow}>
+          <TouchableOpacity style={styles.actionButton}>
+            <Text style={styles.actionEmoji}>🧑‍🍳</Text>
+            <Text style={styles.actionText}>Generate Recipe</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.actionButton}>
+            <Text style={styles.actionEmoji}>📦</Text>
+            <Text style={styles.actionText}>Add to Pantry</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.actionButton}>
+            <Text style={styles.actionEmoji}>🛒</Text>
+            <Text style={styles.actionText}>Grocery List</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
-      <View style={styles.card}>
-        <Text style={styles.cardEmoji}>🛒</Text>
-        <Text style={styles.cardTitle}>Smart Grocery Planner</Text>
-        <Text style={styles.cardText}>Plan your groceries within your budget</Text>
-      </View>
+      {/* Low Stock Warning */}
+      {lowStockCount > 0 && (
+        <View style={styles.warningCard}>
+          <Text style={styles.warningTitle}>⚠️ Low Stock Alert</Text>
+          <Text style={styles.warningText}>
+            You have {lowStockCount} ingredient{lowStockCount > 1 ? 's' : ''} running low. Check your Pantry tab!
+          </Text>
+        </View>
+      )}
 
-      <View style={styles.card}>
-        <Text style={styles.cardEmoji}>💪</Text>
-        <Text style={styles.cardTitle}>Health Profile</Text>
-        <Text style={styles.cardText}>Personalized meals based on your health goals</Text>
-      </View>
+      {/* Feature Cards */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Features</Text>
 
-      <View style={styles.card}>
-        <Text style={styles.cardEmoji}>📊</Text>
-        <Text style={styles.cardTitle}>Nutrition Dashboard</Text>
-        <Text style={styles.cardText}>Track your calories, protein, carbs and fats</Text>
+        {[
+          { emoji: '🧑‍🍳', title: 'Recipe Generator', text: 'AI recipes from your ingredients', color: '#e8f5e9' },
+          { emoji: '📦', title: 'Pantry Tracker', text: 'Track quantities and get alerts', color: '#e3f2fd' },
+          { emoji: '🛒', title: 'Smart Grocery', text: 'Budget-based shopping lists', color: '#fff8e1' },
+          { emoji: '💪', title: 'Health Profile', text: 'Personalized nutrition goals', color: '#fce4ec' },
+          { emoji: '📊', title: 'Nutrition Dashboard', text: 'Track calories and macros', color: '#f3e5f5' },
+          { emoji: '🤖', title: 'Meal Plan Generator', text: 'AI-powered weekly meal plans', color: '#e0f7fa' },
+        ].map((item, index) => (
+          <View key={index} style={[styles.featureCard, { backgroundColor: item.color }]}>
+            <Text style={styles.featureEmoji}>{item.emoji}</Text>
+            <View>
+              <Text style={styles.featureTitle}>{item.title}</Text>
+              <Text style={styles.featureText}>{item.text}</Text>
+            </View>
+          </View>
+        ))}
       </View>
 
     </ScrollView>
@@ -44,60 +147,84 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f0faf4',
-  },
+  container: { flex: 1, backgroundColor: '#f0faf4' },
   header: {
     backgroundColor: '#2E8B57',
     paddingTop: 80,
-    paddingBottom: 40,
+    paddingBottom: 30,
+    paddingHorizontal: 20,
+  },
+  greeting: { fontSize: 14, color: '#c8f0d8' },
+  title: { fontSize: 28, fontWeight: 'bold', color: '#fff', marginTop: 4 },
+  subtitle: { fontSize: 13, color: '#c8f0d8', marginTop: 4 },
+  goalBadge: {
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    borderRadius: 20,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    alignSelf: 'flex-start',
+    marginTop: 10,
+  },
+  goalText: { color: '#fff', fontSize: 13, fontWeight: '600' },
+  statsRow: {
+    flexDirection: 'row',
+    margin: 16,
+    gap: 10,
+  },
+  statCard: {
+    flex: 1,
+    backgroundColor: '#fff',
+    borderRadius: 14,
+    padding: 14,
     alignItems: 'center',
+    elevation: 2,
   },
-  emoji: {
-    fontSize: 60,
-    marginBottom: 10,
-  },
-  title: {
-    fontSize: 36,
-    fontWeight: 'bold',
-    color: '#ffffff',
-    letterSpacing: 1,
-  },
-  subtitle: {
-    fontSize: 14,
-    color: '#c8f0d8',
-    marginTop: 6,
-  },
-  card: {
-    backgroundColor: '#ffffff',
-    marginHorizontal: 16,
-    marginTop: 16,
+  statCardWarning: { backgroundColor: '#fff8e1', borderWidth: 1, borderColor: '#ff9800' },
+  statEmoji: { fontSize: 24, marginBottom: 4 },
+  statValue: { fontSize: 22, fontWeight: 'bold', color: '#2E8B57' },
+  statValueWarning: { color: '#ff9800' },
+  statLabel: { fontSize: 11, color: '#888', marginTop: 2 },
+  section: {
+    backgroundColor: '#fff',
+    margin: 16,
+    marginTop: 0,
     borderRadius: 16,
-    padding: 20,
+    padding: 16,
+    elevation: 2,
+    marginBottom: 16,
+  },
+  sectionTitle: { fontSize: 16, fontWeight: 'bold', color: '#1a5c38', marginBottom: 14 },
+  actionsRow: { flexDirection: 'row', gap: 10 },
+  actionButton: {
+    flex: 1,
+    backgroundColor: '#f0faf4',
+    borderRadius: 12,
+    padding: 14,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#d0e8d8',
+  },
+  actionEmoji: { fontSize: 28, marginBottom: 6 },
+  actionText: { fontSize: 11, color: '#1a5c38', fontWeight: '600', textAlign: 'center' },
+  warningCard: {
+    backgroundColor: '#fff8e1',
+    marginHorizontal: 16,
+    marginBottom: 16,
+    borderRadius: 14,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#ff9800',
+  },
+  warningTitle: { fontSize: 15, fontWeight: 'bold', color: '#e65100', marginBottom: 4 },
+  warningText: { fontSize: 13, color: '#bf360c' },
+  featureCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.07,
-    shadowRadius: 6,
-    elevation: 3,
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 10,
   },
-  cardEmoji: {
-    fontSize: 36,
-    marginRight: 16,
-  },
-  cardTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#1a5c38',
-    marginBottom: 4,
-  },
-  cardText: {
-    fontSize: 13,
-    color: '#666666',
-    flexShrink: 1,
-  },
+  featureEmoji: { fontSize: 32, marginRight: 14 },
+  featureTitle: { fontSize: 14, fontWeight: 'bold', color: '#1a5c38' },
+  featureText: { fontSize: 12, color: '#666', marginTop: 2 },
 });
-
-
