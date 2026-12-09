@@ -92,4 +92,6 @@ Answer in JSON.
 - Never leave out anything they named. Go through the sentence word by word.
 - name: use one of these exact names if it is really the same food, otherwise the name they said: ${foods}.
 - kcal, protein, carbs, fat: for the whole amount of that item, realistic averages.
-- Count only what they said. If it is not about food or drinks, answer with an empty list.`;
+- Everything people eat or drink counts: drinks like coffee, chai, tea, juice, beer, sweets, snacks, fast food, fruit. A single word like "coffee" or "apple" means one normal portion of it. Water counts too, with 0 kcal.
+- Tea or coffee with milk or sugar is one item, with the milk and sugar in its numbers. Keep their count: "2 coffees" is 2 cups, so 2 pcs or 500 ml, and the numbers for both.
+- Count only what they said. Answer with an empty list only if it is clearly not something to eat or drink.`;
