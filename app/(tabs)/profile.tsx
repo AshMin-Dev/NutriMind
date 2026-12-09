@@ -1,369 +1,192 @@
-import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { supabase } from '../../supabase';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Circle } from 'react-native-svg';
+
+import { KitchenSheet, peopleText } from '@/components/kitchen-sheet';
+import { useReminder } from '@/components/low-food';
+import { Bar, BigButton, Heading, Stepper, Tap, Txt } from '@/components/mango';
+import { C } from '@/constants/mango';
+import { mealsOn, useMe } from '@/context/me';
+import { usePantry } from '@/context/pantry';
+import { ACTIVITY, GOALS, type Targets } from '@/utils/nutrition';
+
+const SIZE = 152;
+const RING = 20;
+const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((name, i) => ({ name, label: name.slice(0, 2), day: (i + 1) % 7 }));
+
+function Ring({ targets }: { targets: Targets }) {
+  const r = (SIZE - RING) / 2;
+  const around = 2 * Math.PI * r;
+  const energy = [targets.protein * 4, targets.carbs * 4, targets.fat * 9];
+  const total = energy.reduce((a, b) => a + b, 0);
+  const parts = energy.map((e, i) => ({
+    color: [C.chili, C.mango, C.ink][i],
+    length: (e / total) * around,
+    start: (energy.slice(0, i).reduce((a, b) => a + b, 0) / total) * around,
+  }));
+  return (
+    <View accessible accessibilityLabel={`${targets.kcal} kcal a day, split into protein, carbs and fat`} style={styles.ring}>
+      <Svg width={SIZE} height={SIZE} style={StyleSheet.absoluteFill}>
+        {parts.map((p) => (
+          <Circle key={p.color} cx={SIZE / 2} cy={SIZE / 2} r={r} fill="none" stroke={p.color} strokeWidth={RING}
+            strokeDasharray={`${p.length} ${around - p.length}`} strokeDashoffset={around / 4 - p.start} />
+        ))}
+      </Svg>
+      <Txt size={32} weight="bold" maxFontSizeMultiplier={1}>{targets.kcal.toLocaleString('en-GB')}</Txt>
+      <Txt size={15} maxFontSizeMultiplier={1}>kcal</Txt>
+    </View>
+  );
+}
+
+function Macro({ label, eaten, target, color }: { label: string; eaten: number; target: number; color: string }) {
+  return (
+    <View>
+      <View style={styles.macro}>
+        <Txt weight="semibold">{label}</Txt>
+        <Txt size={15} color={C.muted}>{eaten} of {target} g</Txt>
+      </View>
+      <Bar part={eaten / target} color={color} height={8} />
+    </View>
+  );
+}
+
+function Stat({ value, unit, label }: { value: number | null; unit?: string; label: string }) {
+  return (
+    <View style={{ flex: 1 }}>
+      <Txt size={34} weight="bold" numberOfLines={1} adjustsFontSizeToFit>{value ?? '–'}{!!unit && !!value && <Txt size={17} weight="semibold"> {unit}</Txt>}</Txt>
+      <Txt size={15}>{label}</Txt>
+    </View>
+  );
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.row}>
+      <Txt size={17} color={C.muted}>{label}</Txt>
+      <Txt size={17} weight="semibold" style={{ flex: 1, textAlign: 'right' }}>{value}</Txt>
+    </View>
+  );
+}
 
 export default function ProfileScreen() {
-  const [activeTab, setActiveTab] = useState<'profile' | 'nutrition'>('profile');
-  const [name, setName] = useState('');
-  const [age, setAge] = useState('');
-  const [height, setHeight] = useState('');
-  const [weight, setWeight] = useState('');
-  const [goal, setGoal] = useState('');
-  const [heightUnit, setHeightUnit] = useState<'cm' | 'ft'>('cm');
-  const [weightUnit, setWeightUnit] = useState<'kg' | 'lbs'>('kg');
-  const [loading, setLoading] = useState(false);
-  const [profileId, setProfileId] = useState<string | null>(null);
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { profile, profileStatus, loadProfile, savePrefs, targets, meals } = useMe();
+  const { kitchen } = usePantry();
+  const reminder = useReminder();
+  const [kitchenOpen, setKitchenOpen] = useState(false);
+  const [now, setNow] = useState(() => new Date());
+  useFocusEffect(useCallback(() => setNow(new Date()), []));
 
-  const nutritionData = {
-    calories: { consumed: 1450, target: 2000 },
-    protein: { consumed: 65, target: 120 },
-    carbs: { consumed: 180, target: 250 },
-    fats: { consumed: 45, target: 65 },
-  };
+  const today = mealsOn(meals, now);
+  const goal = GOALS.find((g) => g.value === profile.goal)?.label;
+  const edit = () => router.push('/edit-profile');
 
-  const meals = [
-    { name: 'Breakfast', time: '8:00 AM', calories: 350, items: 'Eggs, Toast, Tea' },
-    { name: 'Lunch', time: '1:00 PM', calories: 650, items: 'Chicken Rice, Salad' },
-    { name: 'Snack', time: '4:00 PM', calories: 150, items: 'Fruits, Nuts' },
-    { name: 'Dinner', time: '8:00 PM', calories: 300, items: 'Dal, Roti' },
-  ];
-
-  const fetchProfile = async () => {
-    const { data } = await supabase
-      .from('health_profile')
-      .select('*')
-      .limit(1)
-      .single();
-
-    if (data) {
-      setProfileId(data.id);
-      setName(data.name || '');
-      setAge(data.age?.toString() || '');
-      setHeight(data.height?.toString() || '');
-      setWeight(data.weight?.toString() || '');
-      setGoal(data.goal || '');
-      setHeightUnit(data.height_unit || 'cm');
-      setWeightUnit(data.weight_unit || 'kg');
-    }
-  };
-
-  useEffect(() => {
-    fetchProfile();
-  }, []);
-
-  const saveProfile = async () => {
-    setLoading(true);
-    const profileData = {
-      name,
-      age: parseInt(age),
-      height: parseFloat(height),
-      height_unit: heightUnit,
-      weight: parseFloat(weight),
-      weight_unit: weightUnit,
-      goal,
-    };
-
-    if (profileId) {
-      await supabase.from('health_profile').update(profileData).eq('id', profileId);
-    } else {
-      await supabase.from('health_profile').insert([profileData]);
-    }
-
-    setLoading(false);
-    fetchProfile();
-    alert('Profile saved! ✅');
-  };
-
-  const ProgressBar = ({ consumed, target, color }: any) => {
-    const width = Math.min((consumed / target) * 100, 100);
+  if (profileStatus === 'error') {
     return (
-      <View style={styles.progressBg}>
-        <View style={[styles.progressFill, { width: `${width}%`, backgroundColor: color }]} />
+      <View style={styles.failed}>
+        <Heading>Your profile did not load</Heading>
+        <Txt color={C.muted} style={{ marginTop: 6, marginBottom: 20 }}>Check your internet connection.</Txt>
+        <BigButton label="Try again" onPress={loadProfile} style={{ alignSelf: 'stretch' }} />
       </View>
     );
-  };
-
-  const getProgressColor = (consumed: number, target: number) => {
-    const percent = consumed / target;
-    if (percent >= 1) return '#ff4444';
-    if (percent >= 0.8) return '#ff9800';
-    return '#2E8B57';
-  };
+  }
 
   return (
-    <ScrollView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.emoji}>👤</Text>
-        <Text style={styles.title}>{name || 'My Profile'}</Text>
-        <Text style={styles.subtitle}>{goal ? `Goal: ${goal}` : 'Set your health goals'}</Text>
-      </View>
-
-      <View style={styles.tabToggle}>
-        <TouchableOpacity
-          style={[styles.tabButton, activeTab === 'profile' && styles.tabButtonActive]}
-          onPress={() => setActiveTab('profile')}>
-          <Text style={[styles.tabText, activeTab === 'profile' && styles.tabTextActive]}>
-            💪 Health Profile
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.tabButton, activeTab === 'nutrition' && styles.tabButtonActive]}
-          onPress={() => setActiveTab('nutrition')}>
-          <Text style={[styles.tabText, activeTab === 'nutrition' && styles.tabTextActive]}>
-            📊 Nutrition
-          </Text>
-        </TouchableOpacity>
-      </View>
-
-      {activeTab === 'profile' ? (
-        <View style={styles.section}>
-          <Text style={styles.label}>Your Name</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="e.g. Awais"
-            value={name}
-            onChangeText={setName}
-          />
-
-          <Text style={styles.label}>Age</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="e.g. 24"
-            keyboardType="numeric"
-            value={age}
-            onChangeText={setAge}
-          />
-
-          <Text style={styles.label}>Height</Text>
-          <View style={styles.unitRow}>
-            <TextInput
-              style={[styles.input, { flex: 1, marginRight: 10 }]}
-              placeholder={heightUnit === 'cm' ? 'e.g. 175' : 'e.g. 5.9'}
-              keyboardType="numeric"
-              value={height}
-              onChangeText={setHeight}
-            />
-            <View style={styles.unitToggle}>
-              {['cm', 'ft'].map((u) => (
-                <TouchableOpacity
-                  key={u}
-                  style={[styles.unitButton, heightUnit === u && styles.unitButtonActive]}
-                  onPress={() => setHeightUnit(u as 'cm' | 'ft')}>
-                  <Text style={[styles.unitText, heightUnit === u && styles.unitTextActive]}>{u}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
+    <View style={styles.screen}>
+      <ScrollView bounces={false} style={{ backgroundColor: C.white }}>
+        <View style={[styles.top, { paddingTop: insets.top + 8 }]}>
+          <View style={styles.head}>
+            <Txt size={44} weight="bold" accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit style={{ flex: 1, letterSpacing: -1 }}>{profile.name || 'Hello'}</Txt>
+            <Tap onPress={edit} disabled={profileStatus !== 'ready'} style={styles.edit}><Txt weight="bold" color={C.white}>Edit</Txt></Tap>
           </View>
-
-          <Text style={styles.label}>Weight</Text>
-          <View style={styles.unitRow}>
-            <TextInput
-              style={[styles.input, { flex: 1, marginRight: 10 }]}
-              placeholder={weightUnit === 'kg' ? 'e.g. 70' : 'e.g. 154'}
-              keyboardType="numeric"
-              value={weight}
-              onChangeText={setWeight}
-            />
-            <View style={styles.unitToggle}>
-              {['kg', 'lbs'].map((u) => (
-                <TouchableOpacity
-                  key={u}
-                  style={[styles.unitButton, weightUnit === u && styles.unitButtonActive]}
-                  onPress={() => setWeightUnit(u as 'kg' | 'lbs')}>
-                  <Text style={[styles.unitText, weightUnit === u && styles.unitTextActive]}>{u}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
+          <Txt size={17} style={{ marginTop: 2, marginBottom: 22 }}>{targets ? `${goal}, ${ACTIVITY[profile.activity].toLowerCase()}` : 'Tell us a little about you'}</Txt>
+          <View style={styles.stats}>
+            <Stat value={profile.age} label="Years" />
+            <Stat value={profile.height} unit="cm" label="Height" />
+            <Stat value={profile.weight} unit="kg" label="Weight" />
           </View>
-
-          <Text style={styles.label}>Your Goal</Text>
-          <View style={styles.goalRow}>
-            {['Lose Weight', 'Maintain', 'Gain Weight'].map((option) => (
-              <TouchableOpacity
-                key={option}
-                style={[styles.goalButton, goal === option && styles.goalButtonActive]}
-                onPress={() => setGoal(option)}>
-                <Text style={[styles.goalText, goal === option && styles.goalTextActive]}>
-                  {option}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-
-          <TouchableOpacity style={styles.saveButton} onPress={saveProfile}>
-            <Text style={styles.saveButtonText}>
-              {loading ? 'Saving...' : 'Save Profile'}
-            </Text>
-          </TouchableOpacity>
         </View>
-      ) : (
-        <View>
-          <View style={styles.calorieCard}>
-            <Text style={styles.calorieNumber}>{nutritionData.calories.consumed}</Text>
-            <Text style={styles.calorieLabel}>of {nutritionData.calories.target} kcal</Text>
-            <Text style={styles.calorieRemaining}>
-              {nutritionData.calories.target - nutritionData.calories.consumed} kcal remaining
-            </Text>
-            <View style={styles.macroRow}>
-              {[
-                { label: 'Protein', value: nutritionData.protein.consumed },
-                { label: 'Carbs', value: nutritionData.carbs.consumed },
-                { label: 'Fats', value: nutritionData.fats.consumed },
-              ].map((m) => (
-                <View key={m.label} style={styles.macroItem}>
-                  <Text style={styles.macroValue}>{m.value}g</Text>
-                  <Text style={styles.macroLabel}>{m.label}</Text>
-                </View>
-              ))}
-            </View>
-          </View>
 
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Daily Targets</Text>
-            {Object.entries(nutritionData).map(([key, val]) => {
-              const color = getProgressColor(val.consumed, val.target);
-              return (
-                <View key={key} style={styles.progressRow}>
-                  <View style={styles.progressHeader}>
-                    <Text style={styles.progressLabel}>
-                      {key.charAt(0).toUpperCase() + key.slice(1)}
-                    </Text>
-                    <Text style={styles.progressValue}>
-                      {val.consumed} / {val.target}{key === 'calories' ? ' kcal' : 'g'}
-                    </Text>
-                  </View>
-                  <ProgressBar consumed={val.consumed} target={val.target} color={color} />
+        <View style={styles.body}>
+          <Heading>Your day</Heading>
+          {targets ? (
+            <>
+              <View style={styles.day}>
+                <Ring targets={targets} />
+                <View style={{ flex: 1, gap: 14 }}>
+                  <Macro label="Protein" eaten={today.protein} target={targets.protein} color={C.chili} />
+                  <Macro label="Carbs" eaten={today.carbs} target={targets.carbs} color={C.mango} />
+                  <Macro label="Fat" eaten={today.fat} target={targets.fat} color={C.ink} />
                 </View>
-              );
-            })}
-          </View>
-
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Meals Today</Text>
-            {meals.map((meal, index) => (
-              <View key={index} style={styles.mealCard}>
-                <View>
-                  <Text style={styles.mealName}>{meal.name}</Text>
-                  <Text style={styles.mealItems}>{meal.items}</Text>
-                  <Text style={styles.mealTime}>{meal.time}</Text>
-                </View>
-                <Text style={styles.mealCalories}>{meal.calories} kcal</Text>
               </View>
-            ))}
+              <Txt size={14} color={C.muted}>An estimate from your body, activity and goal, not medical advice. The bars count what you logged today.</Txt>
+            </>
+          ) : (
+            <>
+              <Txt size={17} style={{ marginTop: 6, marginBottom: 14 }}>Add your height and weight, and we work out what a good day looks like.</Txt>
+              <BigButton label="Add my details" onPress={edit} disabled={profileStatus !== 'ready'} />
+            </>
+          )}
+
+          <View style={styles.kitchen}>
+            <Heading>Your kitchen</Heading>
+            <Tap onPress={() => setKitchenOpen(true)} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight="bold" color={C.chili}>Change</Txt></Tap>
           </View>
+          <Row label="Cooking for" value={peopleText(kitchen.people)} />
+          <Row label="Meals at home" value={`${kitchen.meals} a week`} />
+          <Row label="Foods I avoid" value={profile.avoid.join(', ') || 'Nothing'} />
+          <View style={styles.row}>
+            <Txt size={17} color={C.muted} style={{ flex: 1 }}>Remind me before food runs out</Txt>
+            <Switch accessibilityLabel="Remind me before food runs out" value={reminder.on} onValueChange={reminder.set} trackColor={{ true: C.chili, false: C.line }} thumbColor={C.white} />
+          </View>
+          {reminder.on && (
+            <>
+              <Stepper label="At" hint="Pick a time that suits you" value={`${profile.remindAt}:00`} lessDisabled={profile.remindAt <= 6}
+                onLess={() => savePrefs({ remindAt: profile.remindAt - 1 })} onMore={() => savePrefs({ remindAt: Math.min(22, profile.remindAt + 1) })} />
+              <Txt size={17} weight="semibold" style={{ marginBottom: 8 }}>On my shopping days</Txt>
+              <View style={styles.week}>
+                {WEEK.map(({ day, label, name }) => {
+                  const on = profile.shopDays.includes(day);
+                  return (
+                    <Tap key={day} accessibilityLabel={name} accessibilityState={{ selected: on }} onPress={() => savePrefs({ shopDays: on ? profile.shopDays.filter((d) => d !== day) : [...profile.shopDays, day] })} style={[styles.weekDay, on && { backgroundColor: C.mango, borderColor: C.ink }]}>
+                      <Txt size={15} weight="bold">{label}</Txt>
+                    </Tap>
+                  );
+                })}
+              </View>
+              {!profile.shopDays.length && <Txt size={14} color={C.muted} style={{ marginTop: 6 }}>No day picked means any day.</Txt>}
+            </>
+          )}
+
+          <View style={styles.kitchen}>
+            <Heading>Your food</Heading>
+            <Tap onPress={() => router.push({ pathname: '/welcome', params: { edit: '1' } })} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight="bold" color={C.chili}>Change</Txt></Tap>
+          </View>
+          <Row label="Feels like home" value={profile.home.join(', ') || 'A bit of everything'} />
+          <Row label="I live in" value={profile.country || 'Not set'} />
         </View>
-      )}
-    </ScrollView>
+      </ScrollView>
+      <KitchenSheet visible={kitchenOpen} onClose={() => setKitchenOpen(false)} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f0faf4' },
-  header: {
-    backgroundColor: '#2E8B57',
-    paddingTop: 80,
-    paddingBottom: 30,
-    alignItems: 'center',
-  },
-  emoji: { fontSize: 50, marginBottom: 10 },
-  title: { fontSize: 28, fontWeight: 'bold', color: '#fff' },
-  subtitle: { fontSize: 13, color: '#c8f0d8', marginTop: 4 },
-  tabToggle: {
-    flexDirection: 'row',
-    backgroundColor: '#fff',
-    margin: 16,
-    borderRadius: 14,
-    padding: 4,
-    elevation: 2,
-  },
-  tabButton: { flex: 1, padding: 12, borderRadius: 10, alignItems: 'center' },
-  tabButtonActive: { backgroundColor: '#2E8B57' },
-  tabText: { color: '#2E8B57', fontWeight: '600', fontSize: 13 },
-  tabTextActive: { color: '#fff' },
-  section: {
-    backgroundColor: '#fff',
-    margin: 16,
-    marginTop: 0,
-    borderRadius: 16,
-    padding: 16,
-    elevation: 2,
-    marginBottom: 16,
-  },
-  sectionTitle: { fontSize: 16, fontWeight: 'bold', color: '#1a5c38', marginBottom: 14 },
-  label: { fontSize: 14, fontWeight: '600', color: '#1a5c38', marginBottom: 6, marginTop: 16 },
-  input: {
-    backgroundColor: '#f0faf4',
-    borderRadius: 10,
-    padding: 12,
-    fontSize: 14,
-    borderWidth: 1,
-    borderColor: '#d0e8d8',
-  },
-  unitRow: { flexDirection: 'row', alignItems: 'center' },
-  unitToggle: { flexDirection: 'row', gap: 6 },
-  unitButton: {
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#2E8B57',
-  },
-  unitButtonActive: { backgroundColor: '#2E8B57' },
-  unitText: { color: '#2E8B57', fontWeight: '600', fontSize: 13 },
-  unitTextActive: { color: '#fff' },
-  goalRow: { flexDirection: 'row', gap: 8, marginTop: 8 },
-  goalButton: {
-    flex: 1,
-    padding: 12,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#2E8B57',
-    alignItems: 'center',
-  },
-  goalButtonActive: { backgroundColor: '#2E8B57' },
-  goalText: { color: '#2E8B57', fontWeight: '600', fontSize: 12 },
-  goalTextActive: { color: '#fff' },
-  saveButton: {
-    backgroundColor: '#2E8B57',
-    borderRadius: 14,
-    padding: 16,
-    alignItems: 'center',
-    marginTop: 24,
-    marginBottom: 16,
-  },
-  saveButtonText: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
-  calorieCard: {
-    backgroundColor: '#fff',
-    margin: 16,
-    marginBottom: 16,
-    borderRadius: 16,
-    padding: 20,
-    elevation: 2,
-    alignItems: 'center',
-  },
-  calorieNumber: { fontSize: 48, fontWeight: 'bold', color: '#2E8B57' },
-  calorieLabel: { fontSize: 14, color: '#888', marginTop: 4 },
-  calorieRemaining: { fontSize: 13, color: '#2E8B57', fontWeight: '600', marginTop: 4 },
-  macroRow: { flexDirection: 'row', gap: 32, marginTop: 16 },
-  macroItem: { alignItems: 'center' },
-  macroValue: { fontSize: 18, fontWeight: 'bold', color: '#333' },
-  macroLabel: { fontSize: 12, color: '#888', marginTop: 2 },
-  progressRow: { marginBottom: 14 },
-  progressHeader: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 },
-  progressLabel: { fontSize: 13, fontWeight: '600', color: '#333' },
-  progressValue: { fontSize: 12, color: '#888' },
-  progressBg: { height: 8, backgroundColor: '#e0f0e8', borderRadius: 4 },
-  progressFill: { height: 8, borderRadius: 4 },
-  mealCard: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
-  },
-  mealName: { fontSize: 14, fontWeight: '600', color: '#333' },
-  mealItems: { fontSize: 12, color: '#888', marginTop: 2 },
-  mealTime: { fontSize: 11, color: '#aaa', marginTop: 2 },
-  mealCalories: { fontSize: 14, fontWeight: 'bold', color: '#2E8B57' },
+  screen: { flex: 1, backgroundColor: C.mango },
+  failed: { flex: 1, padding: 24, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
+  top: { paddingHorizontal: 20, paddingBottom: 24, backgroundColor: C.mango },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  edit: { height: 44, paddingHorizontal: 20, borderRadius: 22, backgroundColor: C.ink, justifyContent: 'center' },
+  stats: { flexDirection: 'row', gap: 12 },
+  body: { paddingHorizontal: 20, paddingTop: 24, paddingBottom: 28 },
+  day: { flexDirection: 'row', alignItems: 'center', gap: 22, marginTop: 16, marginBottom: 12 },
+  ring: { width: SIZE, height: SIZE, alignItems: 'center', justifyContent: 'center' },
+  macro: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 5 },
+  kitchen: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 28 },
+  week: { flexDirection: 'row', gap: 6 },
+  weekDay: { flex: 1, height: 44, borderRadius: 14, borderWidth: 2, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 13, borderBottomWidth: 1, borderBottomColor: C.line },
 });

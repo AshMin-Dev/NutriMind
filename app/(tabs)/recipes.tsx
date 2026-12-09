@@ -1,318 +1,158 @@
-import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { supabase } from '../../supabase';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
+import { ActivityIndicator, FlatList, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-export default function RecipesScreen() {
-  const [ingredients, setIngredients] = useState('');
-  const [selectedCuisine, setSelectedCuisine] = useState('Pakistani');
-  const [servings, setServings] = useState('2');
-  const [recipe, setRecipe] = useState<any>(null);
-  const [loading, setLoading] = useState(false);
-  const [selectedPantry, setSelectedPantry] = useState<string[]>([]);
-  const [mode, setMode] = useState<'manual' | 'pantry'>('manual');
-  const [pantryItems, setPantryItems] = useState<string[]>([]);
+import { DishCard } from '@/components/dish-card';
+import { BigButton, Chip, Heading, Icon, Plate, Tap, Txt } from '@/components/mango';
+import { C, F } from '@/constants/mango';
+import { useCook } from '@/context/cook';
+import { useMe } from '@/context/me';
+import { usePantry } from '@/context/pantry';
+import { ASIAN, CUISINES, cuisineImage, cuisineOf } from '@/data/cuisines';
+import { fits, searchDishes } from '@/utils/dishes';
+import { dishOption, freshIdeas, ideaOption, linkTo, type Option } from '@/utils/options';
 
-  const cuisines = ['Pakistani', 'Italian', 'Chinese', 'Arabic', 'Indian', 'Continental'];
-  const servingOptions = ['1', '2', '3', '4', '5+'];
+const FOR_YOU = 'For you';
 
-  const GROQ_API_KEY = process.env.EXPO_PUBLIC_GROQ_KEY;
-useFocusEffect(
-    useCallback(() => {
-      const fetchPantry = async () => {
-        const { data } = await supabase
-          .from('pantry_items')
-          .select('name')
-          .order('created_at', { ascending: false });
-        if (data) setPantryItems(data.map((item: any) => item.name));
-      };
-      fetchPantry();
-    }, [])
-  );
+/** Takes cards from each pile in turn, so the feed stays mixed. */
+function mix(...piles: Option[][]): Option[] {
+  const all: Option[] = [];
+  for (let i = 0; piles.some((p) => i < p.length); i++) for (const pile of piles) if (pile[i]) all.push(pile[i]);
+  return all;
+}
 
-  const togglePantryItem = (item: string) => {
-    setSelectedPantry(prev =>
-      prev.includes(item) ? prev.filter(i => i !== item) : [...prev, item]
-    );
-  };
+export default function CookScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { entries, kitchen, refresh, status } = usePantry();
+  const { dishes, profile, profileStatus } = useMe();
+  const { feed, feedReady, loadingKey, failedKey, loadIdeas } = useCook();
+  const [query, setQuery] = useState('');
+  const [cuisine, setCuisine] = useState(FOR_YOU);
+  const [sub, setSub] = useState('');
+  const [homeOnly, setHomeOnly] = useState(false);
 
-  const parseRecipe = (text: string) => {
-    const lines = text.split('\n').filter(l => l.trim());
-    const result: any = { raw: text, sections: [] };
-    let currentSection: any = null;
+  useFocusEffect(useCallback(() => { refresh(); }, [refresh]));
 
-    for (const line of lines) {
-      if (line.startsWith('**') && line.endsWith('**')) {
-        if (currentSection) result.sections.push(currentSection);
-        currentSection = { title: line.replace(/\*/g, ''), items: [] };
-      } else if (line.startsWith('##') || line.startsWith('#')) {
-        if (currentSection) result.sections.push(currentSection);
-        currentSection = { title: line.replace(/#/g, '').trim(), items: [] };
-      } else if (currentSection) {
-        currentSection.items.push(line.replace(/^[-*•]\s*/, '').trim());
-      } else {
-        result.sections.push({ title: '', items: [line] });
-      }
-    }
-    if (currentSection) result.sections.push(currentSection);
-    return result;
-  };
+  const near = cuisineOf(profile.country);
+  const strip = [...new Set([FOR_YOU, ...profile.home, ...(near ? [near] : []), 'Asian', ...CUISINES.filter((c) => !c.asian).map((c) => c.name)])];
+  const picked = strip.includes(cuisine) ? cuisine : FOR_YOU;
+  const forYou = picked === FOR_YOU;
+  const kinds = forYou ? profile.home : picked !== 'Asian' ? [picked] : sub ? [sub] : [...ASIAN].sort((a, b) => Number(profile.home.includes(b)) - Number(profile.home.includes(a)));
+  const key = forYou ? `For you: ${profile.home.join(', ')}` : sub || picked;
+  const ideas = feed[key];
+  const wish = query.trim();
 
-  const generateRecipe = async () => {
-    const finalIngredients = mode === 'pantry'
-      ? selectedPantry.join(', ')
-      : ingredients;
+  // The first ideas for a kitchen come on their own, once a day. More only when asked for.
+  const ready = feedReady && status === 'ready' && profileStatus !== 'loading' && profile.started;
+  useEffect(() => {
+    if (ready && !ideas && !loadingKey && failedKey !== key) loadIdeas(key, kinds);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- kinds belongs to key
+  }, [ready, ideas, loadingKey, failedKey, key, loadIdeas]);
 
-    if (!finalIngredients) return;
-    setLoading(true);
-    setRecipe(null);
+  const toOption = (d: Parameters<typeof dishOption>[0]) => dishOption(d, kitchen.people, entries);
+  const best = (a: Option, b: Option) => b.have / b.all - a.have / a.all;
 
-    try {
-      const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer GROQ_API_KEY"
-        },
-        body: JSON.stringify({
-          model: "llama-3.1-8b-instant",
-          messages: [{
-            role: "user",
-            content: `Create a ${selectedCuisine} recipe for ${servings} person(s) using: ${finalIngredients}.
+  const allowed = dishes.filter((d) => fits(d, profile.avoid));
+  const mine = (e: { cuisine: string }) => kinds.includes(e.cuisine);
+  let cards: Option[];
+  if (wish) {
+    cards = searchDishes(allowed, wish).map(toOption).sort(best);
+  } else {
+    const own = allowed.filter(mine).map(toOption).sort(best);
+    const fresh = freshIdeas(ideas ?? [], dishes, profile).map((i) => ideaOption(i, entries)).sort(best);
+    cards = forYou ? mix(own, fresh, allowed.filter((d) => !mine(d)).map(toOption).sort(best)) : mix(own, fresh);
+  }
+  if (homeOnly) cards = cards.filter((c) => c.have >= c.all);
 
-Format EXACTLY like this with these headers:
-## Dish Name
-[name here]
-
-## Cooking Time
-[time here]
-
-## Ingredients
-- ingredient 1
-- ingredient 2
-
-## Steps
-1. step one
-2. step two
-
-## Nutrition (per serving)
-- Calories: 
-- Protein: 
-- Carbs: 
-- Fats: `
-          }],
-          temperature: 0.7
-        })
-      });
-
-      const data = await response.json();
-      const text = data?.choices?.[0]?.message?.content || "No recipe generated.";
-      setRecipe(parseRecipe(text));
-    } catch (error) {
-      setRecipe({ raw: 'Error: ' + JSON.stringify(error), sections: [] });
-    }
-
-    setLoading(false);
+  const make = () => {
+    if (wish) router.push({ pathname: '/ideas', params: { wish } });
+    else router.push({ pathname: '/make', params: { cuisine: forYou ? profile.home[0] ?? '' : sub || picked } });
   };
 
   return (
-    <ScrollView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.emoji}>🧑‍🍳</Text>
-        <Text style={styles.title}>Recipe Generator</Text>
-        <Text style={styles.subtitle}>Tell us what you have, we'll cook it up!</Text>
-      </View>
-
-      <View style={styles.section}>
-
-        <View style={styles.modeToggle}>
-          <TouchableOpacity
-            style={[styles.modeButton, mode === 'manual' && styles.modeButtonActive]}
-            onPress={() => setMode('manual')}>
-            <Text style={[styles.modeText, mode === 'manual' && styles.modeTextActive]}>✏️ Manual</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[styles.modeButton, mode === 'pantry' && styles.modeButtonActive]}
-            onPress={() => setMode('pantry')}>
-            <Text style={[styles.modeText, mode === 'pantry' && styles.modeTextActive]}>📦 From Pantry</Text>
-          </TouchableOpacity>
-        </View>
-
-        <Text style={styles.label}>Cuisine</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <View style={styles.chipRow}>
-            {cuisines.map((c) => (
-              <TouchableOpacity
-                key={c}
-                style={[styles.chip, selectedCuisine === c && styles.chipActive]}
-                onPress={() => setSelectedCuisine(c)}>
-                <Text style={[styles.chipText, selectedCuisine === c && styles.chipTextActive]}>{c}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </ScrollView>
-
-        <Text style={styles.label}>Servings</Text>
-        <View style={styles.chipRow}>
-          {servingOptions.map((s) => (
-            <TouchableOpacity
-              key={s}
-              style={[styles.chip, servings === s && styles.chipActive]}
-              onPress={() => setServings(s)}>
-              <Text style={[styles.chipText, servings === s && styles.chipTextActive]}>{s} 👤</Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-
-        {mode === 'manual' ? (
+    <View style={styles.screen}>
+      <FlatList
+        data={cards}
+        keyExtractor={(c) => c.id}
+        renderItem={({ item, index }) => <DishCard option={item} index={index} onPress={() => router.push(linkTo(item))} />}
+        initialNumToRender={3}
+        windowSize={5}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: 90 }}
+        ListHeaderComponent={(
           <>
-            <Text style={styles.label}>Your Ingredients</Text>
-            <TextInput
-              style={styles.input}
-              placeholder="e.g. rice, chicken, onion, tomato"
-              value={ingredients}
-              onChangeText={setIngredients}
-              multiline
-              numberOfLines={3}
-            />
-          </>
-        ) : (
-          <>
-            <Text style={styles.label}>Select from Pantry</Text>
-            {pantryItems.length === 0 ? (
-              <Text style={styles.emptyText}>No items in pantry yet — add some in the Pantry tab first!</Text>
-            ) : (
-              <View style={styles.pantryGrid}>
-                {pantryItems.map((item) => (
-                  <TouchableOpacity
-                    key={item}
-                    style={[styles.pantryChip, selectedPantry.includes(item) && styles.pantryChipActive]}
-                    onPress={() => togglePantryItem(item)}>
-                    <Text style={[styles.pantryChipText, selectedPantry.includes(item) && styles.pantryChipTextActive]}>
-                      {selectedPantry.includes(item) ? '✓ ' : ''}{item}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
+            <View style={{ paddingHorizontal: 20 }}>
+              <Txt size={40} weight="bold" accessibilityRole="header" style={styles.title}>Cook</Txt>
+              <View style={styles.field}>
+                <Icon name="search" size={22} color={C.chili} width={2.3} />
+                <TextInput accessibilityLabel="Search dishes" placeholder="What do you feel like eating?" placeholderTextColor={C.muted} autoCorrect={false} returnKeyType="search" clearButtonMode="while-editing" maxLength={60} value={query} onChangeText={setQuery} style={styles.input} />
               </View>
+            </View>
+            {!wish && (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 16 }} contentContainerStyle={styles.strip}>
+                {strip.map((name) => {
+                  const on = name === picked;
+                  return (
+                    <Tap key={name} accessibilityState={{ selected: on }} onPress={() => { setCuisine(name); setSub(''); }} style={styles.kitchen}>
+                      <Plate food={{ name, image: name === FOR_YOU ? profile.home.map(cuisineImage).find(Boolean) ?? cuisineImage('Italian') : cuisineImage(name) }} size={72} selected={on} />
+                      <Txt size={14} weight={on ? 'bold' : 'medium'} numberOfLines={1}>{name}</Txt>
+                    </Tap>
+                  );
+                })}
+              </ScrollView>
+            )}
+            <View style={styles.head}>
+              <View style={{ flex: 1 }}>
+                <Heading>{wish ? 'Found' : sub || picked}</Heading>
+                {forYou && !wish && (
+                  <Tap hitSlop={8} onPress={() => router.push({ pathname: '/welcome', params: { edit: '1' } })}>
+                    <Txt size={15} color={C.muted} numberOfLines={1} style={{ textDecorationLine: 'underline' }}>{profile.home.length ? `Mostly ${profile.home[0]}${profile.home.length > 1 ? ` +${profile.home.length - 1}` : ''}` : 'A bit of everything'}</Txt>
+                  </Tap>
+                )}
+              </View>
+              <Tap accessibilityState={{ selected: homeOnly }} onPress={() => setHomeOnly(!homeOnly)} style={[styles.filter, homeOnly && { backgroundColor: C.ink }]}>
+                <Txt weight="bold" color={homeOnly ? C.white : C.ink}>With what I have</Txt>
+              </Tap>
+            </View>
+            {picked === 'Asian' && !wish && (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>
+                {['All', ...ASIAN].map((name) => <Chip key={name} label={name} on={name === (sub || 'All')} onPress={() => setSub(name === 'All' ? '' : name)} />)}
+              </ScrollView>
             )}
           </>
         )}
-
-        <TouchableOpacity
-          style={[styles.generateButton, loading && { opacity: 0.7 }]}
-          onPress={generateRecipe}
-          disabled={loading}>
-          <Text style={styles.generateButtonText}>
-            {loading ? '⏳ Generating...' : '✨ Generate Recipe'}
-          </Text>
-        </TouchableOpacity>
-      </View>
-
-      {recipe && (
-        <View style={styles.recipeCard}>
-          <Text style={styles.recipeTitle}>🍽️ Your Recipe</Text>
-          {recipe.sections.map((section: any, index: number) => (
-            <View key={index} style={styles.recipeSection}>
-              {section.title ? (
-                <Text style={styles.sectionHeader}>{section.title}</Text>
-              ) : null}
-              {section.items.map((item: string, i: number) => (
-                <Text key={i} style={styles.sectionItem}>
-                  {section.title === 'Steps' ? `${i + 1}. ${item}` : `• ${item}`}
-                </Text>
-              ))}
-            </View>
-          ))}
-        </View>
-      )}
-    </ScrollView>
+        ListEmptyComponent={loadingKey === key && !wish ? undefined : (
+          <Txt size={17} color={C.muted} style={styles.none}>{wish ? 'We don’t have that yet, but the chef has ideas.' : homeOnly ? 'Nothing fits your kitchen right now.' : 'No dishes here yet.'}</Txt>
+        )}
+        ListFooterComponent={wish ? undefined : (
+          <View style={{ paddingHorizontal: 20, paddingTop: 4 }}>
+            {loadingKey === key
+              ? <View style={styles.loading}><ActivityIndicator color={C.chili} /><Txt weight="semibold">Finding more {forYou ? 'dishes for you' : `${sub || picked} dishes`}…</Txt></View>
+              : <BigButton tone="plain" label={failedKey === key ? 'Could not load ideas, try again' : 'Show me more ideas'} disabled={!!loadingKey || !ready} onPress={() => loadIdeas(key, kinds)} />}
+          </View>
+        )}
+      />
+      <Tap onPress={make} style={styles.make}>
+        <Icon name="pot" size={24} color={C.white} width={2.2} />
+        <Txt size={19} weight="bold" color={C.white} numberOfLines={1} style={{ flexShrink: 1 }}>{wish ? `Ask the chef for “${wish}”` : forYou ? 'Make me something' : `Make me something ${sub || picked}`}</Txt>
+      </Tap>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f0faf4' },
-  header: {
-    backgroundColor: '#2E8B57',
-    paddingTop: 80,
-    paddingBottom: 30,
-    alignItems: 'center',
-  },
-  emoji: { fontSize: 50, marginBottom: 10 },
-  title: { fontSize: 28, fontWeight: 'bold', color: '#fff' },
-  subtitle: { fontSize: 13, color: '#c8f0d8', marginTop: 4 },
-  section: {
-    backgroundColor: '#fff',
-    margin: 16,
-    borderRadius: 16,
-    padding: 16,
-    elevation: 2,
-  },
-  modeToggle: {
-    flexDirection: 'row',
-    backgroundColor: '#f0faf4',
-    borderRadius: 12,
-    padding: 4,
-    marginBottom: 16,
-  },
-  modeButton: { flex: 1, padding: 10, borderRadius: 10, alignItems: 'center' },
-  modeButtonActive: { backgroundColor: '#2E8B57' },
-  modeText: { color: '#2E8B57', fontWeight: '600', fontSize: 13 },
-  modeTextActive: { color: '#fff' },
-  label: { fontSize: 14, fontWeight: '600', color: '#1a5c38', marginBottom: 10, marginTop: 14 },
-  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 4 },
-  chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20, borderWidth: 1, borderColor: '#2E8B57' },
-  chipActive: { backgroundColor: '#2E8B57' },
-  chipText: { color: '#2E8B57', fontWeight: '600', fontSize: 12 },
-  chipTextActive: { color: '#fff' },
-  input: {
-    backgroundColor: '#f0faf4',
-    borderRadius: 10,
-    padding: 12,
-    fontSize: 14,
-    borderWidth: 1,
-    borderColor: '#d0e8d8',
-    marginBottom: 10,
-    textAlignVertical: 'top',
-  },
-  pantryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 10 },
-  pantryChip: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#2E8B57',
-    backgroundColor: '#f0faf4',
-  },
-  pantryChipActive: { backgroundColor: '#2E8B57' },
-  pantryChipText: { color: '#2E8B57', fontSize: 13, fontWeight: '500' },
-  pantryChipTextActive: { color: '#fff' },
-  emptyText: { color: '#888', fontSize: 13, textAlign: 'center', marginVertical: 10 },
-  generateButton: {
-    backgroundColor: '#2E8B57',
-    borderRadius: 12,
-    padding: 16,
-    alignItems: 'center',
-    marginTop: 12,
-  },
-  generateButtonText: { color: '#fff', fontWeight: 'bold', fontSize: 15 },
-  recipeCard: {
-    backgroundColor: '#fff',
-    margin: 16,
-    borderRadius: 16,
-    padding: 20,
-    elevation: 2,
-    marginBottom: 40,
-  },
-  recipeTitle: { fontSize: 18, fontWeight: 'bold', color: '#1a5c38', marginBottom: 16 },
-  recipeSection: { marginBottom: 14 },
-  sectionHeader: {
-    fontSize: 15,
-    fontWeight: 'bold',
-    color: '#2E8B57',
-    marginBottom: 6,
-    borderBottomWidth: 1,
-    borderBottomColor: '#e0f0e8',
-    paddingBottom: 4,
-  },
-  sectionItem: { fontSize: 13, color: '#444', lineHeight: 22, marginBottom: 2 },
+  screen: { flex: 1, backgroundColor: C.white },
+  title: { letterSpacing: -0.8, marginBottom: 16 },
+  field: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 54, paddingHorizontal: 16, borderRadius: 18, backgroundColor: C.soft },
+  input: { flex: 1, height: 54, fontFamily: F.medium, fontSize: 18, color: C.ink },
+  strip: { paddingHorizontal: 16, gap: 6 },
+  kitchen: { minWidth: 82, alignItems: 'center', gap: 6 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 46, marginTop: 18, marginBottom: 12, paddingHorizontal: 20 },
+  filter: { height: 44, paddingHorizontal: 16, borderRadius: 22, backgroundColor: C.soft, justifyContent: 'center' },
+  none: { marginVertical: 20, marginHorizontal: 20, textAlign: 'center' },
+  loading: { flexDirection: 'row', gap: 10, minHeight: 56, alignItems: 'center', justifyContent: 'center' },
+  make: { position: 'absolute', left: 20, right: 20, bottom: 12, minHeight: 60, paddingHorizontal: 16, flexDirection: 'row', gap: 10, alignItems: 'center', justifyContent: 'center', borderRadius: 20, backgroundColor: C.chili, boxShadow: '0px 0px 0px 6px #FFFFFF' },
 });

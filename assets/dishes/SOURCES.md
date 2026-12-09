@@ -1,0 +1,92 @@
+# Dish photos
+
+The photos in this first list are from Unsplash, under the Unsplash licence (https://unsplash.com/license): free to use in apps, no credit needed. Downloaded on 2026-12-08 and cropped.
+
+- biryani.webp: https://images.unsplash.com/photo-1716550781939-beb7d7247aae
+- curry.webp: https://images.unsplash.com/photo-1764304733301-3a9f335f0c67
+- karahi.webp: https://images.unsplash.com/photo-1631292784640-2b24be784d5d
+- daal.webp: https://images.unsplash.com/photo-1736680056444-02b10f16a245
+- chana.webp: https://images.unsplash.com/photo-1736680056470-948527554276
+- cholechawal.webp: https://images.unsplash.com/photo-1680359873815-f5300586dd8d
+- omelette.webp: https://images.unsplash.com/photo-1668283653825-37b80f055b05
+- paratha.webp: https://images.unsplash.com/photo-1708783741187-ff1d081d87da
+- bananaoats.webp: https://images.unsplash.com/photo-1715098841757-0e9690ec12d6
+- shakshuka.webp: https://images.unsplash.com/photo-1582492710145-d723e0a219f8
+- spaghetti.webp: https://images.unsplash.com/photo-1784649667262-fd1bb54c384f
+- vegrice.webp: https://images.unsplash.com/photo-1664717698774-84f62382613b
+- tacos.webp: https://images.unsplash.com/photo-1551504734-5ee1c4a1479b
+- padthai.webp: https://images.unsplash.com/photo-1652957705092-b2f8d357c8a2
+- ramen.webp: https://images.unsplash.com/photo-1637024696628-02cb19cc1829
+- greeksalad.webp: https://images.unsplash.com/photo-1657195721656-8254f104f289
+- chowmein.webp: https://images.unsplash.com/photo-1615750856719-9b7f225e9273
+- schnitzel.webp: https://images.unsplash.com/photo-1599921841143-819065a55cc6
+- pizza.webp: https://images.unsplash.com/photo-1627626775846-122b778965ae
+- pancakes.webp: https://images.unsplash.com/photo-1614128867650-4d971a244a0a
+- bratwurst.webp: https://images.unsplash.com/photo-1745827223757-c98bc93108d2
+- potatosoup.webp: https://images.unsplash.com/photo-1642463002619-f6e168821c56
+
+## Wikimedia Commons
+
+These photos need a credit, which the recipe page shows. They were cropped and made smaller.
+
+- whitekarahi.webp: Miansari66, CC0, https://commons.wikimedia.org/wiki/File:Chicken_White_Karahi.JPG
+- keema.webp: Cabeza2000, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Keema_Matar_(a_dish_from_India).jpg
+- aloogosht.webp: Miansari66, CC0, https://commons.wikimedia.org/wiki/File:Aaloo_Gosht.JPG
+- alooparatha.webp: Marajozkee, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Aloor_paratha.jpg
+- butterchicken.webp: stu_spivack, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Chicken_makhani.jpg
+- tikkamasala.webp: Michael Hays, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Chicken_tikka_masala.jpg
+- aloomatar.webp: Zeel Patel, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Aloo_Matar.JPG
+- rajma.webp: Shreya151994, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Rajma_Chawal_by_Rama_Bhave.jpg
+- dalmakhani.webp: Miansari66, CC0, https://commons.wikimedia.org/wiki/File:Dal_Makhani..JPG
+- eggcurry.webp: https://onlybestrecipes.com/egg-curry-recipeegg-curry-recipe, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Spicy_Anda_Curry.jpg
+- khichdi.webp: Rajeeb Dutta, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%E0%A6%96%E0%A6%BF%E0%A6%9A%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF_(Khichuri)-MA18.jpg
+- kungpao.webp: Steven G. Johnson, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Kung-pao-shanghai.jpg
+- sweetsour.webp: vagueonthehow from Tadcaster, York, England, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Sweet_and_Sour_Chicken_(28825811693).jpg
+- mapotofu.webp: pelican from Tokyo, Japan, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Mapo_Tofu_(8840681150).jpg
+- tomatoegg.webp: Suginami, CC0, https://commons.wikimedia.org/wiki/File:%E3%83%88%E3%83%9E%E3%83%88%E3%81%AE%E5%8D%B5%E7%82%92%E3%82%81.jpg
+- beefbroccoli.webp: Joy, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Beef_and_broccoli_stir_fry.jpg
+- tomyum.webp: Andy Li, CC0, https://commons.wikimedia.org/wiki/File:Tom_Yum_Goong_Noodle_Soup_-_Nok_Nok_Kitchen_at_The_Cow_2024-03-28.jpg
+- padkrapow.webp: Asturio Cantabrio, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Siam_Garden_Phat_kaphrao_ac.jpg
+- massaman.webp: Vee Satayamas, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Massaman_curry,_Bang_Kapi,_Bangkok.jpg
+- greencurry.webp: Takeaway, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_and_roti.jpg
+- katsucurry.webp: ノボホショコロトソ, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Jumbo_katsu_curry_rice_01.jpg
+- oyakodon.webp: Ocdp, CC0, https://commons.wikimedia.org/wiki/File:Oyakodon_003.jpg
+- gyudon.webp: Ocdp, CC0, https://commons.wikimedia.org/wiki/File:Gyuu-don_001.jpg
+- yakisoba.webp: Quercus acuta, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Yakisoba_-_01.jpg
+- misosoup.webp: Ocdp, CC0, https://commons.wikimedia.org/wiki/File:Miso_Soup_001.jpg
+- bolognese.webp: Triplec85, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese_von_Unico_Tauberbischofsheim.jpg
+- carbonara.webp: Tamorlan, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Spaghetti_alla_Carbonara_(Madrid).JPG
+- aglioolio.webp: Bairuilong, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_e_olio_KB.jpg
+- pesto.webp: Marco Del Torchio 95, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Pasta_al_pesto_fatto_in_casa.jpg
+- risotto.webp: spurekar, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Mushroom_and_Leek_Risotto_(49535206656).jpg
+- gnocchi.webp: Davide Zambelli, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Gnocchi_alla_sorrentina.jpg
+- caprese.webp: Rainer Zenz, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Caprese-1.jpg
+- minestrone.webp: HaJunkiyada, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Homemade_minestrone_soup.jpg
+- kaesespaetzle.webp: Takeaway, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2015_0718_K%C3%A4sesp%C3%A4tzle_S%C3%B6lden.jpg
+- frikadellen.webp: Jacek Halicki, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2023_Kotlety_mielone.jpg
+- bratkartoffeln.webp: Marshall Astor from San Pedro, California, USA, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Flickr_lifeontheedge_3672951574--Home_fried_potatoes.jpg
+- kartoffelsalat.webp: jules, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Potato_salad_3.jpg
+- linsensuppe.webp: Abraham, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:20221217_lentil_soup_Katowice_Panewniki.jpg
+- gulasch.webp: Valeva1010, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Hungarian_Goulash_Recipe.png
+- reibekuchen.webp: Martin van Baal, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Reibekuchen_mit_Apfelmus.jpg
+- flammkuchen.webp: Lulu Durand, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Tarte_flamb%C3%A9e_alsacienne_514471722.jpg
+- souvlaki.webp: Miyagawa, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Souvlaki_in_Athens.JPG
+- gemista.webp: Photo and cooking: Badseed, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Gemista.jpg
+- chilicarne.webp: Carstor, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Bowl_of_chili.jpg
+- quesadilla.webp: Daderot, CC0, https://commons.wikimedia.org/wiki/File:Chicken_quesadilla_-_Massachusetts.jpg
+- burrito.webp: Levi bernardo, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Burrito_chihuahuense_de_chile_verde.jpg
+- falafel.webp: やましこ, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Falafel_(49728839526).jpg
+- hummus.webp: Paul Goyette, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Hummus_from_The_Nile.jpg
+- fattoush.webp: Miansari66, CC0, https://commons.wikimedia.org/wiki/File:Fattoush_1.JPG
+- kofta.webp: Daderot, CC0, https://commons.wikimedia.org/wiki/File:Kafta_shish_kebab_and_grilled_vegetables_on_salad_-_Cambridge,_MA.jpg
+- koshari.webp: Dina Said, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg
+- shawarma.webp: Andy Li, CC0, https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg
+- burger.webp: Renee Comet (photographer), Public domain, https://commons.wikimedia.org/wiki/File:Cheeseburger.jpg
+- macncheese.webp: Stuart Spivack from Cleveland, Ohio, USA, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Flickr_stuart_spivack_173603796--Macaroni_and_cheese.jpg
+- friedchicken.webp: T.Tseng, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Fried_chicken_(25163375255).jpg
+- chicknoodle.webp: Eli Hodapp from Naperville, United States, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Chicken_noodle_soup_(cropped).jpg
+- grilledcheese.webp: jeffreyw, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Grilled_cheese_sandwich_with_roasted_tomato_soup.jpg
+- frenchtoast.webp: Ocdp, CC0, https://commons.wikimedia.org/wiki/File:French_toast_001.jpg
+- scrambled.webp: Andy Li, CC0, https://commons.wikimedia.org/wiki/File:Scrambled_eggs_on_toast_-_Joe%27s_Cafe_2024-04-14.jpg
+- avotoast.webp: Jami430, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Avocado_toast_in_Stockholm,_Sweden.jpg
+- muesli.webp: David Stewart, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Muesli_with_Berries.jpg
