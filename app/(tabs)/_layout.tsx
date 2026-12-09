@@ -22,6 +22,8 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
+        // A tab you are not looking at does not draw itself again.
+        freezeOnBlur: true,
         tabBarButton: HapticTab,
         tabBarActiveTintColor: C.chili,
         tabBarInactiveTintColor: C.muted,

@@ -58,7 +58,9 @@ export default function CookingScreen() {
       const moment = time();
       if (Platform.OS !== 'web' && ends.some((end) => end > last && end <= moment)) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       last = moment;
-      setNow(moment);
+      // Whole seconds only: the screen draws again once a second, not twice. When all timers are done, it stops.
+      setNow(Math.floor(moment / 1000) * 1000);
+      if (ends.every((end) => end <= moment)) clearInterval(tick);
     }, 500);
     return () => clearInterval(tick);
   }, [timers]);

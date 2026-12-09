@@ -69,7 +69,7 @@ export default function TodayScreen() {
 
   const pull = async () => {
     setPulling(true);
-    await refresh();
+    await refresh(true);
     setPulling(false);
   };
 

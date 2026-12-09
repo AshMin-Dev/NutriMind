@@ -1,5 +1,5 @@
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -39,7 +39,7 @@ export default function CookScreen() {
   const strip = [...new Set([FOR_YOU, ...profile.home, ...(near ? [near] : []), 'Asian', ...CUISINES.filter((c) => !c.asian).map((c) => c.name)])];
   const picked = strip.includes(cuisine) ? cuisine : FOR_YOU;
   const forYou = picked === FOR_YOU;
-  const kinds = forYou ? profile.home : picked !== 'Asian' ? [picked] : sub ? [sub] : [...ASIAN].sort((a, b) => Number(profile.home.includes(b)) - Number(profile.home.includes(a)));
+  const kinds = useMemo(() => (forYou ? profile.home : picked !== 'Asian' ? [picked] : sub ? [sub] : [...ASIAN].sort((a, b) => Number(profile.home.includes(b)) - Number(profile.home.includes(a)))), [forYou, picked, sub, profile.home]);
   const key = forYou ? `For you: ${profile.home.join(', ')}` : sub || picked;
   const ideas = feed[key];
   const wish = query.trim();
@@ -48,8 +48,7 @@ export default function CookScreen() {
   const ready = feedReady && status === 'ready' && profileStatus !== 'loading' && profile.started;
   useEffect(() => {
     if (ready && !ideas && !loadingKey && failedKey !== key) loadIdeas(key, kinds);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- kinds belongs to key
-  }, [ready, ideas, loadingKey, failedKey, key, loadIdeas]);
+  }, [ready, ideas, loadingKey, failedKey, key, kinds, loadIdeas]);
 
   const toOption = (d: Parameters<typeof dishOption>[0]) => dishOption(d, kitchen.people, entries);
   const best = (a: Option, b: Option) => b.have / b.all - a.have / a.all;

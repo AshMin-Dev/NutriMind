@@ -33,7 +33,18 @@ function distance(a: string, b: string) {
 const almost = (wanted: string) => (wanted.length < 6 ? undefined
   : FOODS.find((f) => [f.name, ...f.aliases].some((n) => n.length > 5 && Math.abs(n.length - wanted.length) < 2 && distance(clean(n), wanted) < 2)));
 
+// The food list never changes while the app runs, so each name is looked up only once.
+const found = new Map<string, Food | undefined>();
+
 export function findFood(name: string): Food | undefined {
+  if (found.has(name)) return found.get(name);
+  if (found.size > 2000) found.clear();
+  const food = lookUp(name);
+  found.set(name, food);
+  return food;
+}
+
+function lookUp(name: string): Food | undefined {
   const wanted = clean(name);
   // "Boneless chicken breast", "large red onions": try again without words that only describe the food.
   const plain = wanted.replace(/\(.*?\)|,.*$/g, '').replace(/\b(fresh|raw|boneless|skinless|large|medium|small|ripe|red|yellow|white|plain|whole|chopped|sliced|grated|breast|thighs?|fillets?|cloves?|leaves)\b/g, '').replace(/\s+/g, ' ').trim();

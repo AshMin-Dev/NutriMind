@@ -81,7 +81,7 @@ export function DishPlate({ dish, size, shadow, style }: { dish: { name: string;
   const inner = size - 2 * Math.round(size * 0.042);
   return (
     <View style={[styles.plate, { width: size, height: size, borderRadius: size / 2 }, shadow && styles.plateShadow, style]}>
-      <Image source={dish.image} accessible={false} transition={150} style={{ width: inner, height: inner, borderRadius: inner / 2, backgroundColor: C.soft }} contentFit="cover" />
+      <Image source={dish.image} accessible={false} transition={typeof dish.image === 'number' ? 0 : 150} style={{ width: inner, height: inner, borderRadius: inner / 2, backgroundColor: C.soft }} contentFit="cover" />
     </View>
   );
 }

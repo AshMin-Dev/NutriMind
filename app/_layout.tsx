@@ -31,7 +31,7 @@ export default function RootLayout() {
       <PantryProvider>
         <MeProvider>
           <CookProvider>
-            <Stack screenOptions={{ headerShown: false }}>
+            <Stack screenOptions={{ headerShown: false, freezeOnBlur: true }}>
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="welcome" options={{ animation: 'fade' }} />
               <Stack.Screen name="stock" />

@@ -25,7 +25,8 @@ type PantryContextValue = {
   offline: boolean;
   kitchen: Kitchen;
   setKitchen: (kitchen: Kitchen) => void;
-  refresh: () => Promise<void>;
+  /** Asks the server again. Without force, only when the last answer is older than a minute. */
+  refresh: (force?: boolean) => Promise<void>;
   setAmount: (entry: PantryEntry, amount: number) => void;
   addFood: (food: Food, amount: number) => Promise<boolean>;
   /** Adds many foods in one go: known ones are raised, new ones are added. */
@@ -46,6 +47,7 @@ const CACHE_KEY = 'nutrimind.pantry';
 const OUTBOX_KEY = 'nutrimind.outbox';
 const SAVE_DELAY = 600;
 const RETRY_DELAY = 15_000;
+const FRESH_FOR = 60_000;
 
 const EMPTY: Outbox = { amounts: {}, drops: [], grocery: {}, groceryDrops: [] };
 const isEmpty = (o: Outbox) => !Object.keys(o.amounts).length && !o.drops.length && !Object.keys(o.grocery).length && !o.groceryDrops.length;
@@ -87,6 +89,8 @@ export function PantryProvider({ children }: { children: ReactNode }) {
   const started = useRef<Promise<void> | null>(null);
   /** Counts changes, so an answer that was already on its way cannot hide a newer change. */
   const edits = useRef(0);
+  /** When the server was last asked. Switching tabs does not ask again within a short time. */
+  const loaded = useRef(0);
 
   const show = useCallback((next: Partial<typeof now.current>) => {
     now.current = { ...now.current, ...next };
@@ -131,12 +135,16 @@ export function PantryProvider({ children }: { children: ReactNode }) {
       return;
     }
     if (before !== edits.current) return load();
+    loaded.current = Date.now();
     // Changes that are still waiting here are newer than the server.
     const { amounts, drops, grocery: changes, groceryDrops } = outbox.current;
-    show({
+    const fresh = {
       rows: (pantry.data as PantryRow[]).filter((r) => !drops.includes(r.id)).map((r) => ({ ...r, ...amounts[String(r.id)] })),
       grocery: (grocery.data as GroceryRow[]).filter((r) => !groceryDrops.includes(r.id)).map((r) => ({ ...r, ...changes[String(r.id)] })),
-    });
+    };
+    // Nothing new: keep the same lists, so no screen has to draw itself again.
+    if (JSON.stringify(fresh.rows) !== JSON.stringify(now.current.rows)) show({ rows: fresh.rows });
+    if (JSON.stringify(fresh.grocery) !== JSON.stringify(now.current.grocery)) show({ grocery: fresh.grocery });
     setOffline(false);
     setStatus('ready');
   }, [show]);
@@ -193,7 +201,8 @@ export function PantryProvider({ children }: { children: ReactNode }) {
 
   const flush = useCallback(() => {
     clearTimeout(timer.current);
-    sending.current = sending.current.then(send).then((ok) => {
+    // An unexpected error must not stop all later saving, so it counts as "not sent yet".
+    sending.current = sending.current.then(send).catch(() => false).then((ok) => {
       // No internet: keep everything and try again by itself.
       if (!ok && !isEmpty(outbox.current)) {
         clearTimeout(timer.current);
@@ -211,10 +220,10 @@ export function PantryProvider({ children }: { children: ReactNode }) {
     timer.current = setTimeout(flush, SAVE_DELAY);
   }, [flush]);
 
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (force = false) => {
     await start();
     await flush();
-    await load();
+    if (force || Date.now() - loaded.current > FRESH_FOR) await load();
   }, [flush, load, start]);
 
   const entries = useMemo(() => groupRows(rows), [rows]);

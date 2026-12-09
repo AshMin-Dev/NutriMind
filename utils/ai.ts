@@ -19,6 +19,9 @@ const wait = (seconds: number) => new Promise((done) => setTimeout(done, seconds
 
 async function ask(prompt: string, name: string, schema: object, temperature: number): Promise<any> {
   for (let attempt = 1; ; attempt++) {
+    // A request that hangs must not block the app: after 45 seconds it counts as no answer.
+    const stop = new AbortController();
+    const limit = setTimeout(() => stop.abort(), 45_000);
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.EXPO_PUBLIC_GROQ_KEY}` },
@@ -29,7 +32,9 @@ async function ask(prompt: string, name: string, schema: object, temperature: nu
         messages: [{ role: 'user', content: prompt }],
         temperature,
       }),
-    }).catch(() => { throw new Error('No internet connection.'); });
+      signal: stop.signal,
+    }).catch(() => { throw new Error(stop.signal.aborted ? 'The AI took too long. Please try again.' : 'No internet connection.'); })
+      .finally(() => clearTimeout(limit));
     const data = await response.json().catch(() => null);
     if (response.ok) {
       try {
