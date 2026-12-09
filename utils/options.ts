@@ -1,4 +1,4 @@
-import type { Meal, Pot } from '../context/me';
+import type { Meal, Pot, Taste } from '../context/me';
 import type { Dish } from '../data/dishes';
 import type { Food } from '../data/foods';
 import { atHome, coverage, type Idea } from './ai';
@@ -54,25 +54,31 @@ function dice(text: string) {
 
 type Wanted = {
   dishes: Dish[]; ideas: Idea[]; profile: Profile; entries: PantryEntry[]; kitchen: Kitchen;
-  minutes: number; breakfast: boolean; now: Date; meals: Meal[]; pots: Pot[]; needsProtein: boolean;
+  minutes: number; breakfast: boolean; now: Date; meals: Meal[]; pots: Pot[]; needsProtein: boolean; taste?: Taste;
 };
 
 /** What to eat today: little shopping, food from home first, but never the same thing again and again. */
-export function menuFor({ dishes, ideas, profile, entries, kitchen, minutes, breakfast, now, meals, pots, needsProtein }: Wanted): Option[] {
+/** A few good dishes are easier to choose from than many. The Cook tab has the rest. */
+export const MENU_SIZE = 5;
+
+export function menuFor({ dishes, ideas, profile, entries, kitchen, minutes, breakfast, now, meals, pots, needsProtein, taste }: Wanted): Option[] {
   const days = (at: string) => (now.getTime() - Date.parse(at)) / 86_400_000;
   const recent = new Set([...meals.filter((m) => days(m.at) < 4).map((m) => m.dishId), ...pots.filter((p) => p.left > 0).map((p) => p.dishId)]);
   const options = [
     ...dishes.filter((d) => d.when.includes(breakfast ? 'breakfast' : 'main') && fits(d, profile.avoid)).map((d) => dishOption(d, kitchen.people, entries)),
     ...(breakfast ? [] : freshIdeas(ideas, dishes, profile).map((i) => ideaOption(i, entries))),
-  ].filter((o) => o.minutes <= minutes && !recent.has(o.id));
+  ].filter((o) => o.minutes <= minutes && !recent.has(o.id) && !taste?.never.includes(o.id));
 
   const day = now.toDateString();
-  const score = (o: Option) => Math.min(o.missing.length, 6) - (profile.home.includes(o.cuisine) ? 1.5 : 0) - (o.image ? 1 : 0) - (needsProtein && (o.protein ?? 0) >= 30 ? 1 : 0) + dice(o.id + day) * 3;
+  const score = (o: Option) => Math.min(o.missing.length, 6) - (profile.home.includes(o.cuisine) ? 1.5 : 0) - (o.image ? 1 : 0) - (needsProtein && (o.protein ?? 0) >= 30 ? 1 : 0) - (taste?.loved.includes(o.id) ? 2 : 0) + dice(o.id + day) * 3;
   const left = options.map((o) => ({ o, score: score(o) })).sort((a, b) => a.score - b.score).map((x) => x.o);
+  // The first dish always works with what is at home, so the answer to "what can I eat now" comes first.
+  const ready = left.findIndex((o) => !o.missing.length && !o.idea);
+  if (ready > 0) left.unshift(...left.splice(ready, 1));
 
   // Two dishes from the same kitchen in a row are enough.
-  const menu: Option[] = [];
-  while (left.length && menu.length < 12) {
+  const menu: Option[] = left.length ? [left.shift()!] : [];
+  while (left.length && menu.length < MENU_SIZE) {
     const last = menu.slice(-2);
     const other = last.length === 2 && last[0].cuisine === last[1].cuisine ? left.findIndex((o) => o.cuisine !== last[0].cuisine) : 0;
     menu.push(...left.splice(Math.max(0, other), 1));

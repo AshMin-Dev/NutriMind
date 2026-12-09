@@ -4,6 +4,7 @@ import { ActivityIndicator, KeyboardAvoidingView, Platform, RefreshControl, Scro
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BigButton, Heading, Icon, Plate, Sheet, Stepper, Tap, Txt } from '@/components/mango';
+import { feelTap } from '@/utils/haptics';
 import { C, F } from '@/constants/mango';
 import { usePantry } from '@/context/pantry';
 import type { Food } from '@/data/foods';
@@ -127,7 +128,7 @@ export default function ShopScreen() {
                 <Heading style={{ marginTop: 22, marginBottom: 2 }}>{group.title}</Heading>
                 {group.items.map((item) => (
                   <View key={item.id} style={styles.row}>
-                    <Tap accessibilityRole="checkbox" accessibilityState={{ checked: item.checked }} accessibilityLabel={`Got ${item.food.name}`} disabled={busy} onPress={() => tick(item)} style={styles.item}>
+                    <Tap accessibilityRole="checkbox" accessibilityState={{ checked: item.checked }} accessibilityLabel={`Got ${item.food.name}`} disabled={busy} onPress={() => { feelTap(); tick(item); }} style={styles.item}>
                       <View style={[styles.circle, item.checked && styles.circleOn]}>{item.checked && <Icon name="check" size={18} width={3} />}</View>
                       <View style={item.checked && { opacity: 0.45 }}><Plate food={item.food} size={52} /></View>
                       <View style={{ flex: 1 }}>

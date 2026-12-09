@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
-import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, View, type PressableProps, type StyleProp, type TextProps, type ViewStyle } from 'react-native';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Animated, KeyboardAvoidingView, Modal, PanResponder, Platform, Pressable, StyleSheet, Text, View, type PressableProps, type StyleProp, type TextProps, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
@@ -8,6 +8,7 @@ import { C, F } from '@/constants/mango';
 import type { Food } from '@/data/foods';
 
 import { FoodPlate } from './food-plate';
+import { feelTap } from '@/utils/haptics';
 
 const PATHS = {
   home: 'M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z',
@@ -26,6 +27,7 @@ const PATHS = {
   ask: 'M4 5h16v11H11l-5 4v-4H4zM9.500 9.200a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .7-1 1.200M12 14v.01',
   globe: 'M3.500 12a8.500 8.500 0 1 0 17 0 8.500 8.500 0 1 0-17 0M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17',
   clock: 'M4.500 13a7.500 7.500 0 1 0 15 0 7.500 7.500 0 1 0-15 0M12 9v4l2.500 2M9.500 2.500h5',
+  heart: 'M12 20s-7.500-4.600-7.500-10.200A4.200 4.200 0 0 1 12 7.200a4.200 4.200 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20z',
   bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
 } as const;
 
@@ -146,7 +148,7 @@ export function BigButton({ label, onPress, disabled, tone = 'main', style }: { 
 
 export function RoundButton({ icon, label, onPress, disabled }: { icon: IconName; label: string; onPress: () => void; disabled?: boolean }) {
   return (
-    <Tap accessibilityLabel={label} onPress={onPress} disabled={disabled} style={styles.round}>
+    <Tap accessibilityLabel={label} onPress={() => { feelTap(); onPress(); }} disabled={disabled} style={styles.round}>
       <Icon name={icon} size={22} color={C.chili} width={2.6} />
     </Tap>
   );
@@ -166,17 +168,48 @@ export function Stepper({ label, hint, value, onLess, onMore, lessDisabled }: { 
   );
 }
 
+/** A card that slides up from the bottom. Drag the handle down, or tap outside, to close it. */
 export function Sheet({ visible, onClose, children }: { visible: boolean; onClose: () => void; children: ReactNode }) {
   const insets = useSafeAreaInsets();
+  const [y] = useState(() => new Animated.Value(SHEET_DROP));
+
+  useEffect(() => {
+    if (!visible) return;
+    y.setValue(SHEET_DROP);
+    Animated.spring(y, { toValue: 0, useNativeDriver: true, bounciness: 0, speed: 16 }).start();
+  }, [visible, y]);
+
+  const close = useCallback(() => {
+    Animated.timing(y, { toValue: SHEET_DROP, duration: 180, useNativeDriver: true }).start(() => onClose());
+  }, [onClose, y]);
+
+  const drag = useMemo(() => PanResponder.create({
+    onStartShouldSetPanResponder: () => true,
+    onMoveShouldSetPanResponder: (_, g) => g.dy > 4,
+    onPanResponderMove: (_, g) => y.setValue(Math.max(0, g.dy)),
+    onPanResponderRelease: (_, g) => {
+      if (g.dy > 110 || g.vy > 0.9) close();
+      else Animated.spring(y, { toValue: 0, useNativeDriver: true, bounciness: 0 }).start();
+    },
+  }), [close, y]);
+
+  const fade = y.interpolate({ inputRange: [0, SHEET_DROP], outputRange: [1, 0], extrapolate: 'clamp' });
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+    <Modal visible={visible} transparent animationType="none" onRequestClose={close}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.sheetWrap}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={styles.dim} />
-        <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 16) + 12 }]}>{children}</View>
+        <Animated.View style={[styles.dim, { opacity: fade }]}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={close} style={StyleSheet.absoluteFill} />
+        </Animated.View>
+        <Animated.View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 16) + 12, transform: [{ translateY: y }] }]}>
+          <View {...drag.panHandlers} accessible={false} style={styles.grab}><View style={styles.handle} /></View>
+          {children}
+        </Animated.View>
       </KeyboardAvoidingView>
     </Modal>
   );
 }
+
+const SHEET_DROP = 700;
 
 const styles = StyleSheet.create({
   pressed: { opacity: 0.7 },
@@ -197,6 +230,8 @@ const styles = StyleSheet.create({
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64 },
   stepValue: { minWidth: 66, textAlign: 'center' },
   sheetWrap: { flex: 1, justifyContent: 'flex-end' },
+  grab: { height: 40, marginTop: -22, marginBottom: 0, marginHorizontal: -20, alignItems: 'center', justifyContent: 'center' },
+  handle: { width: 40, height: 5, borderRadius: 3, backgroundColor: C.line },
   dim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(42, 21, 16, 0.55)' },
   sheet: { backgroundColor: C.white, borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 24 },
 });

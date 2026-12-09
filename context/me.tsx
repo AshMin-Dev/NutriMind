@@ -48,6 +48,10 @@ export type Pot = {
 } & Targets;
 
 /** untracked: spices and basics that went into the dish but are not in the pantry yet. */
+/** Loved dishes come back more often and are listed under Cook again. "never" dishes are not suggested. */
+export type Taste = { loved: string[]; never: string[] };
+const NO_TASTE: Taste = { loved: [], never: [] };
+
 type Cooked = { dish: Dish; potId: string; plates: number; mine: number; others: number; used: Amounts; untracked: Amounts };
 
 type MeContextValue = {
@@ -75,6 +79,9 @@ type MeContextValue = {
   eatFoods: (foods: Eaten[], fromKitchen: boolean) => void;
   /** Takes a meal back, together with what it took out of the pot or the pantry. */
   removeMeal: (meal: Meal) => void;
+  /** Dishes the user loved, and dishes they never want to see again. */
+  taste: Taste;
+  rate: (dishId: string, verdict: 'loved' | 'never' | null) => void;
 };
 
 const MeContext = createContext<MeContextValue | null>(null);
@@ -84,6 +91,9 @@ const EXTRA_KEY = 'nutrimind.me';
 const MEALS_KEY = 'nutrimind.meals';
 const DISHES_KEY = 'nutrimind.dishes';
 const POTS_KEY = 'nutrimind.pots';
+const TASTE_KEY = 'nutrimind.taste';
+/** The last profile from the server, so Today can start at once, also without internet. */
+const PROFILE_KEY = 'nutrimind.profile';
 const KEEP_DAYS = 60;
 
 const GOAL_NAMES: Record<Goal, string> = { lose: 'Lose Weight', keep: 'Maintain', gain: 'Gain Weight' };
@@ -136,6 +146,7 @@ export function MeProvider({ children }: { children: ReactNode }) {
   const [aiDishes, setAiDishes] = useState<Dish[]>([]);
   const [cooked, setCooked] = useState<Cooked | null>(null);
   const [pots, setPots] = useState<Pot[]>([]);
+  const [taste, setTaste] = useState<Taste>(NO_TASTE);
 
   const loadProfile = useCallback(async () => {
     const [{ data, error }, extra] = await Promise.all([
@@ -144,12 +155,13 @@ export function MeProvider({ children }: { children: ReactNode }) {
     ]);
     if (error) {
       setProfile((p) => ({ ...p, ...extra }));
-      setProfileStatus('error');
+      // With a saved profile the app keeps working; only a first start without internet is an error.
+      setProfileStatus((s) => (s === 'ready' ? s : 'error'));
       return;
     }
     const goal = (Object.keys(GOAL_NAMES) as Goal[]).find((g) => GOAL_NAMES[g] === data?.goal) ?? 'keep';
     setRowId(data?.id ?? null);
-    setProfile({
+    const next: Profile = {
       ...EMPTY_PROFILE,
       ...extra,
       goal,
@@ -157,12 +169,23 @@ export function MeProvider({ children }: { children: ReactNode }) {
       age: data?.age ? Number(data.age) : null,
       height: data?.height ? toCm(Number(data.height), data.height_unit) : null,
       weight: data?.weight ? toKg(Number(data.weight), data.weight_unit) : null,
-    });
+    };
+    setProfile((p) => ({ ...next, ...extrasOf(p.started ? p : next) }));
+    store(PROFILE_KEY, { profile: next, rowId: data?.id ?? null });
     setProfileStatus('ready');
   }, []);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the state is set after loading
+    read<{ profile: Profile; rowId: string | number | null } | null>(PROFILE_KEY, null).then((saved) => {
+      if (!saved) return;
+      setProfileStatus((s) => {
+        if (s !== 'loading') return s;
+        setProfile({ ...EMPTY_PROFILE, ...saved.profile });
+        setRowId(saved.rowId);
+        return 'ready';
+      });
+    });
     loadProfile();
     // Something done in the first moment, before the saved lists were read, is kept and added to them.
     const merge = <T extends { id: string }>(key: string, saved: T[], set: (f: (all: T[]) => T[]) => void) => set((early) => {
@@ -177,6 +200,7 @@ export function MeProvider({ children }: { children: ReactNode }) {
     });
     read<Pot[]>(POTS_KEY, []).then((saved) => merge(POTS_KEY, saved.map((p) => ({ ...p, image: photoOf(p.dishId, p.image), foods: p.foods.map((food) => freshFood({ food, amount: 1 }).food) })), setPots));
     read<Dish[]>(DISHES_KEY, []).then((saved) => merge(DISHES_KEY, saved.map(withPictures), setAiDishes));
+    read<Taste>(TASTE_KEY, NO_TASTE).then((saved) => setTaste((early) => (early === NO_TASTE ? { ...NO_TASTE, ...saved } : early)));
   }, [loadProfile]);
 
   const saveProfile = useCallback(async (next: Profile) => {
@@ -190,6 +214,7 @@ export function MeProvider({ children }: { children: ReactNode }) {
     }
     if (data?.[0]) setRowId(data[0].id);
     store(EXTRA_KEY, extrasOf(next));
+    store(PROFILE_KEY, { profile: { ...next, name: row.name }, rowId: data?.[0]?.id ?? rowId });
     setProfile({ ...next, name: row.name });
     return true;
   }, [rowId]);
@@ -301,12 +326,22 @@ export function MeProvider({ children }: { children: ReactNode }) {
     if (meal.potId) changePots((all) => all.map((p) => (p.id === meal.potId ? { ...p, left: Math.min(p.servings, p.left + 1) } : p)));
   }, [changeMeals, changePots, putBack]);
 
+  const rate = useCallback((dishId: string, verdict: 'loved' | 'never' | null) => {
+    setTaste((all) => {
+      const loved = all.loved.filter((id) => id !== dishId);
+      const never = all.never.filter((id) => id !== dishId);
+      const next = { loved: verdict === 'loved' ? [dishId, ...loved] : loved, never: verdict === 'never' ? [dishId, ...never] : never };
+      store(TASTE_KEY, next);
+      return next;
+    });
+  }, []);
+
   const dishes = useMemo(() => [...aiDishes, ...DISHES.filter((d) => !aiDishes.some((a) => a.id === d.id))], [aiDishes]);
   const targets = useMemo(() => targetsFor(profile), [profile]);
 
   const value = useMemo(
-    () => ({ profile, profileStatus, loadProfile, saveProfile, savePrefs, targets, meals, dishes, addDish, removeDish, cooked, finishDish, share, undoDish, pots, eatPot, takeFromPot, eatFoods, removeMeal }),
-    [profile, profileStatus, loadProfile, saveProfile, savePrefs, targets, meals, dishes, addDish, removeDish, cooked, finishDish, share, undoDish, pots, eatPot, takeFromPot, eatFoods, removeMeal],
+    () => ({ profile, profileStatus, loadProfile, saveProfile, savePrefs, targets, meals, dishes, addDish, removeDish, cooked, finishDish, share, undoDish, pots, eatPot, takeFromPot, eatFoods, removeMeal, taste, rate }),
+    [profile, profileStatus, loadProfile, saveProfile, savePrefs, targets, meals, dishes, addDish, removeDish, cooked, finishDish, share, undoDish, pots, eatPot, takeFromPot, eatFoods, removeMeal, taste, rate],
   );
 
   return <MeContext.Provider value={value}>{children}</MeContext.Provider>;

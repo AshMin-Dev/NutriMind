@@ -21,7 +21,7 @@ export default function DishScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { dishes, finishDish, removeDish } = useMe();
+  const { dishes, finishDish, removeDish, taste, rate } = useMe();
   const { withSwaps, swapsFor, undoSwaps, asked, placeOf, clearCooking } = useCook();
   const { entries, status: pantry, refresh, kitchen, shopping, addToShopping } = usePantry();
   const [plates, setPlates] = useState(kitchen.people);
@@ -69,12 +69,22 @@ export default function DishScreen() {
 
   return (
     <View style={styles.screen}>
-      <ScrollView bounces={false} contentContainerStyle={{ paddingBottom: 20 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 20 }}>
+        {/* Keeps the area above mango when the page bounces. */}
+        <View style={{ position: 'absolute', top: -600, left: 0, right: 0, height: 600, backgroundColor: C.mango }} />
         <View style={[styles.top, { height: 266 + insets.top }]}>
           <DishPlate dish={dish} size={272} style={[styles.plate, { top: insets.top - 22 }]} />
           <Tap accessibilityLabel="Back" onPress={() => router.back()} style={[styles.back, { top: insets.top + 6 }]}>
             <Icon name="back" size={22} width={2.4} />
           </Tap>
+          {(() => {
+            const loved = taste.loved.includes(dish.id);
+            return (
+              <Tap accessibilityLabel={loved ? 'Remove from favourites' : 'Add to favourites'} accessibilityState={{ selected: loved }} onPress={() => rate(dish.id, loved ? null : 'loved')} style={[styles.back, { top: insets.top + 6, left: 70 }, loved && { backgroundColor: C.chili }]}>
+                <Icon name="heart" size={22} width={2.2} color={loved ? C.white : C.ink} />
+              </Tap>
+            );
+          })()}
           <View style={[styles.facts, { top: insets.top + 72 }]}>
             <Fact label="Ready in" value={`${dish.minutes} min`} />
             <Fact label="Per plate" value={`${dish.kcal} kcal`} />

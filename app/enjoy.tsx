@@ -13,7 +13,7 @@ import { amountToBuy, isLow, isOnList, recipeAmount } from '@/utils/pantry';
 export default function EnjoyScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { cooked, share, undoDish } = useMe();
+  const { cooked, share, undoDish, taste, rate } = useMe();
   const { entries, kitchen, shopping, addToShopping, addFoods } = usePantry();
   const reminder = useReminder();
   const [busy, setBusy] = useState(false);
@@ -44,6 +44,21 @@ export default function EnjoyScreen() {
           <Stepper label="I eat" hint={mine ? `${dish.kcal * mine} kcal, ${dish.protein * mine} g protein` : 'Nothing counted yet'} value={String(mine)} lessDisabled={mine <= 0} onLess={() => share(mine - 1, others)} onMore={() => (left > 0 ? share(mine + 1, others) : others > 0 && share(mine + 1, others - 1))} />
           {plates > 1 && <Stepper label="Others eat" value={String(others)} lessDisabled={others <= 0} onLess={() => share(mine, others - 1)} onMore={() => left > 0 && share(mine, others + 1)} />}
           <Txt size={17} weight="bold" accessibilityLiveRegion="polite" style={{ paddingVertical: 10 }}>{left ? `${left} ${left === 1 ? 'serving' : 'servings'} for later. You find ${left === 1 ? 'it' : 'them'} on Today.` : 'Nothing left over.'}</Txt>
+        </View>
+        <View style={[styles.used, { marginBottom: 10 }]}>
+          <Txt size={18} weight="bold">How was it?</Txt>
+          <View style={styles.verdicts}>
+            {([['loved', 'Loved it'], ['never', 'Not again']] as const).map(([verdict, label]) => {
+              const on = taste[verdict].includes(dish.id);
+              return (
+                <Tap key={verdict} accessibilityState={{ selected: on }} onPress={() => rate(dish.id, on ? null : verdict)} style={[styles.verdict, on && { backgroundColor: verdict === 'loved' ? C.chili : C.ink }]}>
+                  {verdict === 'loved' && <Icon name="heart" size={20} width={2.2} color={on ? C.white : C.chili} />}
+                  <Txt weight="bold" color={on ? C.white : C.ink}>{label}</Txt>
+                </Tap>
+              );
+            })}
+          </View>
+          <Txt size={14} color={C.muted}>{taste.never.includes(dish.id) ? 'We will not suggest it again.' : taste.loved.includes(dish.id) ? 'It comes back more often, and you find it under Cook again.' : 'Your answer makes the next suggestions better.'}</Txt>
         </View>
         <View style={styles.used}>
           <View style={styles.usedHead}>
@@ -93,6 +108,8 @@ export default function EnjoyScreen() {
 }
 
 const styles = StyleSheet.create({
+  verdicts: { flexDirection: 'row', gap: 10, marginTop: 12, marginBottom: 10 },
+  verdict: { flex: 1, flexDirection: 'row', gap: 8, height: 50, borderRadius: 25, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
   screen: { flex: 1, backgroundColor: C.mango },
   inner: { flexGrow: 1, paddingHorizontal: 22 },
   used: { paddingVertical: 12, paddingHorizontal: 18, borderRadius: 24, backgroundColor: C.white },

@@ -4,7 +4,7 @@ import { ActivityIndicator, FlatList, ScrollView, StyleSheet, TextInput, View } 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DishCard } from '@/components/dish-card';
-import { BigButton, Chip, Heading, Icon, Plate, Tap, Txt } from '@/components/mango';
+import { BigButton, Chip, DishPlate, Heading, Icon, Plate, Tap, Txt } from '@/components/mango';
 import { C, F } from '@/constants/mango';
 import { useCook } from '@/context/cook';
 import { useMe } from '@/context/me';
@@ -26,7 +26,7 @@ export default function CookScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { entries, kitchen, refresh, status } = usePantry();
-  const { dishes, profile, profileStatus } = useMe();
+  const { dishes, profile, profileStatus, taste } = useMe();
   const { feed, feedReady, loadingKey, failedKey, loadIdeas } = useCook();
   const [query, setQuery] = useState('');
   const [cuisine, setCuisine] = useState(FOR_YOU);
@@ -64,6 +64,8 @@ export default function CookScreen() {
     cards = forYou ? mix(own, fresh, allowed.filter((d) => !mine(d)).map(toOption).sort(best)) : mix(own, fresh);
   }
   if (homeOnly) cards = cards.filter((c) => c.have >= c.all);
+  if (!wish) cards = cards.filter((c) => !taste.never.includes(c.id));
+  const again = taste.loved.map((id) => dishes.find((d) => d.id === id)).filter((d) => d !== undefined).slice(0, 10);
 
   const make = () => {
     if (wish) router.push({ pathname: '/ideas', params: { wish } });
@@ -102,6 +104,19 @@ export default function CookScreen() {
                   );
                 })}
               </ScrollView>
+            )}
+            {!wish && again.length > 0 && (
+              <>
+                <Heading style={{ marginTop: 18, marginHorizontal: 20 }}>Cook again</Heading>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.again}>
+                  {again.map((d) => (
+                    <Tap key={d.id} accessibilityLabel={`${d.name}, cook again`} onPress={() => router.push({ pathname: '/dish/[id]', params: { id: d.id } })} style={styles.loved}>
+                      <DishPlate dish={d} size={104} />
+                      <Txt size={14} weight="semibold" numberOfLines={2} style={{ textAlign: 'center' }}>{d.name}</Txt>
+                    </Tap>
+                  ))}
+                </ScrollView>
+              </>
             )}
             <View style={styles.head}>
               <View style={{ flex: 1 }}>
@@ -148,6 +163,8 @@ const styles = StyleSheet.create({
   field: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 54, paddingHorizontal: 16, borderRadius: 18, backgroundColor: C.soft },
   input: { flex: 1, height: 54, fontFamily: F.medium, fontSize: 18, color: C.ink },
   strip: { paddingHorizontal: 16, gap: 6 },
+  again: { paddingHorizontal: 16, paddingTop: 10, gap: 8 },
+  loved: { width: 112, alignItems: 'center', gap: 6 },
   kitchen: { minWidth: 82, alignItems: 'center', gap: 6 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 46, marginTop: 18, marginBottom: 12, paddingHorizontal: 20 },
   filter: { height: 44, paddingHorizontal: 16, borderRadius: 22, backgroundColor: C.soft, justifyContent: 'center' },

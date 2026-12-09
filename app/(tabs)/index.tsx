@@ -3,13 +3,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, FlatList, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Bar, DishPlate, Heading, Icon, Tap, Txt } from '@/components/mango';
-import { MealSheet } from '@/components/meal-sheet';
+import { Bar, DishPlate, Icon, Tap, Txt } from '@/components/mango';
 import { PotCard } from '@/components/pot-card';
 import { WishField } from '@/components/wish-field';
 import { C } from '@/constants/mango';
 import { useCook } from '@/context/cook';
-import { mealsOn, useMe, type Meal } from '@/context/me';
+import { mealsOn, useMe } from '@/context/me';
 import { usePantry } from '@/context/pantry';
 import { mealAt } from '@/utils/dishes';
 import { buyLine, linkTo, menuFor, type Option } from '@/utils/options';
@@ -56,12 +55,11 @@ export default function TodayScreen() {
   const width = Math.min(340, screen - 64);
   const now = useNow();
   const { entries, kitchen, status, refresh } = usePantry();
-  const { profile, profileStatus, targets, meals, pots, dishes } = useMe();
+  const { profile, profileStatus, targets, meals, pots, dishes, taste } = useMe();
   const { feed } = useCook();
   const [minutes, setMinutes] = useState(45);
   const [at, setAt] = useState(0);
   const [pulling, setPulling] = useState(false);
-  const [opened, setOpened] = useState<Meal | null>(null);
   const list = useRef<FlatList<Option>>(null);
 
   useFocusEffect(useCallback(() => { refresh(); }, [refresh]));
@@ -77,14 +75,11 @@ export default function TodayScreen() {
   const today = mealsOn(meals, now);
   const protein = targets ? targets.protein - today.protein : 0;
   const ideas = Object.values(feed).flat();
-  const menu = ready ? menuFor({ dishes, ideas, profile, entries, kitchen, minutes, breakfast: meal === 'Breakfast', now, meals, pots, needsProtein: protein > 40 }) : [];
+  const menu = ready ? menuFor({ dishes, ideas, profile, entries, kitchen, minutes, breakfast: meal === 'Breakfast', now, meals, pots, needsProtein: protein > 40, taste }) : [];
   const current = menu[Math.min(at, menu.length - 1)];
   const waiting = pots.filter((p) => p.left > 0);
   // On a small phone the photo shrinks, so the name and the button stay in view.
   const plate = Math.max(200, Math.min(304, width - 18, height - insets.top - insets.bottom - 377 - waiting.length * 112));
-  const left = targets ? targets.kcal - today.kcal : 0;
-  // Foods at home that fill the gap, the richest first.
-  const helpers = entries.filter((e) => e.amount > 0 && (e.food.per100?.[1] ?? 0) >= 11 && e.food.kind !== 'spice' && e.food.id !== 'flour').sort((a, b) => (b.food.per100?.[1] ?? 0) - (a.food.per100?.[1] ?? 0)).slice(0, 3).map((e) => e.food.name.toLowerCase());
 
   if (profileStatus === 'ready' && !profile.started) return <Redirect href="/welcome" />;
 
@@ -159,54 +154,18 @@ export default function TodayScreen() {
 
         <View style={styles.wish}><WishField /></View>
 
-        <View style={styles.day}>
-          <View style={styles.room}>
-            <Heading>What you ate</Heading>
-            <Tap onPress={() => router.push('/eat')} style={styles.add}><Icon name="plus" size={18} color={C.white} width={3} /><Txt weight="bold" color={C.white}>Add</Txt></Tap>
+        {/* Nutrition is an extra: one quiet line here, the details live in Me. */}
+        <Tap onPress={() => router.push('/eat')} accessibilityLabel="Add what you ate" style={styles.eaten}>
+          <View style={{ flex: 1, gap: 6 }}>
+            <Txt size={14} color={C.muted}>What you ate today</Txt>
+            <Txt size={17} weight="semibold">
+              {targets ? `${today.kcal.toLocaleString('en-GB')} of ${targets.kcal.toLocaleString('en-GB')} kcal` : today.list.length ? `${today.kcal.toLocaleString('en-GB')} kcal` : 'Nothing yet'}
+            </Txt>
+            {targets && <Bar part={today.kcal / targets.kcal} color={C.mango} height={8} />}
           </View>
-          {targets ? (
-            <>
-              <View style={styles.bars}>
-                <View style={{ flex: 1 }}>
-                  <Txt weight="semibold">{today.kcal.toLocaleString('en-GB')} <Txt size={14} color={C.muted}>of {targets.kcal.toLocaleString('en-GB')} kcal</Txt></Txt>
-                  <View style={{ height: 6 }} />
-                  <Bar part={today.kcal / targets.kcal} color={C.mango} height={10} />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Txt weight="semibold">{today.protein} <Txt size={14} color={C.muted}>of {targets.protein} g protein</Txt></Txt>
-                  <View style={{ height: 6 }} />
-                  <Bar part={today.protein / targets.protein} color={C.chili} height={10} />
-                </View>
-              </View>
-              {meal !== 'Breakfast' && protein > 30 && left > 0 && helpers.length > 0 && (
-                <Txt size={15} color={C.muted} style={{ marginTop: 10 }}>About {Math.round(protein / 5) * 5} g protein to go. You have {helpers.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</Txt>
-              )}
-            </>
-          ) : profileStatus === 'ready' && (
-            <Tap onPress={() => router.push('/edit-profile')} style={styles.ask}>
-              <View style={{ flex: 1 }}>
-                <Txt size={18} weight="bold">How much should I eat?</Txt>
-                <Txt size={15}>Add your height and weight to find out</Txt>
-              </View>
-              <Icon name="go" size={22} width={2.4} />
-            </Tap>
-          )}
-          <View style={{ marginTop: 10 }}>
-            {today.list.map((m) => (
-              <Tap key={m.id} accessibilityLabel={`${m.name}, ${m.kcal} kcal`} onPress={() => setOpened(m)} style={styles.meal}>
-                <DishPlate dish={{ name: m.name, image: dishes.find((d) => d.id === m.dishId)?.image ?? pots.find((p) => p.id === m.potId)?.image, ingredients: m.foods ?? pots.find((p) => p.id === m.potId)?.foods.map((food) => ({ food })) }} size={54} />
-                <View style={{ flex: 1 }}>
-                  <Txt size={14} color={C.muted}>{m.meal}</Txt>
-                  <Txt size={17} weight="semibold" numberOfLines={1}>{m.name}</Txt>
-                </View>
-                <Txt size={15} color={C.muted}>{m.kcal} kcal</Txt>
-              </Tap>
-            ))}
-            {!today.list.length && <Txt size={15} color={C.muted}>Nothing yet. Add a breakfast, a snack or something you ate outside.</Txt>}
-          </View>
-        </View>
+          <View style={styles.add}><Icon name="plus" size={18} color={C.white} width={3} /><Txt weight="bold" color={C.white}>Add</Txt></View>
+        </Tap>
       </ScrollView>
-      {opened && <MealSheet meal={opened} onClose={() => setOpened(null)} />}
     </View>
   );
 }
@@ -226,10 +185,6 @@ const styles = StyleSheet.create({
   start: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 76, paddingHorizontal: 20, borderRadius: 20, backgroundColor: C.chili },
   swap: { width: 76, minHeight: 76, borderRadius: 20, borderWidth: 2, borderColor: C.ink, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
   wish: { marginTop: 14, paddingHorizontal: 20 },
-  day: { paddingHorizontal: 20, paddingTop: 26, paddingBottom: 24 },
-  room: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
+  eaten: { flexDirection: 'row', alignItems: 'center', gap: 16, marginHorizontal: 20, marginTop: 22, marginBottom: 28, padding: 18, borderRadius: 20, backgroundColor: C.soft },
   add: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 44, paddingLeft: 12, paddingRight: 16, borderRadius: 22, backgroundColor: C.ink },
-  bars: { flexDirection: 'row', gap: 18 },
-  ask: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, paddingLeft: 18, borderRadius: 20, backgroundColor: C.soft },
-  meal: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 68 },
 });

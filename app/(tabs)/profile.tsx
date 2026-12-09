@@ -4,9 +4,10 @@ import { ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 
+import { EatenList } from '@/components/eaten-list';
 import { KitchenSheet, peopleText } from '@/components/kitchen-sheet';
 import { useReminder } from '@/components/low-food';
-import { Bar, BigButton, Heading, Stepper, Tap, Txt } from '@/components/mango';
+import { Bar, BigButton, Heading, Icon, Stepper, Tap, Txt } from '@/components/mango';
 import { C } from '@/constants/mango';
 import { mealsOn, useMe } from '@/context/me';
 import { usePantry } from '@/context/pantry';
@@ -96,7 +97,9 @@ export default function ProfileScreen() {
 
   return (
     <View style={styles.screen}>
-      <ScrollView bounces={false} style={{ backgroundColor: C.white }}>
+      <ScrollView style={{ backgroundColor: C.white }}>
+        {/* Keeps the area above mango when the page bounces. */}
+        <View style={{ position: 'absolute', top: -600, left: 0, right: 0, height: 600, backgroundColor: C.mango }} />
         <View style={[styles.top, { paddingTop: insets.top + 8 }]}>
           <View style={styles.head}>
             <Txt size={44} weight="bold" accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit style={{ flex: 1, letterSpacing: -1 }}>{profile.name || 'Hello'}</Txt>
@@ -130,6 +133,11 @@ export default function ProfileScreen() {
               <BigButton label="Add my details" onPress={edit} disabled={profileStatus !== 'ready'} />
             </>
           )}
+          <View style={styles.ate}>
+            <Heading>What you ate</Heading>
+            <Tap onPress={() => router.push('/eat')} style={styles.add}><Icon name="plus" size={18} color={C.white} width={3} /><Txt weight="bold" color={C.white}>Add</Txt></Tap>
+          </View>
+          <EatenList meals={today.list} />
 
           <View style={styles.kitchen}>
             <Heading>Your kitchen</Heading>
@@ -175,6 +183,8 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
+  ate: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 30, marginBottom: 8 },
+  add: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 44, paddingLeft: 12, paddingRight: 16, borderRadius: 22, backgroundColor: C.ink },
   screen: { flex: 1, backgroundColor: C.mango },
   failed: { flex: 1, padding: 24, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
   top: { paddingHorizontal: 20, paddingBottom: 24, backgroundColor: C.mango },

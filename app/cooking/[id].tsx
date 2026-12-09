@@ -13,6 +13,7 @@ import { C } from '@/constants/mango';
 import { useCook } from '@/context/cook';
 import { useMe } from '@/context/me';
 import { foodsIn, needsFor } from '@/utils/dishes';
+import { feelDone, feelTap } from '@/utils/haptics';
 import { planTimer, stopTimer } from '@/utils/notify';
 import { recipeAmount } from '@/utils/pantry';
 
@@ -97,9 +98,11 @@ export default function CookingScreen() {
 
   const next = () => {
     if (!last) {
+      feelTap();
       open(at + 1);
       return;
     }
+    feelDone();
     Object.keys(timers).forEach((i) => stopTimer(dish.id, Number(i)));
     finishDish(dish, plates);
     clearCooking(dish.id);
