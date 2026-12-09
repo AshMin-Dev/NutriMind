@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Alert } from 'react-native';
+import { say } from '../utils/say';
 
 import { DISHES, type Dish, type Step } from '@/data/dishes';
 import { FOODS, type Food } from '@/data/foods';
@@ -209,7 +209,7 @@ export function MeProvider({ children }: { children: ReactNode }) {
       ? await supabase.from('health_profile').update(row).eq('id', rowId).select()
       : await supabase.from('health_profile').insert([row]).select();
     if (error) {
-      Alert.alert('Could not save your profile', error.message);
+      say('Could not save your profile', error.message);
       return false;
     }
     if (data?.[0]) setRowId(data[0].id);

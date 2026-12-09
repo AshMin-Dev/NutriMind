@@ -1,7 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { usePathname, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { say } from '../utils/say';
 
 import { C } from '@/constants/mango';
 import { useMe } from '@/context/me';
@@ -100,7 +101,7 @@ export function useReminder() {
   const { profile, savePrefs } = useMe();
   const set = async (on: boolean) => {
     if (on && !(await mayNotify())) {
-      Alert.alert('Notifications are off', 'Allow them for this app in your phone’s settings, then try again.');
+      say('Notifications are off', 'Allow them for this app in your phone’s settings, then try again.');
       return;
     }
     savePrefs({ remind: on });

@@ -1,6 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { say } from '../utils/say';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FoodPlate, Turning } from '@/components/food-plate';
@@ -40,7 +41,7 @@ export default function MakeScreen() {
 
   const toggle = (food: Food) => {
     if (plate.some((f) => f.id === food.id)) setPlate(plate.filter((f) => f.id !== food.id));
-    else if (plate.length >= MAX) Alert.alert('Your plate is full', `${MAX} foods are enough for one dish. Take one off first.`);
+    else if (plate.length >= MAX) say('Your plate is full', `${MAX} foods are enough for one dish. Take one off first.`);
     else setPlate([...plate, food]);
   };
 
@@ -62,7 +63,7 @@ export default function MakeScreen() {
       setView('ideas');
     } catch (error) {
       setView(ideas.length ? 'ideas' : 'plate');
-      Alert.alert('No ideas this time', error instanceof Error ? error.message : String(error));
+      say('No ideas this time', error instanceof Error ? error.message : String(error));
     }
   };
 

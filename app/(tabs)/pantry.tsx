@@ -1,6 +1,7 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { confirm } from '../../utils/say';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { KitchenSheet, peopleText } from '@/components/kitchen-sheet';
@@ -202,10 +203,10 @@ function FoodSheet({ entry, onClose }: { entry?: PantryEntry; onClose: () => voi
   };
 
   const remove = () =>
-    Alert.alert(`Remove ${food.name}?`, 'It will be taken out of your pantry.', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Remove', style: 'destructive', onPress: () => { onClose(); removeEntry(entry); } },
-    ]);
+    confirm(`Remove ${food.name}?`, 'It will be taken out of your pantry.', 'Remove', () => {
+      onClose();
+      removeEntry(entry);
+    });
 
   return (
     <Sheet visible onClose={onClose}>

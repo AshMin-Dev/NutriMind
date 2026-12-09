@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Alert } from 'react-native';
+import { say } from '../utils/say';
 
 import { FOODS, type Food } from '@/data/foods';
 import { supabase } from '@/supabase';
@@ -190,7 +190,7 @@ export function PantryProvider({ children }: { children: ReactNode }) {
       after[i]();
       if (error) {
         // The server will never take this change, so show what it really has.
-        Alert.alert('Could not save a change', error.message);
+        say('Could not save a change', error.message);
         await load();
         return false;
       }
@@ -243,7 +243,7 @@ export function PantryProvider({ children }: { children: ReactNode }) {
     if (fresh.length) {
       const { data, error } = await supabase.from('pantry_items').insert(fresh.map(({ food, amount }) => ({ name: food.name, ...fromBase(amount, food.unit) }))).select();
       if (error) {
-        Alert.alert('Could not add this', textOf(error));
+        say('Could not add this', textOf(error));
         return false;
       }
       show({ rows: [...now.current.rows, ...(data as PantryRow[])] });
@@ -280,7 +280,7 @@ export function PantryProvider({ children }: { children: ReactNode }) {
         .insert(fresh.map(({ food, amount }) => ({ name: groceryName(food, amount), price: 0, store: 'Both', checked: false })))
         .select('id, name, checked');
       if (error) {
-        Alert.alert('Could not add to your list', textOf(error));
+        say('Could not add to your list', textOf(error));
         return false;
       }
       show({ grocery: [...now.current.grocery, ...(data as GroceryRow[])] });

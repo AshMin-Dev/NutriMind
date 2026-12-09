@@ -1,6 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { confirm } from '../../utils/say';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AskedCard, AskSheet } from '@/components/ask-sheet';
@@ -62,10 +63,10 @@ export default function DishScreen() {
   };
 
   const remove = () =>
-    Alert.alert('Remove this recipe?', dish.name, [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Remove', style: 'destructive', onPress: () => { router.back(); removeDish(dish.id); } },
-    ]);
+    confirm('Remove this recipe?', dish.name, 'Remove', () => {
+      router.back();
+      removeDish(dish.id);
+    });
 
   return (
     <View style={styles.screen}>
