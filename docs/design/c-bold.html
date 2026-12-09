@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutriMind: direction C, Bold and playful (card deck)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2A1233;      /* aubergine night: text, primary buttons, tab bar */
+  --aub:#5B2470;     /* aubergine block */
+  --tur:#FFC21A;     /* turmeric */
+  --tur2:#FFE07A;
+  --chili:#D7381F;   /* chili red (white text 4.6:1) */
+  --spin:#1C7F47;    /* spinach green (white text 5.2:1) */
+  --paper:#FFF6E4;   /* screen paper */
+  --white:#FFFFFF;
+  --ink2:#6A5372;    /* secondary text on paper (6.3:1) */
+  --line:#EADCC6;
+  --press:0 5px 0 rgba(42,18,51,1);
+  --lift:0 22px 34px -16px rgba(42,18,51,.55),0 4px 10px -4px rgba(42,18,51,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Gabarito,system-ui,sans-serif;color:var(--ink);background:#F3E9FF;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(circle at 8% 0%,#FFE29A 0,transparent 420px),radial-gradient(circle at 96% 8%,#FFC9BE 0,transparent 380px),#F7EFE6}
+img{display:block}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- page head ---------- */
+.head{max-width:1500px;margin:0 auto;padding:54px 48px 6px;display:flex;gap:40px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.kick{display:inline-block;background:var(--ink);color:var(--tur);font-weight:800;font-size:14px;letter-spacing:.6px;text-transform:uppercase;padding:7px 14px;border-radius:12px;transform:rotate(-2deg)}
+.head h1{font-size:56px;font-weight:900;letter-spacing:-1.8px;line-height:1;margin-top:16px}
+.head h1 em{font-style:normal;background:var(--tur);padding:0 10px;border-radius:14px;display:inline-block;transform:rotate(1.5deg)}
+.head p{font-size:19px;line-height:1.45;color:var(--ink2);margin-top:14px;max-width:760px;font-weight:500}
+.sws{display:flex;gap:14px}
+.sw{width:118px;border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 4px 0 var(--ink);border:2.5px solid var(--ink);font-weight:800;font-size:14px}
+.sw:nth-child(odd){transform:rotate(-2deg)} .sw:nth-child(even){transform:rotate(2deg)}
+.sw i{display:block;height:74px}
+.sw span{display:block;padding:8px 12px 10px;line-height:1.2}
+.sw small{display:block;font-weight:600;color:var(--ink2);font-size:12px}
+
+.grid{display:flex;flex-wrap:wrap;gap:60px 46px;justify-content:center;padding:40px 24px 90px;max-width:1900px;margin:0 auto}
+figure{width:410px}
+figcaption{margin-top:24px;padding:0 10px;font-size:15.5px;line-height:1.4;color:var(--ink2);font-weight:500}
+figcaption b{color:var(--ink);font-weight:800}
+figcaption .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--ink);color:var(--tur);font-size:14px;font-weight:900;margin-right:8px;transform:rotate(-6deg)}
+
+/* ---------- phone ---------- */
+.ph{width:390px;height:844px;border-radius:54px;overflow:hidden;position:relative;background:var(--paper);
+  box-shadow:0 0 0 10px #1A0D20,0 0 0 11px #3d2a45,0 40px 80px -20px rgba(42,18,51,.5);margin:10px}
+.ph::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;z-index:60}
+.ph::after{content:"";position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#fff;z-index:60}
+.sb{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 46px;font-size:16px;font-weight:700;z-index:50;color:var(--ink)}
+.sb.lt{color:#fff}
+.sb svg{height:13px;width:70px}
+.abs{position:absolute}
+
+/* tab bar: aubergine with a turmeric blob on the active tab */
+.tabs{position:absolute;left:0;right:0;bottom:0;height:83px;display:flex;justify-content:space-around;padding:8px 8px 0;background:var(--ink);border-radius:26px 26px 0 0;z-index:40}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;width:66px;font-size:11px;font-weight:700;color:rgba(255,255,255,.72)}
+.tab b{display:grid;place-items:center;width:54px;height:32px;border-radius:16px}
+.tab.on{color:var(--tur)}
+.tab.on b{background:var(--tur);color:var(--ink)}
+.tab.on svg.i{stroke-width:2.6}
+
+/* ---------- type ---------- */
+.h-xl{font-size:36px;font-weight:900;letter-spacing:-1.1px;line-height:38px}
+.h-l{font-size:30px;font-weight:900;letter-spacing:-.9px;line-height:32px}
+.h-m{font-size:22px;font-weight:900;letter-spacing:-.5px;line-height:26px}
+.kick2{font-size:15px;font-weight:700;color:var(--ink2)}
+.meta{font-size:15px;font-weight:600;line-height:20px}
+
+/* ---------- stickers ---------- */
+.stk{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;font-size:15px;font-weight:800;white-space:nowrap;
+  border:3px solid #fff;box-shadow:0 4px 0 rgba(42,18,51,.28),0 8px 14px -6px rgba(42,18,51,.35)}
+.stk svg.i{width:18px;height:18px;stroke-width:2.8}
+.stk.g{background:var(--spin);color:#fff}
+.stk.y{background:var(--tur);color:var(--ink)}
+.stk.r{background:var(--chili);color:#fff}
+.stk.w{background:#fff;color:var(--ink);border-color:var(--ink)}
+.stk.k{background:var(--ink);color:#fff}
+.stk.sm{height:28px;padding:0 10px;font-size:13px;border-width:2.5px;gap:4px}
+.stk.sm svg.i{width:14px;height:14px}
+.burst{position:absolute;width:92px;height:92px;display:grid;place-items:center;text-align:center;filter:drop-shadow(0 4px 0 rgba(42,18,51,.3))}
+.burst svg{position:absolute;inset:0;width:100%;height:100%}
+.burst div{position:relative;font-weight:900;line-height:.9;font-size:13px;letter-spacing:.2px}
+.burst div big{display:block;font-size:30px;letter-spacing:-1px}
+
+/* ---------- controls ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:22px;background:var(--ink);color:var(--tur);font-size:20px;font-weight:900;letter-spacing:-.3px;
+  box-shadow:0 5px 0 #000;width:100%}
+.btn svg.i{width:22px;height:22px;stroke-width:2.8}
+.btn.y{background:var(--tur);color:var(--ink);box-shadow:0 5px 0 #B9850A}
+.btn.g{background:var(--spin);color:#fff;box-shadow:0 5px 0 #0F4A29}
+.rb{width:58px;height:58px;border-radius:22px;display:grid;place-items:center;background:#fff;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);flex:none;color:var(--ink)}
+.rb.sm{width:44px;height:44px;border-radius:16px;border-width:2.5px;box-shadow:0 4px 0 var(--ink)}
+.rb.sm svg.i{width:20px;height:20px}
+.rb.glass{background:rgba(255,255,255,.92);border-color:transparent;box-shadow:0 4px 0 rgba(42,18,51,.35)}
+.chipx{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:16px;background:#fff;border:2.5px solid var(--ink);font-size:16px;font-weight:800;white-space:nowrap;color:var(--ink)}
+.chipx.on{background:var(--ink);color:var(--tur)}
+.chipx svg.i{width:18px;height:18px;stroke-width:2.8}
+.field{display:flex;align-items:center;gap:10px;height:52px;border-radius:20px;background:#fff;border:2.5px solid var(--ink);padding:0 5px 0 14px;font-size:16px;font-weight:600;color:var(--ink2)}
+.field .go{margin-left:auto;width:40px;height:40px;border-radius:14px;background:var(--tur);display:grid;place-items:center;color:var(--ink)}
+
+/* ---------- imagery ---------- */
+.food{border-radius:50%;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 3px 0 rgba(42,18,51,.2)}
+.doodle{position:absolute;border-radius:50%;object-fit:cover;border:3.5px solid #fff;box-shadow:0 5px 0 rgba(42,18,51,.22);z-index:3}
+
+/* ---------- deck ---------- */
+.deck{position:absolute;left:0;right:0}
+.card{position:absolute;left:45px;width:300px;border-radius:34px;padding:14px;box-shadow:var(--lift)}
+.card .photo{width:272px;height:252px;border-radius:24px;object-fit:cover;display:block}
+.card .nm{font-size:30px;font-weight:900;letter-spacing:-1px;line-height:32px;margin-top:12px}
+.card .mt{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.stack{display:flex}
+.stack img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2.5px solid #fff;margin-left:-10px}
+.bk1{transform:rotate(8deg) translate(22px,10px)}
+.bk2{transform:rotate(-7deg) translate(-20px,14px)}
+.front{transform:rotate(-2.5deg)}
+.c-tur{background:var(--tur);color:var(--ink)}
+.c-chili{background:var(--chili);color:#fff}
+.c-spin{background:var(--spin);color:#fff}
+.c-aub{background:var(--aub);color:#fff}
+
+/* ---------- lists ---------- */
+.row{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 14px}
+.row + .row{border-top:2px dashed var(--line)}
+.row .grow{flex:1;min-width:0}
+.row .nm{font-size:17px;font-weight:800;line-height:21px}
+.row .sub{font-size:14px;font-weight:600;color:var(--ink2);line-height:18px}
+.box{background:#fff;border-radius:24px;border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink);overflow:hidden}
+.tick{width:44px;height:44px;border-radius:16px;border:3px solid var(--ink);display:grid;place-items:center;flex:none;background:#fff}
+.tick.on{background:var(--spin);border-color:var(--spin);color:#fff;transform:rotate(-6deg)}
+.tick svg.i{width:24px;height:24px;stroke-width:3.4}
+.done .nm{text-decoration:line-through;text-decoration-thickness:2.5px;color:var(--ink2)}
+.done .food{opacity:.55}
+.secT{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.link{font-size:15px;font-weight:800;color:var(--chili);display:inline-flex;align-items:center;min-height:44px}
+.seg9{display:flex;gap:4px}
+.seg9 i{flex:1;height:14px;border-radius:5px;background:var(--line)}
+.seg9 i.on{background:var(--spin)}
+.stepper{display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:16px;padding:4px}
+.stepper b{font-size:18px;font-weight:900;min-width:22px;text-align:center}
+.stepper span{width:36px;height:36px;border-radius:12px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center}
+.stepper svg.i{width:16px;height:16px;stroke-width:3}
+.bar{height:16px;border-radius:8px;background:rgba(255,255,255,.25);overflow:hidden;border:2.5px solid #fff}
+.bar i{display:block;height:100%;background:var(--tur);border-radius:0 6px 6px 0}
+.mbar{height:14px;border-radius:7px;background:var(--paper);overflow:hidden;border:2px solid var(--ink)}
+.mbar i{display:block;height:100%;border-radius:0 5px 5px 0}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="pot" viewBox="0 0 24 24"><path d="M4 10h16v4a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 10h20M9 6.5c0-1 1-2 3-2s3 1 3 2"/></symbol>
+  <symbol id="jar" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="13" rx="3.5"/><path d="M7 4h10v4H7zM9 14h6"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></symbol>
+  <symbol id="me" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M12 3c3.5 4 6.5 6.5 6.5 11a6.5 6.5 0 0 1-13 0c0-3 1.7-5 3-6.3 0 2.3 1.2 3.3 2.3 3.3C10.8 8 10 5.6 12 3z"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3.6"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3"/></symbol>
+  <symbol id="hat" viewBox="0 0 24 24"><path d="M7 14.5V20h10v-5.5"/><path d="M7 14.5a4.2 4.2 0 0 1-.6-8.3A5 5 0 0 1 12 3a5 5 0 0 1 5.6 3.2 4.2 4.2 0 0 1-.6 8.3z"/><path d="M7 17h10"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-7.5H7"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="burst" viewBox="0 0 100 100"><polygon points="100.0,50.0 90.9,59.3 95.0,71.7 82.8,76.2 81.2,89.1 68.2,87.8 61.1,98.7 50.0,92.0 38.9,98.7 31.8,87.8 18.8,89.1 17.2,76.2 5.0,71.7 9.1,59.3 0.0,50.0 9.1,40.7 5.0,28.3 17.2,23.8 18.8,10.9 31.8,12.2 38.9,1.3 50.0,8.0 61.1,1.3 68.2,12.2 81.2,10.9 82.8,23.8 95.0,28.3 90.9,40.7" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></symbol>
+  <symbol id="sb" viewBox="0 0 70 13"><g fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><rect x="47" y="3" width="16" height="7" rx="1.6"/><rect x="68" y="4.5" width="1.6" height="4" rx=".8" fill-opacity=".45"/></g><path d="M29 4.2a8 8 0 0 1 11 0M31 6.6a5 5 0 0 1 7 0M33 9a2 2 0 0 1 3 0" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="45" y="1" width="22" height="11" rx="3.2" stroke="currentColor" stroke-opacity=".45" fill="none"/></symbol>
+ </defs>
+</svg>
+
+<header class="head">
+ <div>
+  <span class="kick">Direction C</span>
+  <h1>Bold and playful: <em>a card deck</em></h1>
+  <p>Today is a stack of big, tilted dish cards you swipe like a deck: each one wears a colour taken from the food, with sticker tags that answer "is it all at home?" and "how fast?" at a glance.<br>Chunky type, chunky buttons and little food drawings make cooking at home feel like a game, not a chore.</p>
+ </div>
+ <div class="sws">
+  <div class="sw"><i style="background:var(--tur)"></i><span>Turmeric<small>#FFC21A · daal, highlights</small></span></div>
+  <div class="sw"><i style="background:var(--chili)"></i><span>Chili<small>#D7381F · karahi, to buy</small></span></div>
+  <div class="sw"><i style="background:var(--spin)"></i><span>Spinach<small>#1C7F47 · at home, ticks</small></span></div>
+  <div class="sw"><i style="background:var(--aub)"></i><span>Aubergine<small>#2A1233 · ink, buttons</small></span></div>
+ </div>
+</header>
+
+<main class="grid">
+
+<!-- ===================== 1 TODAY ===================== -->
+<figure>
+<div class="ph">
+ <div class="sb"><span>18:42</span><svg viewBox="0 0 70 13"><use href="#sb"/></svg></div>
+ <!-- header -->
+ <div class="abs" style="top:62px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-start">
+  <div><div class="kick2">Tuesday evening</div><div class="h-xl" style="margin-top:2px">Hungry, Sara?</div></div>
+  <div style="width:48px;height:48px;border-radius:18px;background:var(--tur);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:20px;transform:rotate(6deg);box-shadow:0 4px 0 var(--ink)">S</div>
+ </div>
+ <div class="abs" style="top:134px;left:22px;display:flex;gap:8px">
+  <span class="chipx on"><svg class="i"><use href="#flame"/></svg>20 min</span><span class="chipx">45 min</span><span class="chipx">Any time</span>
+ </div>
+ <!-- deck -->
+ <div class="deck" style="top:200px;height:400px">
+  <div class="card c-spin bk1" style="top:6px;height:370px"></div>
+  <div class="card c-chili bk2" style="top:6px;height:370px"></div>
+  <div class="card c-tur front" style="top:4px">
+   <img class="photo" src="../../assets/dishes/daal.webp" alt="Tarka daal">
+   <div class="nm">Tarka daal</div>
+   <div class="mt"><span class="meta">Pakistani · 480 kcal</span>
+    <span class="stack"><img src="../../assets/foods/redlentils.webp" alt=""><img src="../../assets/foods/garlic.webp" alt=""><img src="../../assets/foods/turmeric.webp" alt=""></span></div>
+   <span class="stk g abs" style="top:24px;left:22px;transform:rotate(-7deg)"><svg class="i"><use href="#home"/></svg>All at home!</span>
+   <div class="burst" style="top:196px;right:4px;transform:rotate(10deg);color:#fff"><svg viewBox="0 0 100 100" fill="var(--chili)"><use href="#burst"/></svg><div>READY IN<big>20</big>MIN</div></div>
+  </div>
+  <img class="doodle" src="../../assets/foods/chillipowder.webp" alt="" style="width:50px;height:50px;right:18px;top:-14px;transform:rotate(-14deg)">
+ </div>
+ <!-- actions -->
+ <div class="abs" style="top:612px;left:22px;right:22px;display:flex;gap:12px;align-items:center">
+  <span class="rb" aria-label="Next dish"><svg class="i" style="stroke-width:3"><use href="#x"/></svg></span>
+  <span class="btn"><svg class="i"><use href="#pot"/></svg>Cook this!</span>
+  <span class="rb" aria-label="Save"><svg class="i" style="color:var(--chili);stroke-width:2.8"><use href="#heart"/></svg></span>
+ </div>
+ <div class="abs" style="top:690px;left:22px;right:22px">
+  <div class="field"><svg class="i" style="color:var(--ink)"><use href="#hat"/></svg>Tell the chef what you fancy…<span class="go"><svg class="i" style="width:20px;height:20px"><use href="#mic"/></svg></span></div>
+ </div>
+ <nav class="tabs"><div class="tab on"><b><svg class="i"><use href="#sun"/></svg></b>Today</div><div class="tab"><b><svg class="i"><use href="#jar"/></svg></b>Pantry</div><div class="tab"><b><svg class="i"><use href="#pot"/></svg></b>Cook</div><div class="tab"><b><svg class="i"><use href="#bag"/></svg></b>Shop</div><div class="tab"><b><svg class="i"><use href="#me"/></svg></b>Me</div></nav>
+</div>
+<figcaption><span class="n">1</span><b>Today.</b> Four cards, first one needs nothing bought; swipe for the next, tap "Cook this!", or tell the chef.</figcaption>
+</figure>
+
+<!-- ===================== 2 TODAY + LEFTOVER ===================== -->
+<figure>
+<div class="ph">
+ <div class="sb"><span>13:05</span><svg viewBox="0 0 70 13"><use href="#sb"/></svg></div>
+ <div class="abs" style="top:62px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-start">
+  <div><div class="kick2">Wednesday lunch</div><div class="h-xl" style="margin-top:2px">Leftovers first!</div></div>
+  <div style="width:48px;height:48px;border-radius:18px;background:var(--tur);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:20px;transform:rotate(6deg);box-shadow:0 4px 0 var(--ink)">S</div>
+ </div>
+ <div class="abs" style="top:134px;left:22px;display:flex;gap:8px">
+  <span class="chipx on"><svg class="i"><use href="#flame"/></svg>20 min</span><span class="chipx">45 min</span><span class="chipx">Any time</span>
+ </div>
+ <div class="deck" style="top:200px;height:400px">
+  <div class="card c-tur bk1" style="top:6px;height:370px"></div>
+  <div class="card c-spin bk2" style="top:6px;height:370px"></div>
+  <div class="card c-aub front" style="top:4px">
+   <img class="photo" src="../../assets/dishes/karahi.webp" alt="Chicken karahi">
+   <div class="nm">Chicken karahi</div>
+   <div class="mt"><span class="meta" style="color:#F2E4F7">From Sunday · 610 kcal a plate</span></div>
+   <span class="stk w abs" style="top:24px;left:22px;transform:rotate(-6deg)"><svg class="i" style="color:#2C7FB8"><use href="#snow"/></svg>In your fridge</span>
+   <span class="stk y abs" style="top:62px;left:30px;transform:rotate(3deg)">2 plates left</span>
+   <div class="burst" style="top:196px;right:4px;transform:rotate(-8deg);color:var(--ink)"><svg viewBox="0 0 100 100" fill="var(--tur)"><use href="#burst"/></svg><div>EAT BY<big style="font-size:24px">THU</big></div></div>
+  </div>
+  <img class="doodle" src="../../assets/foods/ginger.webp" alt="" style="width:48px;height:48px;right:20px;top:-8px;transform:rotate(12deg)">
+ </div>
+ <div class="abs" style="top:612px;left:22px;right:22px;display:flex;gap:12px;align-items:center">
+  <span class="rb" aria-label="More: eat 2, clear it"><svg class="i"><use href="#dots"/></svg></span>
+  <span class="btn y"><svg class="i"><use href="#flame"/></svg>Heat a plate · 3 min</span>
+ </div>
+ <div class="abs" style="top:688px;left:22px;right:22px;display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:9px 14px;border:2px dashed var(--line)">
+  <img class="food" src="../../assets/foods/stock.webp" alt="" style="width:36px;height:36px">
+  <span style="font-size:14px;font-weight:600;line-height:18px;color:var(--ink2)">Heat until it steams all through. Swipe for fresh dishes, the chef is still below.</span>
+ </div>
+ <nav class="tabs"><div class="tab on"><b><svg class="i"><use href="#sun"/></svg></b>Today</div><div class="tab"><b><svg class="i"><use href="#jar"/></svg></b>Pantry</div><div class="tab"><b><svg class="i"><use href="#pot"/></svg></b>Cook</div><div class="tab"><b><svg class="i"><use href="#bag"/></svg></b>Shop</div><div class="tab"><b><svg class="i"><use href="#me"/></svg></b>Me</div></nav>
+</div>
+<figcaption><span class="n">2</span><b>Leftover on top.</b> A pot in the fridge jumps to the front as a dark aubergine card with "eat by" on a sticker.</figcaption>
+</figure>
+
+<!-- ===================== 3 COOK ===================== -->
+<figure>
+<div class="ph">
+ <div class="abs" style="top:0;left:0;right:0;height:268px;background:var(--tur);border-radius:0 0 38px 38px"></div>
+ <img class="doodle" src="../../assets/foods/onion.webp" alt="" style="width:46px;height:46px;left:124px;top:58px;transform:rotate(18deg)">
+ <img class="doodle" src="../../assets/foods/lemon.webp" alt="" style="width:34px;height:34px;left:174px;top:80px;transform:rotate(-10deg);z-index:1">
+ <div class="sb"><span>18:57</span><svg viewBox="0 0 70 13"><use href="#sb"/></svg></div>
+ <div class="abs" style="top:62px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center">
+  <div class="h-xl">Cook</div>
+  <span class="rb sm" style="margin-right:4px" aria-label="Favourites"><svg class="i" style="color:var(--chili)"><use href="#heart"/></svg></span>
+ </div>
+ <div class="abs" style="top:118px;left:22px;right:22px"><div class="field"><svg class="i" style="color:var(--ink)"><use href="#search"/></svg>Dishes, or what's in the fridge</div></div>
+ <div class="abs" style="top:186px;left:22px;right:0;display:flex;gap:8px;overflow:hidden">
+  <span class="chipx on"><svg class="i"><use href="#home"/></svg>With what I have</span><span class="chipx">Under 30</span><span class="chipx">Halal</span><span class="chipx">Veggie</span>
+ </div>
+ <!-- cooking now -->
+ <div class="abs" style="top:284px;left:22px;right:22px;height:84px;background:var(--ink);border-radius:24px;display:flex;align-items:center;gap:12px;padding:0 12px;color:#fff;box-shadow:0 5px 0 #000">
+  <img src="../../assets/dishes/karahi.webp" alt="" style="width:58px;height:58px;border-radius:18px;object-fit:cover;border:3px solid var(--tur);transform:rotate(-5deg)">
+  <div style="flex:1"><div style="font-size:13px;font-weight:800;color:var(--tur);letter-spacing:.4px">STEP 4 OF 7</div><div style="font-size:18px;font-weight:900;line-height:22px">Karahi</div></div>
+  <div style="text-align:right"><div style="font-size:28px;font-weight:900;color:var(--tur);font-variant-numeric:tabular-nums;letter-spacing:-.5px">08:42</div></div>
+  <span style="width:44px;height:44px;border-radius:15px;background:var(--tur);color:var(--ink);display:grid;place-items:center"><svg class="i"><use href="#pause"/></svg></span>
+ </div>
+ <!-- cook again -->
+ <div class="abs" style="top:388px;left:22px;right:22px"><div class="secT"><span class="h-m">Cook again</span><span class="link">See all</span></div></div>
+ <div class="abs" style="top:436px;left:22px;right:0;display:flex;gap:14px">
+  <div style="width:104px;background:var(--chili);border-radius:22px;padding:6px 6px 8px;transform:rotate(-3deg);box-shadow:0 5px 0 rgba(42,18,51,.25);color:#fff"><img src="../../assets/dishes/schnitzel.webp" alt="" style="width:92px;height:84px;border-radius:16px;object-fit:cover"><div style="font-size:14px;font-weight:800;margin:6px 4px 0">Schnitzel</div></div>
+  <div style="width:104px;background:var(--spin);border-radius:22px;padding:6px 6px 8px;transform:rotate(2deg);box-shadow:0 5px 0 rgba(42,18,51,.25);color:#fff"><img src="../../assets/dishes/alooparatha.webp" alt="" style="width:92px;height:84px;border-radius:16px;object-fit:cover"><div style="font-size:14px;font-weight:800;margin:6px 4px 0">Aloo paratha</div></div>
+  <div style="width:104px;background:var(--aub);border-radius:22px;padding:6px 6px 8px;transform:rotate(-2deg);box-shadow:0 5px 0 rgba(42,18,51,.25);color:#fff"><img src="../../assets/dishes/shakshuka.webp" alt="" style="width:92px;height:84px;border-radius:16px;object-fit:cover"><div style="font-size:14px;font-weight:800;margin:6px 4px 0">Shakshuka</div></div>
+ </div>
+ <!-- grid -->
+ <div class="abs" style="top:584px;left:22px;right:22px"><div class="secT"><span class="h-m">With what you have</span></div></div>
+ <div class="abs" style="top:628px;left:22px;right:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+  <div style="background:var(--spin);border-radius:26px;padding:8px;color:#fff;position:relative"><img src="../../assets/dishes/chana.webp" alt="" style="width:100%;height:116px;border-radius:20px;object-fit:cover"><div style="font-size:18px;font-weight:900;margin:8px 6px 0">Chana masala</div><span class="stk y sm abs" style="top:-6px;right:-4px;transform:rotate(7deg)">25 min</span></div>
+  <div style="background:var(--tur);border-radius:26px;padding:8px;position:relative"><img src="../../assets/dishes/khichdi.webp" alt="" style="width:100%;height:116px;border-radius:20px;object-fit:cover"><div style="font-size:18px;font-weight:900;margin:8px 6px 0">Khichdi</div><span class="stk g sm abs" style="top:-6px;right:-4px;transform:rotate(-6deg)"><svg class="i"><use href="#home"/></svg>All home</span></div>
+ </div>
+ <nav class="tabs"><div class="tab"><b><svg class="i"><use href="#sun"/></svg></b>Today</div><div class="tab"><b><svg class="i"><use href="#jar"/></svg></b>Pantry</div><div class="tab on"><b><svg class="i"><use href="#pot"/></svg></b>Cook</div><div class="tab"><b><svg class="i"><use href="#bag"/></svg></b>Shop</div><div class="tab"><b><svg class="i"><use href="#me"/></svg></b>Me</div></nav>
+</div>
+<figcaption><span class="n">3</span><b>Cook.</b> Browse by colour cards; a running cooking session stays pinned on top with its timer.</figcaption>
+</figure>
+
+<!-- ===================== 4 DISH DETAIL ===================== -->
+<figure>
+<div class="ph">
+ <div class="abs" style="top:0;left:0;right:0;height:372px;background:var(--chili);border-radius:0 0 42px 42px"></div>
+ <img class="doodle" src="../../assets/foods/tomato.webp" alt="" style="width:62px;height:62px;left:-12px;top:250px;transform:rotate(-12deg)">
+ <img class="doodle" src="../../assets/foods/ginger.webp" alt="" style="width:46px;height:46px;right:16px;top:296px;transform:rotate(14deg)">
+ <div class="sb lt"><span>18:44</span><svg viewBox="0 0 70 13"><use href="#sb"/></svg></div>
+ <div class="abs" style="top:56px;left:20px;right:20px;display:flex;justify-content:space-between;z-index:5">
+  <span class="rb sm glass"><svg class="i"><use href="#back"/></svg></span>
+  <span style="display:flex;gap:10px"><span class="rb sm glass"><svg class="i"><use href="#share"/></svg></span><span class="rb sm glass"><svg class="i" style="color:var(--chili);fill:var(--chili)"><use href="#heart"/></svg></span></span>
+ </div>
+ <div class="abs" style="top:92px;left:73px;width:244px;height:244px;transform:rotate(3deg);border-radius:32px;border:5px solid #fff;overflow:hidden;box-shadow:var(--lift)"><img src="../../assets/dishes/karahi.webp" alt="Chicken karahi" style="width:100%;height:100%;object-fit:cover"></div>
+ <span class="stk w abs" style="top:110px;left:40px;transform:rotate(-8deg);z-index:4"><svg class="i" style="color:var(--chili)"><use href="#cart"/></svg>Buy 2 things</span>
+ <div class="burst" style="top:258px;left:262px;transform:rotate(12deg);color:var(--ink);z-index:4"><svg viewBox="0 0 100 100" fill="var(--tur)"><use href="#burst"/></svg><div>READY IN<big>40</big>MIN</div></div>
+
+ <div class="abs" style="top:388px;left:22px;right:22px">
+  <div class="h-l">Chicken karahi</div>
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+   <span class="stk w sm" style="box-shadow:none">Pakistani</span><span class="stk w sm" style="box-shadow:none">610 kcal</span><span class="stk w sm" style="box-shadow:none">42 g protein</span>
+  </div>
+  <div class="box" style="margin-top:16px;padding:12px 14px;display:flex;align-items:center;gap:14px">
+   <div style="flex:1"><div style="font-size:17px;font-weight:900">7 of 9 at home</div><div class="seg9" style="margin-top:8px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+   <div class="stepper"><span><svg class="i"><use href="#minus"/></svg></span><b>2</b><span><svg class="i"><use href="#plus"/></svg></span></div>
+  </div>
+  <div class="secT" style="margin-top:12px;margin-bottom:2px"><span class="h-m" style="font-size:19px">Still to buy</span><span class="link">Add both to Shop</span></div>
+  <div style="display:flex;gap:10px">
+   <div style="flex:1;display:flex;align-items:center;gap:8px;background:#fff;border-radius:18px;padding:6px 8px;border:2px solid var(--line)"><img class="food" src="../../assets/foods/tomato.webp" alt="" style="width:40px;height:40px"><div><div style="font-size:15px;font-weight:800">Tomatoes</div><div style="font-size:13px;font-weight:600;color:var(--chili)">4 to buy</div></div></div>
+   <div style="flex:1;display:flex;align-items:center;gap:8px;background:#fff;border-radius:18px;padding:6px 8px;border:2px solid var(--line)"><img class="food" src="../../assets/foods/ginger.webp" alt="" style="width:40px;height:40px"><div><div style="font-size:15px;font-weight:800">Ginger</div><div style="font-size:13px;font-weight:600;color:var(--chili)">1 thumb</div></div></div>
+  </div>
+ </div>
+ <div class="abs" style="left:0;right:0;bottom:83px;padding:16px 22px 14px;background:linear-gradient(rgba(255,246,228,0),var(--paper) 30%)">
+  <span class="btn"><svg class="i"><use href="#flame"/></svg>Start cooking</span>
+ </div>
+ <nav class="tabs"><div class="tab on"><b><svg class="i"><use href="#sun"/></svg></b>Today</div><div class="tab"><b><svg class="i"><use href="#jar"/></svg></b>Pantry</div><div class="tab"><b><svg class="i"><use href="#pot"/></svg></b>Cook</div><div class="tab"><b><svg class="i"><use href="#bag"/></svg></b>Shop</div><div class="tab"><b><svg class="i"><use href="#me"/></svg></b>Me</div></nav>
+</div>
+<figcaption><span class="n">4</span><b>Dish.</b> The card grows into a chili-red page: what is home, what to buy, one big "Start cooking".</figcaption>
+</figure>
+
+<!-- ===================== 5 SHOP IN THE STORE ===================== -->
+<figure>
+<div class="ph">
+ <div class="abs" style="top:0;left:0;right:0;height:258px;background:var(--spin);border-radius:0 0 38px 38px"></div>
+ <img class="doodle" src="../../assets/foods/carrot.webp" alt="" style="width:58px;height:58px;right:-10px;top:64px;transform:rotate(-16deg)">
+ <div class="sb lt"><span>17:20</span><svg viewBox="0 0 70 13"><use href="#sb"/></svg></div>
+ <div class="abs" style="top:62px;left:22px;right:22px;color:#fff">
+  <div style="font-size:15px;font-weight:700;opacity:.9">At the shop</div>
+  <div class="h-xl" style="margin-top:2px">6 of 11 in the bag</div>
+  <div class="bar" style="margin-top:14px"><i style="width:55%"></i></div>
+  <div style="display:flex;gap:8px;margin-top:16px">
+   <span class="chipx" style="border-color:#fff;background:transparent;color:#fff">Plan</span>
+   <span class="chipx on" style="background:#fff;color:var(--spin);border-color:#fff"><svg class="i"><use href="#cart"/></svg>In the store</span>
+  </div>
+ </div>
+ <span class="stk y sm abs" style="top:216px;right:18px;transform:rotate(5deg)">5 at home: skip</span>
+
+ <div class="abs" style="top:276px;left:22px;right:22px">
+  <div class="secT" style="margin-bottom:8px"><span class="h-m" style="font-size:19px">Veg and fruit</span></div>
+  <div class="box">
+   <div class="row"><img class="food" src="../../assets/foods/tomato.webp" alt="" style="width:46px;height:46px"><div class="grow"><div class="nm">Tomatoes</div><div class="sub">4 · for karahi</div></div><span class="tick" aria-label="Not in basket"><svg class="i"><use href="#check"/></svg></span></div>
+   <div class="row"><img class="food" src="../../assets/foods/ginger.webp" alt="" style="width:46px;height:46px"><div class="grow"><div class="nm">Ginger</div><div class="sub">1 thumb · for karahi</div></div><span class="tick" aria-label="Not in basket"><svg class="i"><use href="#check"/></svg></span></div>
+   <div class="row done"><img class="food" src="../../assets/foods/spinach.webp" alt="" style="width:46px;height:46px"><div class="grow"><div class="nm">Spinach</div><div class="sub">300 g · for chana</div></div><span class="tick on" aria-label="In basket"><svg class="i"><use href="#check"/></svg></span></div>
+  </div>
+  <div class="secT" style="margin:16px 0 8px"><span class="h-m" style="font-size:19px">Fridge</span></div>
+  <div class="box">
+   <div class="row"><img class="food" src="../../assets/foods/yoghurt.webp" alt="" style="width:46px;height:46px"><div class="grow"><div class="nm">Yoghurt</div><div class="sub">500 g · running low</div></div><span class="tick" aria-label="Not in basket"><svg class="i"><use href="#check"/></svg></span></div>
+   <div class="row done"><img class="food" src="../../assets/foods/eggs.webp" alt="" style="width:46px;height:46px"><div class="grow"><div class="nm">Eggs</div><div class="sub">10 · for shakshuka</div></div><span class="tick on" aria-label="In basket"><svg class="i"><use href="#check"/></svg></span></div>
+  </div>
+ </div>
+ <div class="abs" style="left:0;right:0;bottom:83px;padding:16px 22px 14px;background:linear-gradient(rgba(255,246,228,0),var(--paper) 30%)">
+  <span class="btn g"><svg class="i"><use href="#home"/></svg>Home! Put 6 away</span>
+ </div>
+ <nav class="tabs"><div class="tab"><b><svg class="i"><use href="#sun"/></svg></b>Today</div><div class="tab"><b><svg class="i"><use href="#jar"/></svg></b>Pantry</div><div class="tab"><b><svg class="i"><use href="#pot"/></svg></b>Cook</div><div class="tab on"><b><svg class="i"><use href="#bag"/></svg></b>Shop</div><div class="tab"><b><svg class="i"><use href="#me"/></svg></b>Me</div></nav>
+</div>
+<figcaption><span class="n">5</span><b>Shop, in the store.</b> Big 44 pt ticks by aisle, a progress bar to chase, and one tap to put it all in the pantry.</figcaption>
+</figure>
+
+<!-- ===================== 6 ME ===================== -->
+<figure>
+<div class="ph">
+ <div class="abs" style="top:0;left:0;right:0;height:300px;background:var(--aub);border-radius:0 0 38px 38px"></div>
+ <img class="doodle" src="../../assets/foods/coriander.webp" alt="" style="width:52px;height:52px;right:24px;top:66px;transform:rotate(14deg)">
+ <img class="doodle" src="../../assets/foods/lime.webp" alt="" style="width:34px;height:34px;right:84px;top:110px;transform:rotate(-8deg)">
+ <div class="sb lt"><span>21:10</span><svg viewBox="0 0 70 13"><use href="#sb"/></svg></div>
+ <div class="abs" style="top:64px;left:22px;right:22px;color:#fff">
+  <div style="width:78px;height:78px;border-radius:26px;background:var(--tur);color:var(--ink);border:4px solid #fff;display:grid;place-items:center;font-size:36px;font-weight:900;transform:rotate(-6deg);box-shadow:0 5px 0 rgba(0,0,0,.3)">S</div>
+  <div class="h-xl" style="margin-top:14px">Sara</div>
+  <div style="font-size:15px;font-weight:600;opacity:.88;margin-top:2px">Cooking for 2 · Halal · Leipzig</div>
+  <div style="display:flex;gap:8px;margin-top:14px">
+   <span class="stk y sm" style="transform:rotate(-3deg)"><svg class="i"><use href="#flame"/></svg>Cooked 4× this week</span>
+   <span class="stk g sm" style="transform:rotate(2deg)">3 leftovers saved</span>
+  </div>
+ </div>
+ <div class="abs" style="top:316px;left:22px;right:22px">
+  <div class="box" style="padding:14px 16px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:17px;font-weight:900">Today's food</span><span style="font-size:13px;font-weight:700;color:var(--ink2)">add-on</span></div>
+   <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-top:10px"><span>1,240 kcal</span><span style="color:var(--ink2)">of 2,100</span></div>
+   <div class="mbar" style="margin-top:5px"><i style="width:59%;background:var(--tur)"></i></div>
+   <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-top:10px"><span>62 g protein</span><span style="color:var(--ink2)">of 90 g</span></div>
+   <div class="mbar" style="margin-top:5px"><i style="width:69%;background:var(--spin)"></i></div>
+   <div style="display:flex;align-items:center;gap:6px;margin-top:8px;min-height:36px;font-size:15px;font-weight:800;color:var(--chili)"><svg class="i" style="width:18px;height:18px;stroke-width:3"><use href="#plus"/></svg>Add what you ate</div>
+  </div>
+  <div class="secT" style="margin:16px 0 8px"><span class="h-m" style="font-size:19px">Favourites</span><span class="link" style="min-height:auto">See all 9</span></div>
+  <div style="display:flex;gap:12px">
+   <img src="../../assets/dishes/biryani.webp" alt="Biryani" style="width:74px;height:74px;border-radius:22px;object-fit:cover;border:3.5px solid var(--tur);transform:rotate(-4deg)">
+   <img src="../../assets/dishes/butterchicken.webp" alt="Butter chicken" style="width:74px;height:74px;border-radius:22px;object-fit:cover;border:3.5px solid var(--chili);transform:rotate(3deg)">
+   <img src="../../assets/dishes/kaesespaetzle.webp" alt="Kaesespaetzle" style="width:74px;height:74px;border-radius:22px;object-fit:cover;border:3.5px solid var(--spin);transform:rotate(-2deg)">
+   <img src="../../assets/dishes/ramen.webp" alt="Ramen" style="width:74px;height:74px;border-radius:22px;object-fit:cover;border:3.5px solid var(--aub);transform:rotate(4deg)">
+  </div>
+  <div class="box" style="margin-top:16px;box-shadow:none;border-width:2px">
+   <div class="row" style="min-height:52px"><div class="grow"><div class="nm" style="font-size:16px">Allergies</div></div><span class="stk r sm" style="box-shadow:none">Peanuts</span><svg class="i" style="width:18px;color:var(--ink2)"><use href="#chev"/></svg></div>
+   <div class="row" style="min-height:52px"><div class="grow"><div class="nm" style="font-size:16px">Kitchen</div></div><span style="font-size:14px;font-weight:700;color:var(--ink2)">Shared with Ali</span><svg class="i" style="width:18px;color:var(--ink2)"><use href="#chev"/></svg></div>
+  </div>
+ </div>
+ <nav class="tabs"><div class="tab"><b><svg class="i"><use href="#sun"/></svg></b>Today</div><div class="tab"><b><svg class="i"><use href="#jar"/></svg></b>Pantry</div><div class="tab"><b><svg class="i"><use href="#pot"/></svg></b>Cook</div><div class="tab"><b><svg class="i"><use href="#bag"/></svg></b>Shop</div><div class="tab on"><b><svg class="i"><use href="#me"/></svg></b>Me</div></nav>
+</div>
+<figcaption><span class="n">6</span><b>Me.</b> An aubergine profile with playful stats; nutrition lives here as a small add-on card, with favourites and allergies.</figcaption>
+</figure>
+
+</main>
+</body>
+</html>

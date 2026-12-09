@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutriMind: Direction D, Warm kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --esp:#2A1510; --esp2:#1F0F0B; --plate:#3B2119; --plate2:#4A2B21;
+  --cream:#F7E8D0; --cream2:rgba(247,232,208,.70); --cream3:rgba(247,232,208,.46);
+  --hair:rgba(247,232,208,.10);
+  --mango:#FFB727; --saffron:#F29A2E; --ember:#E0662A;
+  --leafD:#A6DDB1; --leafDbg:rgba(120,200,140,.15);
+  --mangoDbg:rgba(255,183,39,.16);
+  --chiliD:#FF9B80; --chiliDbg:rgba(255,120,90,.15);
+  /* daylight */
+  --paper:#F8F1E6; --ink:#2A1510; --ink2:#6E5247; --ink3:#9A8075; --lineL:#EADCCB;
+  --leaf:#2E7A4B; --leaf100:#E2F1E6; --chili:#B8361F; --chili100:#FBE4DF;
+  --glow:0 34px 60px -18px rgba(0,0,0,.75),0 0 90px -10px rgba(255,160,40,.32);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Figtree,system-ui,sans-serif;background:#140907;color:var(--cream);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(ellipse 1200px 500px at 50% -120px,rgba(255,170,60,.16),transparent 70%)}
+img{display:block}
+.serif{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto}
+
+/* ---------- page head ---------- */
+.head{max-width:1360px;margin:0 auto;padding:56px 40px 10px;display:flex;gap:48px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.head .k{font-size:13px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--mango)}
+.head h1{font-family:Fraunces,serif;font-weight:500;font-size:56px;line-height:60px;letter-spacing:-1.5px;margin-top:10px}
+.head h1 em{font-style:italic;color:var(--mango)}
+.head p{font-size:18px;line-height:27px;color:var(--cream2);max-width:640px;margin-top:14px}
+.sws{display:flex;gap:14px}
+.sw{width:118px}
+.sw i{display:block;height:118px;border-radius:50%;box-shadow:0 18px 30px -14px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08)}
+.sw b{display:block;font-size:14px;margin-top:12px}
+.sw span{font-size:12.5px;color:var(--cream3);font-weight:500}
+
+/* ---------- grid ---------- */
+.grid{display:flex;flex-wrap:wrap;gap:60px 46px;justify-content:center;padding:44px 24px 90px;max-width:1460px;margin:0 auto}
+figure{width:410px}
+figcaption{margin-top:24px;padding:0 10px;font-size:15px;line-height:22px;color:var(--cream2)}
+figcaption b{color:var(--cream);font-weight:700}
+figcaption .n{font-family:Fraunces,serif;font-style:italic;color:var(--mango);font-size:18px;margin-right:6px}
+
+/* ---------- phone ---------- */
+.ph{width:390px;height:844px;border-radius:54px;overflow:hidden;position:relative;background:var(--esp);margin:10px;color:var(--cream);
+  box-shadow:0 0 0 10px #0B0504,0 0 0 11px #3a2620,0 50px 90px -24px rgba(0,0,0,.9)}
+.ph::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;z-index:60}
+.ph::after{content:"";position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--cream);z-index:60;opacity:.9}
+.ph.light{background:var(--paper);color:var(--ink)}
+.ph.light::after{background:var(--ink)}
+.lamp{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 340px 300px at 50% 250px,rgba(255,168,50,.20),transparent 72%),
+             linear-gradient(180deg,#331A13 0,var(--esp) 300px,var(--esp2) 844px)}
+.sb{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 46px;font-size:16px;font-weight:700;z-index:50}
+.scr{position:absolute;inset:0}
+.abs{position:absolute}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* tab bar */
+.tabs{position:absolute;left:0;right:0;bottom:0;height:83px;display:flex;justify-content:space-around;padding:8px 6px 0;z-index:40;
+  background:rgba(24,12,9,.86);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:.5px solid var(--hair)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;font-size:10.5px;font-weight:600;color:var(--cream3)}
+.tab.on{color:var(--mango)}
+.tab.on svg{stroke-width:2.3}
+.light .tabs{background:rgba(248,241,230,.9);border-top:.5px solid var(--lineL)}
+.light .tab{color:var(--ink3)}
+.light .tab.on{color:var(--ink)}
+
+/* type */
+.kick{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--saffron)}
+.disp{font-family:Fraunces,serif;font-weight:500;letter-spacing:-.8px}
+.meta{font-size:14px;font-weight:500;color:var(--cream2);letter-spacing:.1px}
+.fn{font-size:13px;font-weight:500;color:var(--cream3)}
+
+/* controls */
+.seg{display:flex;background:rgba(247,232,208,.07);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px var(--hair)}
+.seg span{flex:1;height:34px;display:grid;place-items:center;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--cream2)}
+.seg span.on{background:var(--cream);color:var(--esp)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:28px;background:linear-gradient(180deg,#FFC23F,#F7A21B);color:#2A1510;font-size:17.5px;font-weight:800;
+  box-shadow:0 14px 30px -12px rgba(255,170,40,.75),inset 0 1px 0 rgba(255,255,255,.45)}
+.cta.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(247,232,208,.35)}
+.cta.ink{background:var(--esp);color:var(--cream);box-shadow:0 14px 28px -14px rgba(42,21,16,.8)}
+.rb{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:rgba(247,232,208,.08);box-shadow:inset 0 0 0 1px var(--hair);flex:none}
+.rb.glass{background:rgba(31,15,11,.55);backdrop-filter:blur(12px)}
+.rb.lg{width:56px;height:56px;border-radius:28px}
+.tag{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.tag svg.i{width:14px;height:14px;stroke-width:2.6}
+.tag.ok{background:var(--leafDbg);color:var(--leafD)}
+.tag.low{background:var(--mangoDbg);color:var(--mango)}
+.tag.buy{background:var(--chiliDbg);color:var(--chiliD)}
+.tag.cr{background:var(--cream);color:var(--esp)}
+.light .tag.ok{background:var(--leaf100);color:var(--leaf)}
+.light .tag.buy{background:var(--chili100);color:var(--chili)}
+
+/* imagery */
+.plate{position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 38%,#4B2B20,#2E1812 70%);
+  box-shadow:inset 0 2px 0 rgba(255,220,170,.08),inset 0 -12px 30px rgba(0,0,0,.35),0 40px 60px -20px rgba(0,0,0,.8)}
+.dish{position:absolute;border-radius:50%;object-fit:cover;box-shadow:var(--glow)}
+.th{border-radius:50%;object-fit:cover;flex:none;box-shadow:0 10px 18px -8px rgba(0,0,0,.8)}
+.food{border-radius:50%;object-fit:cover;flex:none;background:#F7E8D0}
+
+/* lists */
+.grp{background:rgba(247,232,208,.05);border-radius:22px;box-shadow:inset 0 0 0 1px var(--hair);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px}
+.row + .row{border-top:.5px solid var(--hair)}
+.row .g{flex:1;min-width:0}
+.row .nm{font-size:16px;font-weight:600;line-height:21px}
+.row .sub{font-size:12.5px;color:var(--cream3);font-weight:500;line-height:16px}
+.light .grp{background:#fff;box-shadow:0 1px 2px rgba(42,21,16,.05),0 6px 18px -6px rgba(42,21,16,.12)}
+.light .row + .row{border-top:.5px solid var(--lineL)}
+.light .row .sub{color:var(--ink2)}
+.tick{width:28px;height:28px;border-radius:14px;box-shadow:inset 0 0 0 2px #D8C2AA;display:grid;place-items:center;flex:none}
+.tick.on{background:var(--leaf);box-shadow:none;color:#fff}
+.tick svg.i{width:16px;height:16px;stroke-width:3}
+.done .nm{color:var(--ink3);text-decoration:line-through}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(247,232,208,.25)}
+.dots i.on{width:18px;background:var(--mango)}
+.chef{display:flex;align-items:center;gap:10px;height:46px;border-radius:23px;padding:0 6px 0 16px;background:rgba(247,232,208,.06);box-shadow:inset 0 0 0 1px rgba(247,232,208,.14);font-size:15px;color:var(--cream3)}
+.chef .go{margin-left:auto;width:34px;height:34px;border-radius:17px;background:rgba(255,183,39,.16);color:var(--mango);display:grid;place-items:center}
+.chef .go svg{width:18px;height:18px}
+.chef > svg.i{color:var(--mango);width:20px;height:20px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="pot" viewBox="0 0 24 24"><path d="M4 10h16v4a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 10h20M9 6.5c0-1 1-2 3-2s3 1 3 2"/></symbol>
+  <symbol id="jar" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="13" rx="3.5"/><path d="M7 4h10v4H7zM9 14h6"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></symbol>
+  <symbol id="me" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+  <symbol id="sb" viewBox="0 0 70 13"><rect x="0" y="8" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="7.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="13" rx="1" fill="currentColor"/><path d="M29 4.2a8 8 0 0 1 11 0M31 6.6a5 5 0 0 1 7 0M33 9a2 2 0 0 1 3 0" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="45" y="1" width="22" height="11" rx="3.2" stroke="currentColor" stroke-opacity=".4" fill="none"/><rect x="47" y="3" width="16" height="7" rx="1.6" fill="currentColor"/><rect x="68" y="4.5" width="1.6" height="4" rx=".8" fill="currentColor" fill-opacity=".4"/></symbol>
+ </defs>
+</svg>
+
+<header class="head">
+ <div>
+  <div class="k">NutriMind · Direction D</div>
+  <h1>Warm kitchen, <em>rich and cosy</em></h1>
+  <p>The app as your kitchen at 7 in the evening: deep espresso walls, one warm lamp, and the food glowing on dark plates.<br>
+  Magazine type for dish names, quiet small details, mango only where your thumb should go. In the supermarket it switches to daylight.</p>
+ </div>
+ <div class="sws">
+  <div class="sw"><i style="background:#2A1510"></i><b>Espresso</b><br><span>#2A1510 · walls</span></div>
+  <div class="sw"><i style="background:radial-gradient(circle at 50% 38%,#4B2B20,#2E1812 70%)"></i><b>Plate</b><br><span>#3B2119 · cards, plates</span></div>
+  <div class="sw"><i style="background:linear-gradient(160deg,#FFC23F,#F29A2E)"></i><b>Mango saffron</b><br><span>#FFB727 · action</span></div>
+  <div class="sw"><i style="background:#F7E8D0"></i><b>Cream</b><br><span>#F7E8D0 · text, daylight</span></div>
+ </div>
+</header>
+
+<main class="grid">
+
+<!-- ================= 1 TODAY ================= -->
+<figure>
+<div class="ph">
+ <div class="lamp"></div>
+ <div class="scr">
+  <div class="sb"><span>19:12</span><svg viewBox="0 0 70 13" width="70"><use href="#sb"/></svg></div>
+  <div class="abs" style="top:62px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:flex-end">
+   <div>
+    <div class="fn" style="font-weight:600;letter-spacing:.3px">Tuesday evening · 3 °C in Köln</div>
+    <div class="disp" style="font-size:32px;line-height:38px;margin-top:2px">What’s for dinner?</div>
+   </div>
+  </div>
+  <div class="abs seg" style="top:124px;left:24px;right:24px"><span>20 min</span><span class="on">45 min</span><span>Slow</span></div>
+
+  <div class="plate" style="top:184px;left:43px;width:304px;height:304px"></div>
+  <img class="dish" src="../../assets/dishes/karahi.webp" style="top:200px;left:59px;width:272px;height:272px" alt="Chicken karahi">
+  <span class="abs tag ok" style="top:448px;left:50%;transform:translateX(-50%);background:#21351F;box-shadow:0 6px 16px -6px #000"><svg class="i"><use href="#home"/></svg>All at home</span>
+
+  <div class="abs" style="top:496px;left:0;right:0;text-align:center">
+   <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+   <div class="kick" style="margin-top:16px">Pakistani · tonight’s pick</div>
+   <div class="disp" style="font-size:40px;line-height:44px;margin-top:6px">Chicken karahi</div>
+   <div class="meta" style="margin-top:6px">40 min &nbsp;·&nbsp; serves 2 &nbsp;·&nbsp; 610 kcal</div>
+  </div>
+  <div class="abs" style="top:640px;left:24px;right:24px;display:flex;gap:12px">
+   <div class="cta" style="flex:1"><svg class="i"><use href="#pot"/></svg>Cook this</div>
+   <div class="rb lg"><svg class="i"><use href="#heart"/></svg></div>
+  </div>
+  <div class="abs chef" style="top:706px;left:24px;right:24px"><svg class="i"><use href="#spark"/></svg>Tell the chef what you feel like…<span class="go"><svg class="i"><use href="#up"/></svg></span></div>
+ </div>
+ <nav class="tabs"><div class="tab on"><svg class="i"><use href="#sun"/></svg>Today</div><div class="tab"><svg class="i"><use href="#jar"/></svg>Pantry</div><div class="tab"><svg class="i"><use href="#pot"/></svg>Cook</div><div class="tab"><svg class="i"><use href="#bag"/></svg>Shop</div><div class="tab"><svg class="i"><use href="#me"/></svg>Me</div></nav>
+</div>
+<figcaption><span class="n">1</span><b>Today.</b> One dish under one lamp: the photo glows on its plate, the name reads like a menu, mango marks the only thing to tap.</figcaption>
+</figure>
+
+<!-- ================= 2 TODAY + LEFTOVER ================= -->
+<figure>
+<div class="ph">
+ <div class="lamp" style="background:radial-gradient(ellipse 300px 280px at 44% 250px,rgba(255,168,50,.20),transparent 72%),linear-gradient(180deg,#331A13 0,var(--esp) 300px,var(--esp2) 844px)"></div>
+ <div class="scr">
+  <div class="sb"><span>13:05</span><svg viewBox="0 0 70 13" width="70"><use href="#sb"/></svg></div>
+  <div class="abs" style="top:62px;left:24px;right:24px">
+   <div class="fn" style="font-weight:600;letter-spacing:.3px">Wednesday lunch</div>
+   <div class="disp" style="font-size:32px;line-height:38px;margin-top:2px">Something’s waiting</div>
+  </div>
+  <div class="abs seg" style="top:124px;left:24px;right:24px"><span class="on">20 min</span><span>45 min</span><span>Slow</span></div>
+
+  <!-- next dish peeking -->
+  <div class="plate" style="top:222px;left:338px;width:220px;height:220px;opacity:.75"></div>
+  <img class="dish" src="../../assets/dishes/shakshuka.webp" style="top:234px;left:350px;width:196px;height:196px;opacity:.55;filter:saturate(.8)" alt="">
+  <!-- leftover -->
+  <div class="plate" style="top:184px;left:24px;width:304px;height:304px"></div>
+  <img class="dish" src="../../assets/dishes/daal.webp" style="top:200px;left:40px;width:272px;height:272px" alt="Daal">
+  <span class="abs tag cr" style="top:206px;left:40px;height:30px;padding:0 12px;font-size:13px;box-shadow:0 8px 18px -8px #000"><svg class="i"><use href="#snow"/></svg>In your fridge</span>
+
+  <div class="abs" style="top:500px;left:24px;right:24px">
+   <div style="display:flex;justify-content:space-between;align-items:center"><div class="kick">Leftover · cooked Sunday</div><div class="dots" style="justify-content:flex-end"><i class="on"></i><i></i><i></i><i></i></div></div>
+   <div class="disp" style="font-size:40px;line-height:44px;margin-top:8px">Your daal</div>
+   <div style="display:flex;gap:8px;margin-top:10px">
+    <span class="tag low"><svg class="i"><use href="#clock"/></svg>Eat by Thursday</span>
+    <span class="tag" style="background:rgba(247,232,208,.08);color:var(--cream2)">2 servings · 5 min warm-up</span>
+   </div>
+  </div>
+  <div class="abs" style="top:640px;left:24px;right:24px;display:flex;gap:12px">
+   <div class="cta ghost" style="flex:1;box-shadow:inset 0 0 0 1.5px var(--mango);color:var(--mango)">Eat a serving</div>
+   <div class="rb lg"><svg class="i"><use href="#dots"/></svg></div>
+  </div>
+  <div class="abs chef" style="top:706px;left:24px;right:24px"><svg class="i"><use href="#spark"/></svg><span style="color:var(--cream)">“with rice and a fried egg”</span><span class="go" style="background:var(--mango);color:var(--esp)"><svg class="i"><use href="#up"/></svg></span></div>
+ </div>
+ <nav class="tabs"><div class="tab on"><svg class="i"><use href="#sun"/></svg>Today</div><div class="tab"><svg class="i"><use href="#jar"/></svg>Pantry</div><div class="tab"><svg class="i"><use href="#pot"/></svg>Cook</div><div class="tab"><svg class="i"><use href="#bag"/></svg>Shop</div><div class="tab"><svg class="i"><use href="#me"/></svg>Me</div></nav>
+</div>
+<figcaption><span class="n">2</span><b>Today, with a leftover.</b> The pot in the fridge takes the first plate with a cream label; the next dish peeks in at the edge, and the chef hears “with rice”.</figcaption>
+</figure>
+
+<!-- ================= 3 COOK ================= -->
+<figure>
+<div class="ph">
+ <div class="lamp" style="background:radial-gradient(ellipse 320px 260px at 50% 560px,rgba(255,150,40,.20),transparent 72%),linear-gradient(180deg,#24120D 0,var(--esp2) 844px)"></div>
+ <div class="scr">
+  <div class="sb"><span>19:31</span><svg viewBox="0 0 70 13" width="70"><use href="#sb"/></svg></div>
+  <div class="abs" style="top:58px;left:20px;right:20px;display:flex;align-items:center;gap:12px">
+   <img class="th" src="../../assets/dishes/karahi.webp" style="width:44px;height:44px" alt="">
+   <div style="flex:1"><div style="font-size:15px;font-weight:700">Chicken karahi</div><div class="fn">Step 4 of 7 · screen stays on</div></div>
+   <div class="rb"><svg class="i" style="width:20px"><use href="#dots"/></svg></div>
+  </div>
+  <div class="abs" style="top:116px;left:20px;right:20px;display:flex;gap:5px">
+   <i style="flex:1;height:4px;border-radius:2px;background:var(--mango)"></i><i style="flex:1;height:4px;border-radius:2px;background:var(--mango)"></i><i style="flex:1;height:4px;border-radius:2px;background:var(--mango)"></i><i style="flex:1;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mango) 40%,rgba(247,232,208,.18) 40%)"></i><i style="flex:1;height:4px;border-radius:2px;background:rgba(247,232,208,.18)"></i><i style="flex:1;height:4px;border-radius:2px;background:rgba(247,232,208,.18)"></i><i style="flex:1;height:4px;border-radius:2px;background:rgba(247,232,208,.18)"></i>
+  </div>
+  <div class="abs" style="top:146px;left:24px;right:24px">
+   <div class="kick">Step four</div>
+   <div class="disp" style="font-size:29px;line-height:36px;margin-top:8px;letter-spacing:-.5px">Add the tomatoes and cook on high until the oil <em style="color:var(--mango)">rises to the top</em>.</div>
+   <div style="display:flex;gap:8px;margin-top:18px">
+    <span class="tag" style="height:36px;padding:0 12px 0 4px;background:rgba(247,232,208,.07);color:var(--cream);font-size:14px;gap:8px"><img class="food" src="../../assets/foods/tomato.webp" style="width:28px;height:28px" alt="">4 tomatoes</span>
+    <span class="tag" style="height:36px;padding:0 12px 0 4px;background:rgba(247,232,208,.07);color:var(--cream);font-size:14px;gap:8px"><img class="food" src="../../assets/foods/ginger.webp" style="width:28px;height:28px" alt="">Ginger</span>
+    <span class="tag" style="height:36px;padding:0 12px 0 4px;background:rgba(247,232,208,.07);color:var(--cream);font-size:14px;gap:8px"><img class="food" src="../../assets/foods/garlic.webp" style="width:28px;height:28px" alt="">Garlic</span>
+   </div>
+  </div>
+  <!-- timer -->
+  <svg class="abs" style="top:400px;left:75px" width="240" height="240" viewBox="0 0 240 240">
+   <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC23F"/><stop offset="1" stop-color="#E0662A"/></linearGradient></defs>
+   <circle cx="120" cy="120" r="108" fill="none" stroke="rgba(247,232,208,.08)" stroke-width="10"/>
+   <circle cx="120" cy="120" r="108" fill="none" stroke="url(#tg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="678.6" stroke-dashoffset="250" transform="rotate(-90 120 120)" style="filter:drop-shadow(0 0 10px rgba(255,160,40,.55))"/>
+  </svg>
+  <div class="abs" style="top:400px;left:75px;width:240px;height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+   <div class="fn" style="letter-spacing:1.6px;text-transform:uppercase;font-weight:700;font-size:11.5px">Tomatoes</div>
+   <div class="disp" style="font-size:62px;line-height:66px;letter-spacing:-1.5px;font-variant-numeric:tabular-nums">06:24</div>
+   <div class="fn">of 10 min</div>
+  </div>
+  <div class="abs" style="top:652px;left:0;right:0;display:flex;justify-content:center;gap:12px">
+   <span class="tag" style="background:rgba(247,232,208,.07);color:var(--cream2);height:30px"><svg class="i"><use href="#clock"/></svg>Rice · 12:40 left</span>
+  </div>
+  <div class="abs" style="top:696px;left:24px;right:24px;display:flex;gap:12px;align-items:center">
+   <div class="rb lg"><svg class="i"><use href="#back"/></svg></div>
+   <div class="rb lg" style="background:rgba(255,183,39,.14);color:var(--mango)"><svg class="i"><use href="#pause"/></svg></div>
+   <div class="cta" style="flex:1">Next step<svg class="i" style="width:20px"><use href="#chev"/></svg></div>
+  </div>
+ </div>
+ <nav class="tabs"><div class="tab"><svg class="i"><use href="#sun"/></svg>Today</div><div class="tab"><svg class="i"><use href="#jar"/></svg>Pantry</div><div class="tab on"><svg class="i"><use href="#pot"/></svg>Cook</div><div class="tab"><svg class="i"><use href="#bag"/></svg>Shop</div><div class="tab"><svg class="i"><use href="#me"/></svg>Me</div></nav>
+</div>
+<figcaption><span class="n">3</span><b>Cook.</b> Dark is kind at the stove: one step in big serif, what goes in as drawings, a glowing ember timer, a second timer for the rice.</figcaption>
+</figure>
+
+<!-- ================= 4 DISH ================= -->
+<figure>
+<div class="ph">
+ <div class="lamp" style="background:radial-gradient(ellipse 360px 300px at 50% 190px,rgba(255,168,50,.24),transparent 72%),linear-gradient(180deg,#331A13 0,var(--esp) 320px,var(--esp2) 844px)"></div>
+ <div class="scr">
+  <div class="sb"><span>19:14</span><svg viewBox="0 0 70 13" width="70"><use href="#sb"/></svg></div>
+  <div class="abs" style="top:56px;left:20px;right:20px;display:flex;justify-content:space-between">
+   <div class="rb glass"><svg class="i"><use href="#back"/></svg></div>
+   <div class="rb glass" style="color:var(--mango)"><svg class="i" style="fill:var(--mango)"><use href="#heart"/></svg></div>
+  </div>
+  <div class="plate" style="top:66px;left:69px;width:252px;height:252px"></div>
+  <img class="dish" src="../../assets/dishes/biryani.webp" style="top:80px;left:83px;width:224px;height:224px" alt="Chicken biryani">
+
+  <div class="abs" style="top:326px;left:24px;right:24px;text-align:center">
+   <div class="kick">Pakistani · Sunday special</div>
+   <div class="disp" style="font-size:38px;line-height:42px;margin-top:6px">Chicken biryani</div>
+  </div>
+  <div class="abs" style="top:416px;left:24px;right:24px;display:flex;border-top:.5px solid var(--hair);border-bottom:.5px solid var(--hair);padding:10px 0">
+   <div style="flex:1;text-align:center"><div class="disp" style="font-size:22px">1 h 10</div><div class="fn">time</div></div>
+   <div style="flex:1;text-align:center;border-left:.5px solid var(--hair);border-right:.5px solid var(--hair)"><div class="disp" style="font-size:22px">4</div><div class="fn">servings</div></div>
+   <div style="flex:1;text-align:center"><div class="disp" style="font-size:22px">680</div><div class="fn">kcal each</div></div>
+  </div>
+  <div class="abs" style="top:490px;left:24px;right:24px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px"><div style="font-size:15px;font-weight:700">From your kitchen</div><div class="fn"><b style="color:var(--leafD)">9</b> of 11 at home</div></div>
+   <div class="grp">
+    <div class="row" style="min-height:52px"><img class="food" src="../../assets/foods/rice.webp" style="width:36px;height:36px" alt=""><div class="g"><div class="nm">Basmati rice</div><div class="sub">400 g · you have 2 kg</div></div><span class="tag ok"><svg class="i"><use href="#check"/></svg>Home</span></div>
+    <div class="row" style="min-height:52px"><img class="food" src="../../assets/foods/yoghurt.webp" style="width:36px;height:36px" alt=""><div class="g"><div class="nm">Yoghurt</div><div class="sub">250 g · none left</div></div><span class="tag buy">Buy</span></div>
+    <div class="row" style="min-height:52px"><img class="food" src="../../assets/foods/coriander.webp" style="width:36px;height:36px" alt=""><div class="g"><div class="nm">Coriander</div><div class="sub">1 bunch · none left</div></div><span class="tag buy">Buy</span></div>
+   </div>
+  </div>
+  <div class="abs" style="top:704px;left:24px;right:24px;display:flex;gap:12px">
+   <div class="rb lg" style="width:auto;padding:0 16px;font-size:14px;font-weight:700;gap:6px;display:flex;color:var(--mango)"><svg class="i" style="width:20px"><use href="#bag"/></svg>+2</div>
+   <div class="cta" style="flex:1">Start cooking</div>
+  </div>
+ </div>
+ <nav class="tabs"><div class="tab"><svg class="i"><use href="#sun"/></svg>Today</div><div class="tab"><svg class="i"><use href="#jar"/></svg>Pantry</div><div class="tab on"><svg class="i"><use href="#pot"/></svg>Cook</div><div class="tab"><svg class="i"><use href="#bag"/></svg>Shop</div><div class="tab"><svg class="i"><use href="#me"/></svg>Me</div></nav>
+</div>
+<figcaption><span class="n">4</span><b>Dish.</b> A menu card: big serif name, three numbers in a ruled strip, then what is at home and what to buy, with “+2” to the Shop.</figcaption>
+</figure>
+
+<!-- ================= 5 SHOP (DAYLIGHT) ================= -->
+<figure>
+<div class="ph light">
+ <div class="scr">
+  <div class="sb" style="color:var(--ink)"><span>17:48</span><svg viewBox="0 0 70 13" width="70"><use href="#sb"/></svg></div>
+  <!-- espresso header keeps the identity in daylight -->
+  <div class="abs" style="top:58px;left:16px;right:16px;height:126px;border-radius:28px;background:linear-gradient(160deg,#3B2119,#2A1510);color:var(--cream);padding:16px 18px;overflow:hidden;box-shadow:0 18px 30px -18px rgba(42,21,16,.7)">
+   <div style="position:absolute;right:-30px;top:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,183,39,.35),transparent 65%)"></div>
+   <div style="display:flex;align-items:center;gap:6px" class="fn"><svg class="i" style="width:15px;height:15px;color:var(--mango)"><use href="#pin"/></svg><span style="color:var(--cream2);font-weight:600">You’re at REWE, Ehrenfeld</span></div>
+   <div class="disp" style="font-size:30px;line-height:36px;margin-top:4px">6 things to buy</div>
+   <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+    <div style="flex:1;height:6px;border-radius:3px;background:rgba(247,232,208,.14)"><i style="display:block;width:33%;height:100%;border-radius:3px;background:var(--mango)"></i></div>
+    <span style="font-size:13px;font-weight:700;color:var(--mango)">2 of 6 · ~ €14</span>
+   </div>
+  </div>
+
+  <div class="abs" style="top:200px;left:20px;right:20px">
+   <div style="font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink2);margin:0 4px 8px">Fruit &amp; veg</div>
+   <div class="grp">
+    <div class="row"><img class="food" src="../../assets/foods/tomato.webp" style="width:40px;height:40px" alt=""><div class="g"><div class="nm">Tomatoes · 1 kg</div><div class="sub">for karahi · 1 left at home</div></div><span class="tick"></span></div>
+    <div class="row"><img class="food" src="../../assets/foods/coriander.webp" style="width:40px;height:40px" alt=""><div class="g"><div class="nm">Coriander · 2 bunches</div><div class="sub">for biryani and karahi</div></div><span class="tick"></span></div>
+    <div class="row done"><img class="food" src="../../assets/foods/ginger.webp" style="width:40px;height:40px;opacity:.5" alt=""><div class="g"><div class="nm">Ginger</div><div class="sub">in the basket</div></div><span class="tick on"><svg class="i"><use href="#check"/></svg></span></div>
+   </div>
+   <div style="font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink2);margin:18px 4px 8px">Chilled</div>
+   <div class="grp">
+    <div class="row"><img class="food" src="../../assets/foods/yoghurt.webp" style="width:40px;height:40px" alt=""><div class="g"><div class="nm">Yoghurt · 500 g</div><div class="sub">none at home</div></div><span class="tick"></span></div>
+    <div class="row done"><img class="food" src="../../assets/foods/chicken.webp" style="width:40px;height:40px;opacity:.5" alt=""><div class="g"><div class="nm">Chicken thighs · 800 g</div><div class="sub">in the basket</div></div><span class="tick on"><svg class="i"><use href="#check"/></svg></span></div>
+   </div>
+   <!-- don't buy: home stock in the shop -->
+   <div style="margin-top:16px;border-radius:20px;background:var(--leaf100);padding:12px 14px;display:flex;align-items:center;gap:10px">
+    <div style="display:flex"><img class="food" src="../../assets/foods/onion.webp" style="width:32px;height:32px;box-shadow:0 0 0 2px var(--leaf100)" alt=""><img class="food" src="../../assets/foods/rice.webp" style="width:32px;height:32px;margin-left:-8px;box-shadow:0 0 0 2px var(--leaf100)" alt=""><img class="food" src="../../assets/foods/eggs.webp" style="width:32px;height:32px;margin-left:-8px;box-shadow:0 0 0 2px var(--leaf100)" alt=""></div>
+    <div style="flex:1;font-size:13.5px;line-height:18px;color:#1F5233;font-weight:600">Skip these, they’re at home<br><span style="font-weight:500;opacity:.85">Onions 6 · rice 2 kg · eggs 4</span></div>
+   </div>
+  </div>
+  <div class="abs" style="top:704px;left:20px;right:20px"><div class="cta ink"><svg class="i"><use href="#home"/></svg>Home: put 6 away</div></div>
+ </div>
+ <nav class="tabs"><div class="tab"><svg class="i"><use href="#sun"/></svg>Today</div><div class="tab"><svg class="i"><use href="#jar"/></svg>Pantry</div><div class="tab"><svg class="i"><use href="#pot"/></svg>Cook</div><div class="tab on"><svg class="i"><use href="#bag"/></svg>Shop</div><div class="tab"><svg class="i"><use href="#me"/></svg>Me</div></nav>
+</div>
+<figcaption><span class="n">5</span><b>Shop, daylight.</b> Under shop lights it turns paper-light; only the espresso header stays. Aisles, big ticks, and a green “skip these, they’re at home”.</figcaption>
+</figure>
+
+<!-- ================= 6 ME ================= -->
+<figure>
+<div class="ph">
+ <div class="lamp" style="background:radial-gradient(ellipse 300px 220px at 50% 110px,rgba(255,168,50,.18),transparent 72%),linear-gradient(180deg,#2F1811 0,var(--esp) 260px,var(--esp2) 844px)"></div>
+ <div class="scr">
+  <div class="sb"><span>21:40</span><svg viewBox="0 0 70 13" width="70"><use href="#sb"/></svg></div>
+  <div class="abs" style="top:64px;left:24px;right:24px;display:flex;align-items:center;gap:14px">
+   <div style="width:60px;height:60px;border-radius:30px;background:linear-gradient(160deg,#FFC23F,#E0662A);display:grid;place-items:center;font-family:Fraunces,serif;font-size:28px;color:var(--esp);box-shadow:0 0 30px -4px rgba(255,160,40,.5)">A</div>
+   <div><div class="disp" style="font-size:28px;line-height:32px">Ayesha</div><div class="fn">Köln · cooking for 2 · halal</div></div>
+  </div>
+
+  <div class="abs" style="top:150px;left:24px;right:24px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="kick">Your favourites</div><div class="fn" style="color:var(--mango);font-weight:600">All 14</div></div>
+   <div style="display:flex;justify-content:space-between;margin-top:12px">
+    <div style="text-align:center;width:76px"><img class="th" src="../../assets/dishes/karahi.webp" style="width:70px;height:70px;margin:0 auto" alt=""><div style="font-size:12.5px;font-weight:600;margin-top:7px">Karahi</div></div>
+    <div style="text-align:center;width:76px"><img class="th" src="../../assets/dishes/alooparatha.webp" style="width:70px;height:70px;margin:0 auto" alt=""><div style="font-size:12.5px;font-weight:600;margin-top:7px">Aloo paratha</div></div>
+    <div style="text-align:center;width:76px"><img class="th" src="../../assets/dishes/schnitzel.webp" style="width:70px;height:70px;margin:0 auto" alt=""><div style="font-size:12.5px;font-weight:600;margin-top:7px">Schnitzel</div></div>
+    <div style="text-align:center;width:76px"><img class="th" src="../../assets/dishes/chana.webp" style="width:70px;height:70px;margin:0 auto" alt=""><div style="font-size:12.5px;font-weight:600;margin-top:7px">Chana</div></div>
+   </div>
+  </div>
+
+  <!-- nutrition add-on: quiet -->
+  <div class="abs" style="top:292px;left:24px;right:24px;border-radius:24px;background:linear-gradient(160deg,#3B2119,#2E1812);box-shadow:inset 0 1px 0 rgba(255,220,170,.06);padding:16px 18px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="kick" style="color:var(--cream3)">This week</div><div class="fn">Last 7 days</div></div>
+   <div style="display:flex;gap:18px;margin-top:10px;align-items:flex-end">
+    <div><div class="disp" style="font-size:34px;line-height:36px">5</div><div class="fn">home dinners</div></div>
+    <div><div class="disp" style="font-size:34px;line-height:36px">1,890</div><div class="fn">kcal a day</div></div>
+    <div><div class="disp" style="font-size:34px;line-height:36px">92<span style="font-size:18px"> g</span></div><div class="fn">protein</div></div>
+   </div>
+   <div style="display:flex;gap:4px;margin-top:14px;align-items:flex-end;height:30px">
+    <i style="flex:1;height:60%;border-radius:4px;background:rgba(255,183,39,.35)"></i><i style="flex:1;height:85%;border-radius:4px;background:rgba(255,183,39,.35)"></i><i style="flex:1;height:72%;border-radius:4px;background:rgba(255,183,39,.35)"></i><i style="flex:1;height:95%;border-radius:4px;background:rgba(255,183,39,.35)"></i><i style="flex:1;height:66%;border-radius:4px;background:rgba(255,183,39,.35)"></i><i style="flex:1;height:80%;border-radius:4px;background:var(--mango)"></i><i style="flex:1;height:12%;border-radius:4px;background:rgba(247,232,208,.12)"></i>
+   </div>
+  </div>
+
+  <div class="abs grp" style="top:494px;left:24px;right:24px">
+   <div class="row"><svg class="i" style="color:var(--mango)"><use href="#leaf"/></svg><div class="g"><div class="nm">Diet &amp; allergies</div></div><span class="fn">Halal · no peanuts</span><svg class="i" style="width:18px;color:var(--cream3)"><use href="#chev"/></svg></div>
+   <div class="row"><svg class="i" style="color:var(--mango)"><use href="#users"/></svg><div class="g"><div class="nm">Household</div></div><span class="fn">2 people</span><svg class="i" style="width:18px;color:var(--cream3)"><use href="#chev"/></svg></div>
+   <div class="row"><svg class="i" style="color:var(--mango)"><use href="#bag"/></svg><div class="g"><div class="nm">My shops</div></div><span class="fn">REWE · Aldi · Turkish shop</span><svg class="i" style="width:18px;color:var(--cream3)"><use href="#chev"/></svg></div>
+   <div class="row"><svg class="i" style="color:var(--mango)"><use href="#moon"/></svg><div class="g"><div class="nm">Light in the shop</div><div class="sub">Daylight look when you open Shop</div></div>
+    <span style="width:51px;height:31px;border-radius:16px;background:var(--mango);position:relative;flex:none"><i style="position:absolute;right:2px;top:2px;width:27px;height:27px;border-radius:14px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3)"></i></span></div>
+  </div>
+ </div>
+ <nav class="tabs"><div class="tab"><svg class="i"><use href="#sun"/></svg>Today</div><div class="tab"><svg class="i"><use href="#jar"/></svg>Pantry</div><div class="tab"><svg class="i"><use href="#pot"/></svg>Cook</div><div class="tab"><svg class="i"><use href="#bag"/></svg>Shop</div><div class="tab on"><svg class="i"><use href="#me"/></svg>Me</div></nav>
+</div>
+<figcaption><span class="n">6</span><b>Me.</b> Favourites as plates, nutrition as three calm numbers and a week of bars, and the switch that gives Shop its daylight look.</figcaption>
+</figure>
+
+</main>
+</body>
+</html>
