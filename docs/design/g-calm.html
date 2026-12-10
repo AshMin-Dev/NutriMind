@@ -58,21 +58,33 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .bigleaf{position:absolute;inset:0;z-index:0;pointer-events:none}
 .bigleaf path{fill:none;stroke:var(--doodle);stroke-width:2;stroke-linecap:round}
 .deck{position:absolute;left:0;right:0;top:186px;height:410px;z-index:4;touch-action:none;cursor:grab}
-.card{position:absolute;left:72px;top:92px;width:246px;height:308px;border-radius:36px;background:var(--card);box-shadow:0 18px 40px var(--shadow);will-change:transform,opacity;transition:background-color .35s}
-.card .plate{left:28px;top:-92px;width:190px;height:190px}
-.card .txt{position:absolute;left:22px;right:22px;top:112px}
+.card{position:absolute;left:72px;top:84px;width:246px;height:348px;border-radius:36px;background:var(--card);box-shadow:0 18px 40px var(--shadow);will-change:transform,opacity;transition:background-color .35s}
+.card .plate{left:28px;top:-84px;width:190px;height:190px}
+.card .txt{position:absolute;left:20px;right:20px;top:118px;transition:opacity .2s}
 .card h2{margin:0;font:600 24px/1.1 Fraunces,Georgia,serif;letter-spacing:-.2px;text-wrap:balance}
-.card .quote{margin:6px 0 0;max-height:2.6em;font:italic 400 15px/1.3 Fraunces,Georgia,serif;color:var(--quote);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .meta{margin:10px 0 0;font-size:13px}
-.go{position:absolute;z-index:6;left:246px;top:522px;width:72px;height:64px;border-radius:30px 0 36px 0;background:var(--cta);color:var(--ctaInk);display:grid;place-items:center;transition:opacity .2s}
-.go svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.go.dark{background:var(--ink);color:var(--bg)}
-#heart{position:absolute;z-index:6;left:280px;top:286px;width:34px;height:34px;background:transparent;box-shadow:none}
-#heart svg{width:22px;height:22px}
-.dots{position:absolute;top:608px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:5}
-.dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .25s,background .25s}
-.dots i.on{width:20px;background:var(--cta)}
-.chefwrap{position:absolute;left:24px;right:24px;top:640px;z-index:5}
+.card .kind{margin:3px 0 0;font-size:12.5px;font-weight:600;color:var(--soft)}
+.card .quote{margin:4px 0 0;min-height:0;max-height:2.6em;font:italic 400 15px/1.3 Fraunces,Georgia,serif;color:var(--quote);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .story{margin:10px 0 0;font-size:12.5px;line-height:1.4;color:var(--soft);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card .story b{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--buyInk);margin-bottom:1px}
+.card .foot{position:absolute;left:20px;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;transition:opacity .2s}
+.card .meta{flex:1;margin:0;font-size:12.5px;gap:4px 8px}
+.card .meta .tag{height:26px;font-size:12px;padding:0 10px;white-space:nowrap}
+.love,.open{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.love{box-shadow:inset 0 0 0 1.5px var(--line)}
+.love svg{width:20px;height:20px;fill:none;stroke:var(--soft);stroke-width:2;transition:fill .2s,stroke .2s}
+.love[aria-pressed=true] svg{fill:#E0533D;stroke:#E0533D}
+.love.pop svg{animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.open{background:var(--cta);color:var(--ctaInk)}
+.open.dark{background:var(--ink);color:var(--bg)}
+.open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.burst{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;pointer-events:none;opacity:0}
+.burst.on{animation:burst .7s ease-out}
+.burst path{fill:#E0533D}
+@keyframes burst{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.1)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+.dots{position:absolute;top:628px;left:0;right:0;text-align:center;z-index:5;font-size:13px;font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums}
+.chefwrap{position:absolute;left:24px;right:24px;top:654px;z-index:5}
+.chefwrap small{margin-top:8px!important}
 .chefwrap small{display:block;margin:10px 4px 0;color:var(--soft);font-size:13px}
 .plate{position:absolute;border-radius:50%}
 .plate::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--plate);box-shadow:0 14px 24px var(--shadow),0 2px 4px rgba(0,0,0,.12)}
@@ -99,12 +111,15 @@ button{cursor:pointer;border:0;background:none;padding:0}
 /* Tabs */
 .tabs{position:absolute;left:0;right:0;bottom:0;height:84px;z-index:30;display:flex;justify-content:space-around;padding:8px 8px 0;background:var(--tabBg);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .tabs button{width:64px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--soft)}
-.tabs button[aria-current=page]{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--cta)}
+.tabs button svg{padding:2px 12px;width:50px;height:30px;border-radius:15px;transition:background .2s}
+.tabs button[aria-current=page] svg{background:var(--greenl)}
 .tabs svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .badge{position:absolute;margin:-4px 0 0 18px;min-width:18px;height:18px;border-radius:9px;background:var(--cta);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
 /* Dish */
 #dish{z-index:40;pointer-events:none;visibility:hidden}
 #dish.on{pointer-events:auto;visibility:visible}
+#dish.closing{visibility:visible}
 .dbg{position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .35s}
 #dish.on .dbg{opacity:1}
 .round{position:absolute;top:58px;width:46px;height:46px;border-radius:50%;background:var(--field);box-shadow:0 0 0 1.5px var(--line);display:grid;place-items:center;z-index:3;font-size:22px;font-weight:700;opacity:0;transition:opacity .3s .15s}
@@ -117,6 +132,11 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .sheet h2{margin:0;font:600 32px/1.06 Fraunces,Georgia,serif;letter-spacing:-.3px}
 .sub{margin:6px 0 16px;color:var(--soft);font-size:15px}
 .dquote{margin:8px 0 0;font:italic 400 18px/1.35 Fraunces,Georgia,serif;color:var(--quote)}
+.dstory{margin:14px 0 4px;padding:14px 16px;border-radius:18px;background:var(--card);font-size:14px;line-height:1.45;color:var(--soft)}
+.dstory b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--buyInk);margin-bottom:2px}
+.how{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:flex;gap:12px;padding:8px 0;font-size:14.5px;line-height:1.4}
+.how li::before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:var(--greenl);color:var(--green);font-weight:800;font-size:13px;display:grid;place-items:center}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .step{display:flex;align-items:center;gap:6px;background:var(--field);border-radius:24px;padding:4px;box-shadow:0 0 0 1.5px var(--line)}
 .step button{width:38px;height:38px;border-radius:50%;background:var(--bg2);font-size:22px;font-weight:600}
@@ -242,8 +262,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
       </div>
       <div class="hgroup"><p>Tuesday evening</p><h1>What’s for dinner?</h1></div>
       <div class="deck" id="deck" aria-label="Dishes for tonight. Swipe to see more."></div>
-      <button class="heart" id="heart" aria-pressed="false" aria-label="Favourite"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.4 8.6 3 5 6.4 5c2.1 0 3.4 1.2 4.1 2.4h3C14.2 6.2 15.5 5 17.6 5 21 5 22.6 8.6 21.2 11.4 19 15.6 12 20 12 20z"/></svg></button>
-      <button class="go" id="go" aria-label="Open the dish"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      
+      
       <div class="dots" id="dots"></div>
       <div class="chefwrap">
         <label class="chef"><input id="chefIn" placeholder="Not feeling it? Tell the chef…" aria-label="Tell the chef what you feel like"><b aria-hidden="true">→</b></label>
@@ -340,6 +360,15 @@ const QUOTES = {
   omelette: 'Ten minutes. Three eggs. You’ve got this.',
 };
 for (const d of DISHES) d.q = QUOTES[d.id];
+const STORIES = {
+  karahi: 'Named after the karahi, the round iron pan it’s cooked and served in. A favourite of roadside dhabas across Pakistan.',
+  daal: '“Tarka” means tempering: spices sizzled in hot ghee and poured over at the last moment. The sizzle is part of the recipe.',
+  shakshuka: 'Born in North Africa, most likely Tunisia. Its name is often said to mean “all mixed up”.',
+  schnitzel: 'In Austria, only veal may be called Wiener Schnitzel. Chicken is the everyday version loved all over Germany.',
+  biryani: 'Its name likely comes from the Persian “birian”, fried before cooking. The Mughal kitchens made it a feast.',
+  omelette: 'The roadside breakfast of Pakistan and India: onion, tomato and green chilli beaten right into the eggs.',
+};
+for (const d of DISHES) d.story = STORIES[d.id] || '';
 const PHOTOS = ['karahi','daal','shakshuka','schnitzel','biryani','omelette'];
 for (let i = DISHES.length - 1; i >= 0; i--) if (!PHOTOS.includes(DISHES[i].id)) DISHES.splice(i, 1);
 const AT_HOME = ['onion','tomato','garlic','eggs','rice'];
@@ -359,16 +388,14 @@ let list = DISHES.slice(), p = 0, target = 0, anim = 0, idx = -1, cur = null, k 
 
 const missing = (d) => d.ings.filter((i) => !i.home);
 function status(d) {
-  if (d.left) return `<span class="tag left">In your fridge</span> <span>${plates.karahi} plates left</span>`;
+  if (d.left) return `<span class="tag left">In fridge · ${plates.karahi} plates</span>`;
   const m = missing(d);
-  const tag = m.length === 0 ? '<span class="tag ok">All at home</span>'
+  return m.length === 0 ? '<span class="tag ok">All at home</span>'
     : `<span class="tag buy">Buy ${m.length === 1 ? esc(m[0].name.toLowerCase()) : m.length + ' things'}</span>`;
-  return `${tag} <span>${d.min} min</span>`;
 }
 
 function build() {
-  deck.innerHTML = list.map((d, i) => `<div class="card" data-i="${i}"><div class="plate"><img src="${dishImg(d.id)}" alt=""></div><div class="txt"><h2>${esc(d.name)}</h2><p class="quote">${esc(d.q)}</p><div class="meta">${status(d)}</div></div></div>`).join('');
-  $('dots').innerHTML = list.map(() => '<i></i>').join('');
+  deck.innerHTML = list.map((d, i) => `<div class="card" data-i="${i}"><div class="plate"><img src="${dishImg(d.id)}" alt=""><svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.6-9.2C1 7.8 3 4.6 6.4 4.6c2.2 0 3.9 1.3 5.6 3.4 1.7-2.1 3.4-3.4 5.6-3.4 3.4 0 5.4 3.2 4 6.5-2 4.6-9.6 9.2-9.6 9.2z"/></svg></div><div class="txt"><h2>${esc(d.name)}</h2><p class="kind">${esc(d.cuisine)} · ${d.min} min</p><p class="quote">${esc(d.q)}</p>${d.story ? `<p class="story"><b>Did you know</b>${esc(d.story)}</p>` : ''}</div><div class="foot"><div class="meta">${status(d)}</div><button class="love" aria-pressed="${loved.has(d.id)}" aria-label="Favourite ${esc(d.name)}"><svg viewBox=\"0 0 24 24\"><path d=\"M12 20.3s-7.6-4.6-9.6-9.2C1 7.8 3 4.6 6.4 4.6c2.2 0 3.9 1.3 5.6 3.4 1.7-2.1 3.4-3.4 5.6-3.4 3.4 0 5.4 3.2 4 6.5-2 4.6-9.6 9.2-9.6 9.2z\"/></svg></button><button class="open${d.left ? ' dark' : ''}" aria-label="Open ${esc(d.name)}"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>`).join('');
   p = 0; target = 0; idx = -1; place();
 }
 function place() {
@@ -376,11 +403,13 @@ function place() {
   for (let i = 0; i < els.length; i++) {
     const d = i - p, a = Math.min(1, Math.abs(d));
     els[i].style.transform = `translateX(${d * GAP}px) scale(${1 - 0.14 * a})`;
-    els[i].style.opacity = Math.abs(d) > 1.6 ? 0 : 1 - 0.45 * a;
+    els[i].style.opacity = Math.abs(d) > 1.6 ? 0 : 1 - 0.35 * a;
+    const pl = els[i].firstElementChild, tx = els[i].children[1], ft = els[i].children[2];
+    pl.style.transform = `rotate(${d * 40}deg)`;
+    tx.style.opacity = ft.style.opacity = String(Math.max(0, 1 - a * 1.6));
+    ft.style.pointerEvents = a < 0.3 ? '' : 'none';
     els[i].style.zIndex = 10 - Math.round(Math.abs(d) * 2);
   }
-  const near = Math.abs(p - Math.round(p));
-  $('go').style.opacity = $('heart').style.opacity = String(Math.max(0, 1 - near * 4));
   const i = Math.max(0, Math.min(list.length - 1, Math.round(p)));
   if (i !== idx) { idx = i; show(list[i]); }
 }
@@ -388,10 +417,7 @@ function show(d) {
   cur = d;
   served = deck.children[idx].querySelector('.plate');
   scr.style.setProperty('--dc', d.color);
-  $('go').classList.toggle('dark', !!d.left);
-  $('go').setAttribute('aria-label', 'Open ' + d.name);
-  $('heart').setAttribute('aria-pressed', loved.has(d.id));
-  [...$('dots').children].forEach((el, j) => el.classList.toggle('on', j === idx));
+  $('dots').textContent = `${idx + 1} of ${list.length}`;
 }
 function run() {
   cancelAnimationFrame(anim);
@@ -403,7 +429,8 @@ function run() {
   };
   anim = requestAnimationFrame(tick);
 }
-let drag = null;
+let drag = null, lastTap = 0, tapT = 0;
+function burst() { const b = served.querySelector('.burst'); b.classList.remove('on'); void b.getBoundingClientRect(); b.classList.add('on'); }
 deck.addEventListener('pointerdown', (e) => {
   cancelAnimationFrame(anim);
   drag = { x: e.clientX, y: e.clientY, p0: p, moved: 0, t: performance.now(), lx: e.clientX, v: 0 };
@@ -425,9 +452,17 @@ const release = (e) => {
   if (!drag) return;
   const d = drag; drag = null;
   if (d.moved < 8) {
-    const card = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.classList && n.classList.contains('card'));
+    const hits = document.elementsFromPoint(e.clientX, e.clientY);
+    const lb = hits.find((n) => n.classList && n.classList.contains('love'));
+    if (lb) { toggleLove(cur); return; }
+    if (hits.find((n) => n.classList && n.classList.contains('open'))) { openDish(); return; }
+    const onPlate = hits.find((n) => n.classList && n.classList.contains('plate'));
+    const now = performance.now();
+    if (onPlate && now - lastTap < 320) { clearTimeout(tapT); if (!loved.has(cur.id)) toggleLove(cur); burst(); lastTap = 0; return; }
+    lastTap = now;
+    const card = hits.find((n) => n.classList && n.classList.contains('card'));
     const i = card ? Number(card.dataset.i) : -1;
-    if (i === idx && i === Math.round(p)) { openDish(); return; }
+    if (i === idx && i === Math.round(p)) { tapT = setTimeout(openDish, onPlate ? 300 : 0); return; }
     target = i >= 0 ? i : Math.round(p);
   } else {
     target = Math.round(p - Math.max(-1.2, Math.min(1.2, d.v * 0.8)));
@@ -454,10 +489,10 @@ $('time').addEventListener('click', () => {
   build();
 });
 
-$('heart').addEventListener('click', () => toggleLove(cur));
 function toggleLove(d) {
   if (loved.has(d.id)) loved.delete(d.id); else loved.add(d.id);
-  $('heart').setAttribute('aria-pressed', loved.has(d.id));
+  const lb = deck.children[idx] && deck.children[idx].querySelector('.love');
+  if (lb) { lb.setAttribute('aria-pressed', loved.has(d.id)); lb.classList.remove('pop'); void lb.offsetWidth; lb.classList.add('pop'); }
   $('dheart').setAttribute('aria-pressed', loved.has(d.id));
 }
 
@@ -472,7 +507,6 @@ $('chefIn').addEventListener('keydown', (e) => {
 
 /* Dish page: the plate in the O lifts up to the top */
 let servings = 2;
-$('go').addEventListener('click', () => openDish());
 function frontOffset() {
   const dp = $('dplate'), sc = SIZE / dp.offsetWidth;
   return `translate(${FX - SIZE / 2 - dp.offsetLeft}px,${FY - SIZE / 2 - dp.offsetTop}px) scale(${sc})`;
@@ -489,17 +523,22 @@ function openDish() {
   void dp.offsetWidth;
   dp.style.transition = ''; dp.style.transform = 'none';
 }
+let closeT = 0;
 function closeDish() {
+  const dish = $('dish');
+  if (!dish.classList.contains('on')) return;
+  dish.classList.add('closing'); dish.classList.remove('on');
+  $('sheet').scrollTop = 0;
   $('dplate').style.transform = frontOffset();
-  $('dish').classList.remove('on');
-  setTimeout(() => { served.style.visibility = ''; }, 480);
+  clearTimeout(closeT);
+  closeT = setTimeout(() => { served.style.visibility = ''; dish.classList.remove('closing'); }, 500);
 }
 $('back').addEventListener('click', closeDish);
 $('dheart').addEventListener('click', () => toggleLove(cur));
 
 function renderSheet() {
   const d = cur, m = missing(d), have = d.ings.length - m.length;
-  let h = `<h2>${esc(d.name)}</h2><p class="dquote">${esc(d.q)}</p><p class="sub">${esc(d.cuisine)} · ${d.min} min · ${d.kcal} kcal a plate</p>`;
+  let h = `<h2>${esc(d.name)}</h2><p class="dquote">${esc(d.q)}</p><p class="sub">${esc(d.cuisine)} · ${d.min} min · ${d.kcal} kcal a plate</p>` + (d.story ? `<div class="dstory"><b>Did you know</b>${esc(d.story)}</div>` : '');
   if (d.left) {
     h += `<div class="note"><b>Cooked on ${d.left.from}.</b><br>${plates.karahi} plates left in your fridge. Eat by ${d.left.by}.</div>
       <div class="have"><h3>What’s in it</h3></div>` + d.ings.map((i) => `<div class="ing"><img src="${foodImg(i.img)}" alt=""><div>${esc(i.name)}</div></div>`).join('');
@@ -510,7 +549,8 @@ function renderSheet() {
       <div class="bar">${d.ings.map((i) => `<i class="${i.home ? '' : 'no'}"></i>`).join('')}</div>` +
       '<div class="tiles">' + [...m, ...d.ings.filter((i) => i.home)].map((i) => i.home
         ? `<div class="tile"><i aria-label="At home">✓</i><img src="${foodImg(i.img)}" alt=""><b>${esc(i.name.split(',')[0])}</b><small>${esc(scale(i.amt))}</small></div>`
-        : `<button class="tile need" aria-pressed="false" aria-label="Add ${esc(i.name)} to Shop"><i>+</i><img src="${foodImg(i.img)}" alt=""><b>${esc(i.name.split(',')[0])}</b><small>${esc(scale(i.amt))}</small></button>`).join('') + '</div>' + (m.length ? '<p class="sub">Tap a saffron tile to add it to Shop.</p>' : '');
+        : `<button class="tile need" aria-pressed="false" aria-label="Add ${esc(i.name)} to Shop"><i>+</i><img src="${foodImg(i.img)}" alt=""><b>${esc(i.name.split(',')[0])}</b><small>${esc(scale(i.amt))}</small></button>`).join('') + '</div>' + (m.length ? '<p class="sub">Tap a saffron tile to add it to Shop.</p>' : '') +
+      `<div class="have"><h3>How it goes</h3><span>${d.steps.length} steps · ${d.min} min</span></div><ol class="how">${d.steps.map((st) => `<li>${esc(st[0])}</li>`).join('')}</ol>`;
     $('start').textContent = 'Start cooking';
   }
   $('sheet').innerHTML = h; $('sheet').scrollTop = 0;

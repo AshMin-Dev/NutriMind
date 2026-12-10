@@ -60,11 +60,13 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .spin:active{cursor:grabbing}
 .plate{position:absolute;left:0;top:0;width:250px;height:250px;border-radius:50%;will-change:transform}
 .plate img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 16px 28px rgba(70,35,5,.22),0 2px 4px rgba(70,35,5,.12);pointer-events:none;display:block;background:#f3e4c8}
-.hint{position:absolute;top:461px;left:0;right:0;text-align:center;z-index:5;font-size:13px;font-weight:600;color:var(--soft);transition:opacity .4s}
-.info{position:absolute;top:482px;left:24px;right:24px;z-index:5}
+.hint{display:none;position:absolute;top:461px;left:0;right:0;text-align:center;z-index:5;font-size:13px;font-weight:600;color:var(--soft);transition:opacity .4s}
+.info{position:absolute;top:470px;left:24px;right:24px;z-index:5}
 .info h2{margin:0;font:600 30px/1.08 Fraunces,Georgia,serif;letter-spacing:-.3px;text-wrap:balance;min-height:33px}
-.quote{margin:6px 0 0;font:italic 500 17px/1.32 Fraunces,Georgia,serif;color:var(--quote);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:45px}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 14px;font-size:15px;color:var(--soft)}
+.quote{margin:4px 0 0;font:italic 500 16px/1.28 Fraunces,Georgia,serif;color:var(--quote);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:41px;max-height:41px}
+.story{margin:6px 0 0;font-size:13px;line-height:1.38;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.story b{color:var(--quote);font-weight:700}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 12px;font-size:14px;color:var(--soft)}
 .tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:14px;font-weight:700;font-size:14px}
 .tag.ok{background:var(--greenl);color:var(--green)}
 .tag.buy{background:#FFEBC2;color:#8a5200}
@@ -76,8 +78,10 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .cta.dark{background:var(--ink);color:var(--cream);box-shadow:0 6px 0 rgba(0,0,0,.35)}
 .heart{width:58px;height:58px;border-radius:50%;background:var(--field);box-shadow:0 0 0 1.5px var(--line);display:grid;place-items:center}
 .heart svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.2;transition:transform .2s}
-.heart[aria-pressed=true] svg{fill:var(--chili);stroke:var(--chili);transform:scale(1.12)}
-.chef{display:flex;align-items:center;gap:8px;margin-top:14px;height:50px;padding:0 6px 0 18px;border-radius:25px;background:var(--field);box-shadow:0 0 0 1.5px var(--line)}
+.heart[aria-pressed=true] svg{fill:#E0533D;stroke:#E0533D}
+.heart.pop svg{animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.chef{display:flex;align-items:center;gap:8px;margin-top:10px;height:48px;padding:0 6px 0 18px;border-radius:25px;background:var(--field);box-shadow:0 0 0 1.5px var(--line)}
 .chef input{flex:1;border:0;outline:0;background:none;font-size:16px}
 .chef input::placeholder{color:var(--soft)}
 .chef b{width:38px;height:38px;border-radius:50%;color:#2A1A12;background:var(--accent);display:grid;place-items:center;font-size:18px}
@@ -104,6 +108,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .sheet h2{margin:0;font:600 32px/1.06 Fraunces,Georgia,serif}
 .sub{margin:6px 0 18px;color:var(--soft)}
 .dquote{margin:8px 0 0;font:italic 500 18px/1.35 Fraunces,Georgia,serif;color:var(--quote)}
+.dstory{margin:14px 0 4px;padding:14px 16px;border-radius:18px;background:var(--field);box-shadow:0 0 0 1.5px var(--line);font-size:14px;line-height:1.45;color:var(--soft)}
+.dstory b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--quote);margin-bottom:2px}
+#dish.closing{visibility:visible}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .step{display:flex;align-items:center;gap:6px;background:var(--field);border-radius:24px;padding:4px;box-shadow:0 0 0 1.5px var(--line)}
 .step button{width:38px;height:38px;border-radius:50%;background:var(--soft2);font-size:22px;font-weight:700}
@@ -226,10 +233,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--chili);outline-
       <div class="spin" id="spin" aria-label="The table. Drag to turn it."></div>
       <div class="hint" id="hint">← turn the table →</div>
       <div class="info">
-        <div id="infoTxt"><h2 id="dname"></h2><p class="quote" id="dq"></p><div class="meta" id="dmeta"></div></div>
+        <div id="infoTxt"><h2 id="dname"></h2><p class="quote" id="dq"></p><p class="story" id="dstory"></p><div class="meta" id="dmeta"></div></div>
         <div class="acts">
           <button class="cta" id="go"></button>
-          <button class="heart" id="heart" aria-pressed="false" aria-label="Favourite"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.4 8.6 3 5 6.4 5c2.1 0 3.4 1.2 4.1 2.4h3C14.2 6.2 15.5 5 17.6 5 21 5 22.6 8.6 21.2 11.4 19 15.6 12 20 12 20z"/></svg></button>
+          <button class="heart" id="heart" aria-pressed="false" aria-label="Favourite"><svg viewBox="0 0 24 24"><path d="M12 20.3s-7.6-4.6-9.6-9.2C1 7.8 3 4.6 6.4 4.6c2.2 0 3.9 1.3 5.6 3.4 1.7-2.1 3.4-3.4 5.6-3.4 3.4 0 5.4 3.2 4 6.5-2 4.6-9.6 9.2-9.6 9.2z"/></svg></button>
         </div>
         <label class="chef"><input id="chefIn" placeholder="Not feeling it? Tell the chef…" aria-label="Tell the chef what you feel like"><b aria-hidden="true">→</b></label>
       </div>
@@ -252,7 +259,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--chili);outline-
     <section class="view" id="dish" aria-label="Dish">
       <div class="dglow"></div>
       <button class="round" id="back" style="left:20px" aria-label="Back">‹</button>
-      <button class="round" id="dheart" style="right:20px" aria-pressed="false" aria-label="Favourite"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.4 8.6 3 5 6.4 5c2.1 0 3.4 1.2 4.1 2.4h3C14.2 6.2 15.5 5 17.6 5 21 5 22.6 8.6 21.2 11.4 19 15.6 12 20 12 20z"/></svg></button>
+      <button class="round" id="dheart" style="right:20px" aria-pressed="false" aria-label="Favourite"><svg viewBox="0 0 24 24"><path d="M12 20.3s-7.6-4.6-9.6-9.2C1 7.8 3 4.6 6.4 4.6c2.2 0 3.9 1.3 5.6 3.4 1.7-2.1 3.4-3.4 5.6-3.4 3.4 0 5.4 3.2 4 6.5-2 4.6-9.6 9.2-9.6 9.2z"/></svg></button>
       <div class="dplate" id="dplate"><img alt=""></div>
       <div class="sheet" id="sheet"></div>
       <div class="dock"><button class="cta" id="start"></button></div>
@@ -324,6 +331,15 @@ const QUOTES = {
   omelette: 'Ten minutes. Three eggs. You’ve got this.',
 };
 for (const d of DISHES) d.q = QUOTES[d.id];
+const STORIES = {
+  karahi: 'Named after the karahi, the round iron pan it’s cooked and served in. A favourite of roadside dhabas across Pakistan.',
+  daal: '“Tarka” means tempering: spices sizzled in hot ghee and poured over at the last moment. The sizzle is part of the recipe.',
+  shakshuka: 'Born in North Africa, most likely Tunisia. Its name is often said to mean “all mixed up”.',
+  schnitzel: 'In Austria, only veal may be called Wiener Schnitzel. Chicken is the everyday version loved all over Germany.',
+  biryani: 'Its name likely comes from the Persian “birian”, fried before cooking. The Mughal kitchens made it a feast.',
+  omelette: 'The roadside breakfast of Pakistan and India: onion, tomato and green chilli beaten right into the eggs.',
+};
+for (const d of DISHES) d.story = STORIES[d.id] || '';
 const PHOTOS = ['karahi','daal','shakshuka','schnitzel','biryani','omelette'];
 for (let i = DISHES.length - 1; i >= 0; i--) if (!PHOTOS.includes(DISHES[i].id)) DISHES.splice(i, 1);
 const AT_HOME = ['onion','tomato','garlic','eggs','rice'];
@@ -375,6 +391,7 @@ function show(d) {
   scr.style.setProperty('--dc', d.color);
   $('dname').textContent = d.name;
   $('dq').textContent = d.q;
+  $('dstory').innerHTML = d.story ? '<b>Did you know?</b> ' + esc(d.story) : '';
   $('dmeta').innerHTML = status(d);
   const go = $('go');
   go.textContent = d.left ? 'Heat a plate · 3 min' : 'Cook this';
@@ -450,6 +467,7 @@ function toggleLove(d) {
   if (loved.has(d.id)) loved.delete(d.id); else loved.add(d.id);
   $('heart').setAttribute('aria-pressed', loved.has(d.id));
   $('dheart').setAttribute('aria-pressed', loved.has(d.id));
+  for (const b of [$('heart'), $('dheart')]) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
 }
 
 let toastT = 0;
@@ -478,18 +496,22 @@ function openDish() {
   void dp.offsetWidth;
   dp.style.transition = ''; dp.style.transform = 'none';
 }
+let closeT = 0;
 function closeDish() {
-  const dp = $('dplate');
+  const dish = $('dish'), dp = $('dplate');
+  if (!dish.classList.contains('on')) return;
+  dish.classList.add('closing'); dish.classList.remove('on');
+  $('sheet').scrollTop = 0;
   dp.style.transform = 'translateY(144px)';
-  $('dish').classList.remove('on');
-  setTimeout(() => { place(); }, 350);
+  clearTimeout(closeT);
+  closeT = setTimeout(() => { dish.classList.remove('closing'); place(); }, 500);
 }
 $('back').addEventListener('click', closeDish);
 $('dheart').addEventListener('click', () => toggleLove(cur));
 
 function renderSheet() {
   const d = cur, m = missing(d), have = d.ings.length - m.length;
-  let h = `<h2>${esc(d.name)}</h2><p class="dquote">${esc(d.q)}</p><p class="sub">${esc(d.cuisine)} · ${d.min} min · ${d.kcal} kcal a plate</p>`;
+  let h = `<h2>${esc(d.name)}</h2><p class="dquote">${esc(d.q)}</p><p class="sub">${esc(d.cuisine)} · ${d.min} min · ${d.kcal} kcal a plate</p>` + (d.story ? `<div class="dstory"><b>Did you know</b>${esc(d.story)}</div>` : '');
   if (d.left) {
     h += `<div class="note"><b>Cooked on ${d.left.from}.</b><br>${plates.karahi} plates left in your fridge. Eat by ${d.left.by}.</div>
       <div class="have"><h3>What’s in it</h3></div>` + d.ings.map((i) => `<div class="ing"><img src="${foodImg(i.img)}" alt=""><div>${esc(i.name)}</div></div>`).join('');
