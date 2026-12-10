@@ -61,9 +61,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .plate{position:absolute;left:0;top:0;width:250px;height:250px;border-radius:50%;will-change:transform}
 .plate img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 16px 28px rgba(70,35,5,.22),0 2px 4px rgba(70,35,5,.12);pointer-events:none;display:block;background:#f3e4c8}
 .hint{display:none;position:absolute;top:461px;left:0;right:0;text-align:center;z-index:5;font-size:13px;font-weight:600;color:var(--soft);transition:opacity .4s}
-.info{position:absolute;top:470px;left:24px;right:24px;z-index:5}
+.info{position:absolute;top:478px;left:24px;right:24px;z-index:5}
 .info h2{margin:0;font:600 30px/1.08 Fraunces,Georgia,serif;letter-spacing:-.3px;text-wrap:balance;min-height:33px}
-.quote{margin:4px 0 0;font:italic 500 16px/1.28 Fraunces,Georgia,serif;color:var(--quote);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:41px;max-height:41px}
+.quote{margin:6px 0 0;font:italic 500 17px/1.32 Fraunces,Georgia,serif;color:var(--quote);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:61px;max-height:61px}
 .story{margin:6px 0 0;font-size:13px;line-height:1.38;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
 .story b{color:var(--quote);font-weight:700}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 12px;font-size:14px;color:var(--soft)}
@@ -71,6 +71,10 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .tag.ok{background:var(--greenl);color:var(--green)}
 .tag.buy{background:#FFEBC2;color:#8a5200}
 .tag.left{background:var(--ink);color:var(--cream)}
+.tag.left::before{display:none}
+.tag .ti{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;margin-left:-2px}
+.quote.storyline{font:400 14px/1.42 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--soft);-webkit-line-clamp:3;max-height:61px;min-height:61px}
+.quote.storyline b{color:var(--quote)}
 .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .acts{display:flex;gap:10px}
 .cta{flex:1;height:58px;border-radius:29px;background:var(--cta);color:var(--ctaInk);font-weight:800;font-size:17px;box-shadow:0 10px 22px color-mix(in srgb,var(--cta) 30%,transparent);transition:transform .1s}
@@ -233,7 +237,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--chili);outline-
       <div class="spin" id="spin" aria-label="The table. Drag to turn it."></div>
       <div class="hint" id="hint">← turn the table →</div>
       <div class="info">
-        <div id="infoTxt"><h2 id="dname"></h2><p class="quote" id="dq"></p><p class="story" id="dstory"></p><div class="meta" id="dmeta"></div></div>
+        <div id="infoTxt"><h2 id="dname"></h2><p class="quote" id="dq"></p><div class="meta" id="dmeta"></div></div>
         <div class="acts">
           <button class="cta" id="go"></button>
           <button class="heart" id="heart" aria-pressed="false" aria-label="Favourite"><svg viewBox="0 0 24 24"><path d="M12 20.3s-7.6-4.6-9.6-9.2C1 7.8 3 4.6 6.4 4.6c2.2 0 3.9 1.3 5.6 3.4 1.7-2.1 3.4-3.4 5.6-3.4 3.4 0 5.4 3.2 4 6.5-2 4.6-9.6 9.2-9.6 9.2z"/></svg></button>
@@ -350,6 +354,8 @@ const dishImg = (id) => IMG + 'plates/' + id + '.jpg';
 const foodImg = (id) => IMG + 'foods/' + id + '.webp';
 const scr = $('scr'), spin = $('spin'), table = $('table');
 const loved = new Set(['daal']);
+/* Dishes this person has cooked before: they get the quote; new dishes get their story. */
+const cooked = new Set(['daal', 'omelette']);
 const plates = { karahi: 2 };
 const STEP = 28 * Math.PI / 180, R = 400, CX = 195, CY = 735, SIZE = 250;
 
@@ -357,7 +363,7 @@ let list = DISHES.slice(), p = 0, target = 0, anim = 0, shown = -1, cur = null, 
 
 const missing = (d) => d.ings.filter((i) => !i.home);
 function status(d) {
-  if (d.left) return `<span class="tag left">In your fridge</span><span>${plates.karahi} plates left · eat by ${d.left.by}</span>`;
+  if (d.left) return `<span class="tag left"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M6 10h12M9 6.5v1.5M9 13v2.5"/></svg>${plates.karahi} ready</span><span>Eat by ${d.left.by}</span>`;
   const m = missing(d);
   const tag = m.length === 0 ? '<span class="tag ok">Everything’s at home</span>'
     : `<span class="tag buy">Buy ${m.length === 1 ? esc(m[0].name.toLowerCase()) : m.length + ' things'}</span>`;
@@ -390,8 +396,9 @@ function show(d) {
   cur = d;
   scr.style.setProperty('--dc', d.color);
   $('dname').textContent = d.name;
-  $('dq').textContent = d.q;
-  $('dstory').innerHTML = d.story ? '<b>Did you know?</b> ' + esc(d.story) : '';
+  const asStory = !(d.left || cooked.has(d.id) || !d.story);
+  $('dq').classList.toggle('storyline', asStory);
+  $('dq').innerHTML = asStory ? '<b>Did you know?</b> ' + esc(d.story) : esc(d.q);
   $('dmeta').innerHTML = status(d);
   const go = $('go');
   go.textContent = d.left ? 'Heat a plate · 3 min' : 'Cook this';
