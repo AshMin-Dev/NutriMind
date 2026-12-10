@@ -64,8 +64,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .queue button[aria-current=true]{opacity:1;transform:scale(1.18);box-shadow:0 0 0 2px var(--cta)}
 .plate{position:absolute;border-radius:50%}
 .plate::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--plate);box-shadow:0 14px 24px var(--shadow),0 2px 4px rgba(0,0,0,.12)}
-.plate::after{content:"";position:absolute;inset:6px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-.plate img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);border-radius:50%;object-fit:cover;pointer-events:none;display:block;background:#f3e4c8}
+.plate img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none;display:block;background:#f3e4c8}
 .info{position:absolute;top:506px;left:22px;right:22px;z-index:5}
 .info h2{margin:0;font:600 30px/1.08 Fraunces,Georgia,serif;letter-spacing:-.3px;text-wrap:balance;min-height:32px}
 .quote{margin:6px 0 0;font:italic 400 17px/1.32 Fraunces,Georgia,serif;color:var(--quote);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:45px}
@@ -205,7 +204,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
       <li>Tap the clock to choose 20 min, 45 min or any time.</li>
       <li>Tap the big plate. Then Start cooking, the timer, and Shop.</li>
     </ol>
-    <p class="small">The cutlery and leaf drawings are mine, a first taste of the illustration style. The photos are still the old ones; better top-down photos come in phase 5.</p>
+    <p class="small">The cutlery and leaf drawings are mine, a first taste of the illustration style. The dish photos are new: AI photos made in one shared style.</p>
   </div>
 
   <div class="col">
@@ -337,11 +336,13 @@ const QUOTES = {
   omelette: 'Ten minutes. Three eggs. You’ve got this.',
 };
 for (const d of DISHES) d.q = QUOTES[d.id];
+const PHOTOS = ['karahi','daal','shakshuka','schnitzel','biryani','omelette'];
+for (let i = DISHES.length - 1; i >= 0; i--) if (!PHOTOS.includes(DISHES[i].id)) DISHES.splice(i, 1);
 const AT_HOME = ['onion','tomato','garlic','eggs','rice'];
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-const dishImg = (id) => IMG + 'dishes/' + id + '.webp';
+const dishImg = (id) => IMG + 'plates/' + id + '.jpg';
 const foodImg = (id) => IMG + 'foods/' + id + '.webp';
 const scr = $('scr');
 const loved = new Set(['daal']);

@@ -43,3 +43,5 @@ app-example
 /ios
 /android
 .claude/worktrees/
+
+assets/raw/
