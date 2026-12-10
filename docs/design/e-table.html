@@ -158,12 +158,47 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .cnav{position:absolute;left:24px;right:24px;bottom:34px;display:flex;gap:10px}
 .cnav .back{width:120px;height:58px;border-radius:29px;background:var(--field);box-shadow:0 0 0 1.5px var(--line);font-weight:700}
 /* Shop */
-#shop{z-index:20;background:var(--cream);display:none}
-#shop.on{display:block}
+#shop,#budget{z-index:20;background:var(--cream);display:none}
+#shop.on,#budget.on{display:block}
+.bud{margin-top:12px;background:var(--field);border-radius:20px;padding:12px 14px;box-shadow:0 0 0 1px var(--line)}
+.bud .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--soft)}
+.bud .row b{color:var(--ink);font-size:16px}
+.bud .row .warn{color:color-mix(in srgb,var(--accent) 55%,var(--ink));font-weight:700}
+.bud .key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 0;vertical-align:1px}
+.bar{position:relative;display:flex;height:10px;border-radius:5px;background:var(--soft2);margin:9px 0 7px;overflow:hidden}
+.bar i{display:block;flex:none;height:100%;transition:width .4s ease}
+.bar .sp,.key .sp{background:var(--cta)}
+.bar .li,.key .li{background:var(--accent)}
+.bar .plan{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.45}
+.price{font-weight:700;font-size:15px;white-space:nowrap}
+.bform{position:absolute;top:150px;left:0;right:0;bottom:84px;overflow-y:auto;padding:4px 24px 30px;touch-action:pan-y}
+.seg{display:flex;background:var(--soft2);border-radius:22px;padding:4px}
+.seg button{flex:1;height:38px;border-radius:19px;font-weight:700;font-size:15px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--field);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.amount{display:flex;align-items:center;justify-content:space-between;margin:18px 0 4px}
+.amount div{text-align:center}
+.amount b{display:block;font:600 52px/1 Fraunces,Georgia,serif;letter-spacing:-1px}
+.amount small{color:var(--soft);font-size:14px}
+.step{width:52px;height:52px;border-radius:50%;background:var(--field);box-shadow:0 0 0 1.5px var(--line);font-size:26px;font-weight:600;color:var(--cta)}
+.step:active{transform:scale(.94)}
+.lbl{margin:18px 0 8px;font-weight:700;font-size:14px;color:var(--soft)}
+.ppl{display:flex;align-items:center;gap:16px}
+.ppl .step{width:40px;height:40px;font-size:20px}
+.ppl b{font-size:20px;min-width:16px;text-align:center}
+.goals{display:flex;flex-wrap:wrap;gap:8px}
+.goals button{height:40px;padding:0 15px;border-radius:20px;background:var(--field);box-shadow:0 0 0 1.5px var(--line);font-weight:600;font-size:15px}
+.goals button[aria-pressed=true]{background:var(--cta);color:var(--ctaInk);box-shadow:none}
+.check{margin:18px 0 0;border-radius:20px;padding:14px 16px;font-size:15px;line-height:1.45}
+.check b{display:block;font-size:16px;margin-bottom:2px}
+.check.ok{background:var(--greenl);color:var(--green)}
+.check.tight{background:color-mix(in srgb,var(--accent) 20%,transparent);color:color-mix(in srgb,var(--accent) 50%,var(--ink))}
+.src{margin:12px 2px 16px;font-size:13px;color:var(--soft)}
+.bform .cta{width:100%}
 .shead{padding:62px 24px 8px}
 .shead h1{margin:0;font:600 36px/1.1 Fraunces,Georgia,serif}
-.shead p{margin:2px 0 0;color:var(--soft)}
-.slist{position:absolute;top:150px;left:0;right:0;bottom:84px;overflow-y:auto;padding:0 24px 120px;touch-action:pan-y}
+.shead p,.shead>div>div:first-child{margin:2px 0 0;color:var(--soft)}
+.shead #shopSub{color:inherit}
+.slist{position:absolute;top:262px;left:0;right:0;bottom:84px;overflow-y:auto;padding:0 24px 120px;touch-action:pan-y}
 .aisle{margin:18px 0 2px;font-size:14px;font-weight:700;color:var(--soft)}
 .item{display:flex;align-items:center;gap:12px;padding:10px 0;width:100%;text-align:left;border-bottom:1px solid var(--line)}
 .item img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 1.5px var(--line)}
@@ -192,25 +227,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--chili);outline-
 <body>
 <div class="stage">
   <div class="notes">
-    <h1>The table</h1>
-    <p>Most food apps show a list of cards. NutriMind puts dinner on the table. You turn the table with your thumb: the dish in front grows, the light takes its colour, and one tag tells you if everything is at home.</p>
-    <p>Each dish comes with one short line, to make you want to cook it tonight.</p>
-    <p>Now with the new dish photos, our fonts, and <b>Automatic, Light, Dark</b> above the phone.</p>
+    <h1>The table, now with a budget</h1>
+    <p>You set a food budget once. NutriMind plans dinners to use about <b>85%</b> of it and keeps the rest spare for price changes and treats.</p>
     <h2>Try it</h2>
     <ol>
-      <li>Drag the table left or right, or tap a side plate.</li>
-      <li>Tap <b>20 min</b> to see the table change.</li>
-      <li>Tap the dish in front. It lifts off the table.</li>
-      <li>Tap <b>Start cooking</b>, start the timer, go to Next.</li>
-      <li>Open <b>Shop</b> and tick things off.</li>
+      <li>Open <b>Me</b>. Change the amount, the people and the goal. Make it very small to see the honest warning.</li>
+      <li>Tap <b>Save my budget</b>. Today shows what is left this week.</li>
+      <li>Turn the table: each dish shows its cost per plate. Leftovers are already paid.</li>
+      <li>Open <b>Shop</b>: the bar shows spent, this list, and the 85% plan line. Tick things and tap <b>I’m home</b>.</li>
     </ol>
-    <h2>Why it fits NutriMind</h2>
+    <h2>Where the prices come from</h2>
     <ul>
-      <li>The turning table is how families share food, in Pakistan, China and many other places.</li>
-      <li>Our round dish photos are our strength. Here they become real plates.</li>
-      <li>Leftovers sit on the table too, first, like at home.</li>
+      <li>A list of about 150 everyday foods with average prices from the Aldi, Lidl and Rewe websites.</li>
+      <li>Checked once a month. Prices move slowly, so “≈” stays honest.</li>
+      <li>After shopping you can type the real price, and your plan learns from it.</li>
     </ul>
-    <p class="small">A prototype with sample dishes. Pantry, the Cook feed and Me follow the same look once you like it.</p>
+    <p class="small">The prices here are a first draft for the mockup. Pantry and Cook follow the Calm style.</p>
   </div>
 
   <div class="col">
@@ -225,7 +257,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--chili);outline-
     <section class="view" id="today">
       <div class="glow"></div>
       <div class="head">
-        <p class="hello">Tuesday evening</p>
+        <p class="hello" id="hello">Tuesday evening</p>
         <h1>What’s for dinner?</h1>
         <div class="chips" id="chips">
           <button class="chip" data-t="20" aria-pressed="false">20 min</button>
@@ -247,9 +279,24 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--chili);outline-
     </section>
 
     <section class="view" id="shop">
-      <div class="shead"><h1>Shop</h1><p id="shopSub"></p></div>
+      <div class="shead"><h1>Shop</h1><div id="shopSub"></div></div>
       <div class="slist" id="slist"></div>
       <div class="away" id="away"><button class="cta" id="awayBtn"></button></div>
+    </section>
+
+    <section class="view" id="budget" aria-label="Food budget">
+      <div class="shead"><h1>Your food budget</h1><p>We plan your meals to fit it.</p></div>
+      <div class="bform">
+        <div class="seg" id="per"><button data-per="week" aria-pressed="true">Per week</button><button data-per="month" aria-pressed="false">Per month</button></div>
+        <div class="amount"><button class="step" id="minus" aria-label="Less">−</button><div><b id="amt"></b><small id="amtSub"></small></div><button class="step" id="plus" aria-label="More">+</button></div>
+        <div class="lbl">People at home</div>
+        <div class="ppl"><button class="step" id="pm" aria-label="One person less">−</button><b id="ppl"></b><button class="step" id="pp" aria-label="One person more">+</button></div>
+        <div class="lbl">Your goal</div>
+        <div class="goals" id="goals"></div>
+        <div class="check" id="check" aria-live="polite"></div>
+        <p class="src">Germany · prices in euros · average prices from Aldi, Lidl and Rewe, checked every month</p>
+        <button class="cta" id="saveBud">Save my budget</button>
+      </div>
     </section>
 
     <nav class="tabs" id="tabs">
@@ -323,6 +370,17 @@ const SHOP = [
   { aisle:'Milk and cheese', items:[['yoghurt','Yoghurt','500 g','Aloo paratha'],['cream','Cream','200 ml','Butter chicken'],['milk','Milk','1 L','Running low']] },
   { aisle:'Cupboard', items:[['breadcrumbs','Breadcrumbs','1 pack','Schnitzel']] },
 ];
+// Average discounter prices in Germany, euros per pack (first draft, to be checked against the Aldi/Lidl/Rewe websites).
+const PRICE = { Cucumber:0.69, 'Fresh coriander':0.99, Spinach:1.49, Yoghurt:0.89, Cream:1.09, Milk:1.09, Breadcrumbs:0.79 };
+// Cost per plate, worked out from those prices (spices counted at a few cents).
+const PLATE = { karahi:2.30, daal:0.85, alooparatha:0.95, shakshuka:1.40, butterchicken:2.60, schnitzel:2.40, biryani:2.10, khichdi:0.70, omelette:0.90 };
+// Realistic food money per person per week when you cook at home and shop at discounters.
+const GOALS = [['save','Save money',25],['healthy','Eat healthier',35],['muscle','Build muscle',40],['lose','Lose weight',32]];
+const WEEKS = 4.33, PLAN = 0.85, SAVED_HOME = 6.4;
+const bud = { per:'week', amt:60, ppl:2, goal:'healthy', spent:29.4 };
+const eur = (n) => '€' + n.toFixed(2);
+const eur0 = (n) => '€' + Math.round(n);
+const weekly = () => bud.per === 'week' ? bud.amt : bud.amt / WEEKS;
 const QUOTES = {
   karahi: 'Karahi always tastes better the next day. Today is that day.',
   daal: 'Some evenings need nothing fancy. Just daal, rice and a quiet table.',
@@ -367,7 +425,7 @@ function status(d) {
   const m = missing(d);
   const tag = m.length === 0 ? '<span class="tag ok">Everything’s at home</span>'
     : `<span class="tag buy">Buy ${m.length === 1 ? esc(m[0].name.toLowerCase()) : m.length + ' things'}</span>`;
-  return `${tag}<span>${d.min} min · ${d.kcal} kcal</span>`;
+  return `${tag}<span>${d.min} min · ≈ ${eur(PLATE[d.id])} a plate</span>`;
 }
 
 function build(from) {
@@ -591,10 +649,13 @@ function finishLeftover() {
 const ticked = new Set();
 function renderShop() {
   const n = SHOP.reduce((a, s) => a + s.items.length, 0);
-  $('shopSub').textContent = `${n - ticked.size} to buy · the rest is at home`;
+  const all = SHOP.flatMap((s) => s.items), listSum = all.reduce((a, it) => a + PRICE[it[1]], 0), w = weekly();
+  const left = w - bud.spent - listSum, over = bud.spent + listSum > w * PLAN;
+  $('shopSub').innerHTML = `<div>${n - ticked.size} to buy · ≈ ${eur(listSum)} in total</div><div class="bud"><div class="row"><span>This week</span><b>${eur0(left)} left of ${eur0(w)}</b></div><div class="bar"><i class="sp" style="width:${bud.spent / w * 100}%"></i><i class="li" style="width:${listSum / w * 100}%"></i><span class="plan" style="left:${PLAN * 100}%"></span></div><div class="row key"><span><i class="sp"></i>${eur0(bud.spent)} spent  <i class="li"></i>≈ ${eur0(listSum)} this list</span>${over ? '<span class="warn">Over plan</span>' : '<span>Plan ' + eur0(w * PLAN) + '</span>'}</div></div>`;
+  renderHello();
   $('slist').innerHTML = SHOP.map((s) => `<div class="aisle">${esc(s.aisle)}</div>` + s.items.map(([img, name, amt, why]) =>
-    `<button class="item" aria-pressed="${ticked.has(name)}" data-n="${esc(name)}"><img src="${foodImg(img)}" alt=""><div><b>${esc(name)}</b><small>${esc(amt)} · ${esc(why)}</small></div><span class="tick">✓</span></button>`).join('')).join('') +
-    `<button class="skip" id="skip"><span class="faces">${AT_HOME.map((f) => `<img src="${foodImg(f)}" alt="">`).join('')}</span><span><b>Skip these, they’re at home</b><small>Onions, tomatoes, garlic, eggs, rice</small></span></button>`;
+    `<button class="item" aria-pressed="${ticked.has(name)}" data-n="${esc(name)}"><img src="${foodImg(img)}" alt=""><div><b>${esc(name)}</b><small>${esc(amt)} · ${esc(why)}</small></div><span class="price">≈ ${eur(PRICE[name])}</span><span class="tick">✓</span></button>`).join('')).join('') +
+    `<button class="skip" id="skip"><span class="faces">${AT_HOME.map((f) => `<img src="${foodImg(f)}" alt="">`).join('')}</span><span><b>Skip these, they’re at home</b><small>Onions, tomatoes, garlic, eggs, rice · saves ≈ ${eur(SAVED_HOME)}</small></span></button>`;
   $('badge').textContent = n - ticked.size;
   $('away').classList.toggle('on', ticked.size > 0);
   $('awayBtn').textContent = `I’m home · put ${ticked.size} away`;
@@ -606,6 +667,7 @@ $('slist').addEventListener('click', (e) => {
 });
 $('awayBtn').addEventListener('click', () => {
   const n = ticked.size;
+  for (const s of SHOP) for (const it of s.items) if (ticked.has(it[1])) bud.spent += PRICE[it[1]];
   for (const s of SHOP) s.items = s.items.filter((it) => !ticked.has(it[1]));
   ticked.clear(); renderShop();
   toast(`${n} ${n === 1 ? 'food is' : 'foods are'} now in your pantry.`);
@@ -614,9 +676,11 @@ $('awayBtn').addEventListener('click', () => {
 $('tabs').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   const v = b.dataset.v;
-  if (v !== 'today' && v !== 'shop') { toast('Not drawn yet: it follows once you like this look.'); return; }
+  if (v !== 'today' && v !== 'shop' && v !== 'me') { toast('Not drawn yet: it follows once you like this look.'); return; }
   for (const t of $('tabs').children) t.toggleAttribute('aria-current', t === b), t === b && t.setAttribute('aria-current', 'page');
   $('shop').classList.toggle('on', v === 'shop');
+  $('budget').classList.toggle('on', v === 'me');
+  if (v === 'me') renderBudget();
 });
 
 function fit() {
@@ -638,6 +702,45 @@ $('pals').addEventListener('click', (e) => { const b = e.target.closest('button'
 let saved = 'auto';
 try { saved = localStorage.getItem('nm-mode') || 'auto'; } catch (e) { /* private mode */ }
 setPal(saved);
+
+function renderHello() {
+  const left = weekly() - bud.spent - SHOP.flatMap((s) => s.items).reduce((a, it) => a + PRICE[it[1]], 0);
+  $('hello').textContent = `Tuesday evening · ${eur0(Math.max(0, left))} left this week`;
+}
+function renderBudget() {
+  for (const b of $('per').children) b.setAttribute('aria-pressed', b.dataset.per === bud.per);
+  $('amt').textContent = eur0(bud.amt);
+  $('amtSub').textContent = `for ${bud.ppl} ${bud.ppl === 1 ? 'person' : 'people'}, per ${bud.per}`;
+  $('ppl').textContent = bud.ppl;
+  $('goals').innerHTML = GOALS.map(([id, label]) => `<button data-g="${id}" aria-pressed="${bud.goal === id}">${label}</button>`).join('');
+  const g = GOALS.find((x) => x.id === bud.goal || x[0] === bud.goal);
+  const need = g[2] * bud.ppl * (bud.per === 'week' ? 1 : WEEKS), w = weekly();
+  const c = $('check');
+  if (bud.amt < need * 0.75) {
+    c.className = 'check tight';
+    c.innerHTML = `<b>That is very tight</b>${eur0(bud.amt)} a ${bud.per} for ${bud.ppl} to ${g[1].toLowerCase()} is hard. Most people need about ${eur0(Math.ceil(need / 5) * 5)}. We will still try, with cheap food like eggs, lentils and quark.`;
+  } else {
+    c.className = 'check ok';
+    c.innerHTML = `<b>Looks realistic</b>We plan meals for about ${eur0(w * PLAN)} a week and keep ${eur0(w * (1 - PLAN))} spare for price changes and treats.`;
+  }
+}
+$('per').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.dataset.per === bud.per) return;
+  bud.amt = b.dataset.per === 'month' ? Math.round(bud.amt * WEEKS / 10) * 10 : Math.round(bud.amt / WEEKS / 5) * 5;
+  bud.per = b.dataset.per; renderBudget();
+});
+const stepAmt = () => bud.per === 'week' ? 5 : 20;
+$('minus').addEventListener('click', () => { bud.amt = Math.max(stepAmt(), bud.amt - stepAmt()); renderBudget(); });
+$('plus').addEventListener('click', () => { bud.amt += stepAmt(); renderBudget(); });
+$('pm').addEventListener('click', () => { bud.ppl = Math.max(1, bud.ppl - 1); renderBudget(); });
+$('pp').addEventListener('click', () => { bud.ppl = Math.min(8, bud.ppl + 1); renderBudget(); });
+$('goals').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { bud.goal = b.dataset.g; renderBudget(); } });
+$('saveBud').addEventListener('click', () => {
+  renderShop();
+  $('tabs').children[0].click();
+  toast(`Saved. Meals now fit about ${eur0(weekly() * PLAN)} a week.`);
+});
+renderHello();
 fit(); renderShop(); build(-2.2);
 }
 </script>
