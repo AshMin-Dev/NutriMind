@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NutriMind: The look</title>
-<meta name="claude:search" content="A clickable phone prototype of a cooking app. Dish plates sit on a ring you turn with your thumb, and the plate in front becomes the O in a big TODAY title. Light paper and dark chalkboard themes, warm serif headlines, a dish page, cooking steps with a timer, and a shopping list.">
+<meta name="claude:search" content="A clickable phone prototype of a cooking app. Today is a place setting seen from above: placemat, cutlery drawn in thin lines, and tonight’s dish on the plate. Swipe to clear the plate and the next dish is served. Light paper and dark chalkboard themes, warm serif headlines, a dish page, cooking steps with a timer, and a shopping list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..500&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, calm, hungry. A food magazine, not a fitness tracker.
-   IDEA: plates on a ring; the plate in front is the O in TODAY.
+   IDEA: your place is set. A top-down place setting; swipe and the plate is cleared, the next one is served.
    TYPE: Fraunces (a warm serif, like a menu or cookbook) for names and titles; Plus Jakarta Sans for everything you read or tap.
    COLOUR: light = warm paper, dark = chalkboard. Paprika for the one action, herb green for "at home", saffron for highlights. The food brings the rest. */
-.scr{--bg:#F6F0E6;--bg2:#EFE5D5;--ink:#1F1B16;--soft:#6E645A;--line:rgba(31,27,22,.10);--ring:#E4D5BE;--plate:#fff;--cta:#D9502C;--ctaInk:#fff;--green:#2B7A4B;--greenl:#DCEEE1;--buyBg:#FBE3C2;--buyInk:#8A4A00;--quote:#8C4A2A;--field:#fff;--doodle:rgba(31,27,22,.22);--accent:#E9A23B;--tabBg:rgba(246,240,230,.94);--grain:.05;--halo:38%;--shadow:rgba(80,45,10,.22);--chipOn:#1F1B16;--chipOnInk:#F6F0E6}
-.scr[data-theme=dark]{--bg:#151412;--bg2:#1E1C19;--ink:#F3EDE4;--soft:#A79E93;--line:rgba(243,237,228,.12);--ring:#ECE5DA;--plate:#fff;--cta:#EE6440;--ctaInk:#fff;--green:#7CCB97;--greenl:rgba(124,203,151,.14);--buyBg:rgba(240,176,70,.16);--buyInk:#F2BE6A;--quote:#E8B48C;--field:rgba(255,255,255,.06);--doodle:rgba(243,237,228,.5);--accent:#F2B13F;--tabBg:rgba(21,20,18,.93);--grain:.09;--halo:30%;--shadow:rgba(0,0,0,.55);--chipOn:#F3EDE4;--chipOnInk:#151412}
+.scr{--bg:#F6F0E6;--bg2:#EFE5D5;--ink:#1F1B16;--soft:#6E645A;--line:rgba(31,27,22,.10);--ring:#E4D5BE;--plate:#fff;--cta:#D9502C;--ctaInk:#fff;--green:#2B7A4B;--greenl:#DCEEE1;--buyBg:#FBE3C2;--buyInk:#8A4A00;--quote:#8C4A2A;--field:#fff;--doodle:rgba(31,27,22,.22);--accent:#E9A23B;--tabBg:rgba(246,240,230,.94);--grain:.05;--halo:38%;--shadow:rgba(80,45,10,.13);--mat:#EDE3D2;--stitch:rgba(31,27,22,.16);--art:rgba(31,27,22,.42);--chipOn:#1F1B16;--chipOnInk:#F6F0E6}
+.scr[data-theme=dark]{--bg:#151412;--bg2:#1E1C19;--ink:#F3EDE4;--soft:#A79E93;--line:rgba(243,237,228,.12);--ring:#ECE5DA;--plate:#fff;--cta:#EE6440;--ctaInk:#fff;--green:#7CCB97;--greenl:rgba(124,203,151,.14);--buyBg:rgba(240,176,70,.16);--buyInk:#F2BE6A;--quote:#E8B48C;--field:rgba(255,255,255,.06);--doodle:rgba(243,237,228,.5);--accent:#F2B13F;--tabBg:rgba(21,20,18,.93);--grain:.09;--halo:30%;--shadow:rgba(0,0,0,.5);--mat:#211F1C;--stitch:rgba(243,237,228,.22);--art:rgba(243,237,228,.55);--chipOn:#F3EDE4;--chipOnInk:#151412}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#E7DED1;color:#1F1B16;font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
@@ -49,18 +49,24 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .time svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .doodles{position:absolute;inset:0;z-index:1;pointer-events:none}
 .doodles path{fill:none;stroke:var(--doodle);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.ringsvg{position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(transparent 9%,#000 15%,#000 50%,transparent 57%);mask-image:linear-gradient(transparent 9%,#000 15%,#000 50%,transparent 57%)}
-.ringsvg circle{fill:none;stroke:var(--ring);stroke-width:30;transition:stroke .35s}
-.halo{position:absolute;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;z-index:1;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--dc) var(--halo),transparent) 0,transparent 68%);transition:background .5s}
-.ask{position:absolute;z-index:3;font:500 italic 20px/1.1 Fraunces,Georgia,serif;color:var(--soft);pointer-events:none}
-.big{position:absolute;z-index:3;font:700 62px/1 Fraunces,Georgia,serif;letter-spacing:-1px;pointer-events:none;transform:translateY(-52%)}
-.spin{position:absolute;inset:100px 0 auto 0;height:390px;z-index:4;cursor:grab;touch-action:none}
-.spin:active{cursor:grabbing}
-.plate{position:absolute;left:0;top:0;width:136px;height:136px;border-radius:50%;will-change:transform,opacity}
+.hgroup{position:absolute;top:96px;left:22px;right:22px;z-index:3}
+.hgroup h1{margin:0;font:600 30px/1.1 Fraunces,Georgia,serif;letter-spacing:-.3px}
+.mat{position:absolute;left:24px;right:24px;top:150px;height:296px;border-radius:30px;background:var(--mat);z-index:1;transition:background-color .35s}
+.mat::before{content:"";position:absolute;inset:9px;border-radius:22px;border:1.5px dashed var(--stitch)}
+.mat::after{content:"";position:absolute;inset:0;border-radius:30px;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--dc) var(--halo),transparent) 0,transparent 62%);transition:background .5s}
+.art{position:absolute;inset:0;z-index:2;pointer-events:none}
+.art path,.art ellipse{fill:none;stroke:var(--art);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.table{position:absolute;left:0;right:0;top:150px;height:296px;z-index:4;cursor:grab;touch-action:none}
+#served{position:absolute;left:90px;top:0;margin-top:43px;width:210px;height:210px;will-change:transform}
+.queue{position:absolute;top:458px;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:7px}
+.queue button{width:32px;height:32px;border-radius:50%;padding:3px;background:var(--plate);box-shadow:0 2px 5px var(--shadow);opacity:.75;transition:transform .2s,opacity .2s,box-shadow .2s}
+.queue button img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.queue button[aria-current=true]{opacity:1;transform:scale(1.18);box-shadow:0 0 0 2px var(--cta)}
+.plate{position:absolute;border-radius:50%}
 .plate::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--plate);box-shadow:0 14px 24px var(--shadow),0 2px 4px rgba(0,0,0,.12)}
 .plate::after{content:"";position:absolute;inset:6px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-.plate img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);border-radius:50%;object-fit:cover;pointer-events:none;display:block;background:#f3e4c8}
-.info{position:absolute;top:500px;left:22px;right:22px;z-index:5}
+.plate img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);border-radius:50%;object-fit:cover;pointer-events:none;display:block;background:#f3e4c8}
+.info{position:absolute;top:506px;left:22px;right:22px;z-index:5}
 .info h2{margin:0;font:600 30px/1.08 Fraunces,Georgia,serif;letter-spacing:-.3px;text-wrap:balance;min-height:32px}
 .quote{margin:6px 0 0;font:italic 400 17px/1.32 Fraunces,Georgia,serif;color:var(--quote);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:45px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 12px;font-size:14px;color:var(--soft)}
@@ -179,7 +185,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 <div class="stage">
   <div class="notes">
     <h1>The look</h1>
-    <p>The ring of plates from your reference, made ours. The plate in front is the O in <b>TODAY</b>. Turn the ring with your thumb and the title shows a new dish.</p>
+    <p>Our own idea, from the table you liked: <b>your place is set</b>. A placemat, cutlery and tonight’s dish on the plate, seen from above. Swipe and the plate is cleared, and the next one is served. The small plates below are what’s waiting in the kitchen.</p>
     <h2>Fonts</h2>
     <ul>
       <li><b class="serif" style="font-size:19px">Fraunces</b> for dish names and titles. A warm serif, like a cookbook or a good menu. It makes food look like food, not like data.</li>
@@ -195,11 +201,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
     <h2>Try it</h2>
     <ol>
       <li>Switch <b>Automatic, Light, Dark</b> above the phone. In the app this sits in Me; Automatic follows your iPhone.</li>
-      <li>Drag the ring up or down, or tap a plate.</li>
+      <li>Swipe the plate left or right, or tap a small plate below it.</li>
       <li>Tap the clock to choose 20 min, 45 min or any time.</li>
-      <li>Tap the plate in the O. Then Start cooking, the timer, and Shop.</li>
+      <li>Tap the big plate. Then Start cooking, the timer, and Shop.</li>
     </ol>
-    <p class="small">The leaf drawings are mine, a first taste of the illustration style. The photos are still the old ones; better top-down photos come in phase 5.</p>
+    <p class="small">The cutlery and leaf drawings are mine, a first taste of the illustration style. The photos are still the old ones; better top-down photos come in phase 5.</p>
   </div>
 
   <div class="col">
@@ -213,22 +219,26 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 
     <section class="view" id="today">
       <svg class="doodles" viewBox="0 0 390 844" aria-hidden="true">
-        <g transform="translate(-6 520) rotate(-28)"><path d="M0 0C24-26 70-28 104 0C70 28 24 26 0 0Z"/><path d="M0 0H98M26 0l12-10M26 0l12 10M50 0l13-12M50 0l13 12M74 0l11-9M74 0l11 9"/></g>
-        <g transform="translate(18 470) rotate(-62)"><path d="M0 0C14-15 40-16 60 0C40 16 14 15 0 0Z"/><path d="M0 0H56M18 0l8-7M18 0l8 7M36 0l8-7M36 0l8 7"/></g>
-        <g transform="translate(36 430) rotate(-8)"><path d="M0 0C10-11 28-12 42 0C28 12 10 11 0 0Z"/><path d="M0 0H38"/></g>
-        <g transform="translate(374 128) rotate(140)"><path d="M0 0C12-13 34-14 52 0C34 14 12 13 0 0Z"/><path d="M0 0H48M16 0l7-6M16 0l7 6M32 0l7-6M32 0l7 6"/></g>
+        <g transform="translate(374 116) rotate(140)"><path d="M0 0C12-13 34-14 52 0C34 14 12 13 0 0Z"/><path d="M0 0H48M16 0l7-6M16 0l7 6M32 0l7-6M32 0l7 6"/></g>
       </svg>
-      <svg class="ringsvg" viewBox="0 0 390 844" aria-hidden="true"><circle id="ringc" cx="0" cy="0" r="0"/></svg>
-      <div class="halo" id="halo"></div>
       <div class="top">
         <p class="hello">Tuesday evening</p>
         <button class="time" id="time" aria-label="Cooking time: any time"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="timeTxt">Any time</span></button>
       </div>
-      <div class="ask" id="ask">What will<br>you cook</div>
-      <div class="big" id="bigT">T</div>
-      <div class="big" id="bigDay">DAY?</div>
-      <div class="spin" id="spin" aria-label="The ring of dishes. Drag up or down to turn it."></div>
+      <div class="hgroup"><h1>Your table is set</h1></div>
+      <div class="mat"></div>
+      <svg class="art" viewBox="0 0 390 844" aria-hidden="true">
+        <path d="M60 392V318M51 214v30c0 15 18 15 18 0v-30M57 214v26M63 214v26"/>
+        <path d="M60 318c-6-4-9-14-9-26v-48"/><path d="M60 318c6-4 9-14 9-26v-48"/>
+        <path d="M322 392V302M322 302c-9-14-9-66 0-88c5 14 5 60 0 88"/>
+        <ellipse cx="346" cy="232" rx="9" ry="15"/><path d="M346 247V392"/>
+      </svg>
+      <div class="table" id="table" aria-label="Tonight's plate. Swipe to see another dish, tap to open it.">
+        <button class="plate" id="served" aria-label=""><img alt=""></button>
+      </div>
+      <div class="queue" id="queue" aria-label="Next from the kitchen"></div>
       <div class="info">
+        
         <div id="infoTxt"><h2 id="dname"></h2><p class="quote" id="dq"></p><div class="meta" id="dmeta"></div></div>
         <div class="acts">
           <button class="cta" id="go"></button>
@@ -333,25 +343,14 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const dishImg = (id) => IMG + 'dishes/' + id + '.webp';
 const foodImg = (id) => IMG + 'foods/' + id + '.webp';
-const scr = $('scr'), spin = $('spin');
+const scr = $('scr');
 const loved = new Set(['daal']);
 const plates = { karahi: 2 };
 
-/* The ring: centre off the right edge; the front plate sits on its far left, inside TODAY. */
-const SPIN_TOP = 100, R = 232, FX = 134, FY = 276, CX = FX + R, CY = FY, STEP = 36 * Math.PI / 180, SIZE = 136;
-const ringc = $('ringc'); ringc.setAttribute('cx', CX); ringc.setAttribute('cy', CY); ringc.setAttribute('r', R);
-$('halo').style.left = FX + 'px'; $('halo').style.top = FY + 'px';
-
-let list = DISHES.slice(), p = 0, target = 0, anim = 0, shown = -1, cur = null, k = 1;
-
-function layoutTitle() {
-  const gap = 8, half = SIZE / 2;
-  const t = $('bigT'), day = $('bigDay');
-  t.style.top = day.style.top = FY + 'px';
-  t.style.left = (FX - half - gap - t.offsetWidth) + 'px';
-  day.style.left = (FX + half + gap) + 'px';
-  $('ask').style.left = '22px'; $('ask').style.top = (FY - half - 50) + 'px';
-}
+/* The place setting: one plate in the middle, the rest wait in the kitchen. */
+const FX = 195, FY = 298, SIZE = 210;
+const served = $('served'), table = $('table');
+let list = DISHES.slice(), idx = 0, cur = null, k = 1, busy = false;
 
 const missing = (d) => d.ings.filter((i) => !i.home);
 function status(d) {
@@ -362,30 +361,17 @@ function status(d) {
   return `${tag}<span>${d.min} min · ${d.kcal} kcal</span>`;
 }
 
-function build(from) {
-  spin.innerHTML = list.map((d, i) => `<button class="plate" data-i="${i}" aria-label="${esc(d.name)}"><img src="${dishImg(d.id)}" alt=""></button>`).join('');
-  p = from; target = 0; shown = -1; place(); run();
+function build() {
+  idx = 0;
+  $('queue').innerHTML = list.map((d, i) => `<button data-i="${i}" aria-label="${esc(d.name)}"><img src="${dishImg(d.id)}" alt=""></button>`).join('');
+  setDish(0);
 }
-
-function place() {
-  const els = spin.children;
-  for (let i = 0; i < els.length; i++) {
-    const a = (i - p) * STEP;                 // 0 = front, + = further down the ring
-    const th = Math.PI - a;
-    const x = CX + R * Math.cos(th), y = CY + R * Math.sin(th);
-    const c = Math.cos(a);
-    const s = 0.52 + 0.48 * Math.pow(Math.max(0, c), 5);
-    const fadeTop = Math.min(1, Math.max(0, (y - 80) / 45));
-    const fadeBot = Math.min(1, Math.max(0, (484 - y) / 50));
-    const o = Math.min(fadeTop, fadeBot);
-    const el = els[i];
-    el.style.transform = `translate(${x - SIZE / 2}px,${y - SIZE / 2 - SPIN_TOP}px) scale(${s}) rotate(${-a}rad)`;
-    el.style.zIndex = Math.round(s * 100);
-    el.style.opacity = o;
-    el.style.visibility = o < 0.02 ? 'hidden' : 'visible';
-  }
-  const i = Math.max(0, Math.min(list.length - 1, Math.round(p)));
-  if (i !== shown) { shown = i; show(list[i]); }
+function setDish(i) {
+  idx = i;
+  served.querySelector('img').src = dishImg(list[i].id);
+  served.setAttribute('aria-label', list[i].name + '. Tap to open.');
+  for (const b of $('queue').children) b.setAttribute('aria-current', Number(b.dataset.i) === i);
+  show(list[i]);
 }
 
 function show(d) {
@@ -401,57 +387,68 @@ function show(d) {
   const t = $('infoTxt'); t.style.animation = 'none'; void t.offsetWidth; t.style.animation = 'rise .3s ease';
 }
 
-function run() {
-  cancelAnimationFrame(anim);
-  const tick = () => {
-    p += (target - p) * 0.15;
-    if (Math.abs(target - p) < 0.002) p = target;
-    place();
-    if (p !== target) anim = requestAnimationFrame(tick);
-  };
-  anim = requestAnimationFrame(tick);
+/* Clear the plate to one side, serve the next from the other side. */
+function serve(i, from) {
+  if (busy || i === idx || i < 0 || i >= list.length) { settle(); return; }
+  busy = true;
+  const dir = from || (i > idx ? 1 : -1);
+  served.style.transition = 'transform .26s cubic-bezier(.5,0,.9,.6)';
+  served.style.transform = `translate(${-dir * 330}px,-12px) rotate(${-dir * 24}deg)`;
+  setTimeout(() => {
+    setDish(i);
+    served.style.transition = 'none';
+    served.style.transform = `translate(${dir * 330}px,-12px) rotate(${dir * 50}deg)`;
+    void served.offsetWidth;
+    served.style.transition = 'transform .55s cubic-bezier(.2,.9,.3,1.08)';
+    served.style.transform = 'none';
+    setTimeout(() => { busy = false; }, 550);
+  }, 260);
+}
+function settle() {
+  served.style.transition = 'transform .35s cubic-bezier(.2,.9,.3,1.1)';
+  served.style.transform = 'none';
 }
 
-/* Turning the ring: drag up or down (sideways works too) */
 let drag = null;
-spin.addEventListener('pointerdown', (e) => {
-  cancelAnimationFrame(anim);
-  drag = { x: e.clientX, y: e.clientY, p0: p, moved: 0, t: performance.now(), l: 0, v: 0 };
-  spin.setPointerCapture(e.pointerId);
+table.addEventListener('pointerdown', (e) => {
+  if (busy) return;
+  drag = { x: e.clientX, y: e.clientY, moved: 0, t: performance.now(), lx: e.clientX, v: 0 };
+  table.setPointerCapture(e.pointerId);
+  served.style.transition = 'none';
 });
-spin.addEventListener('pointermove', (e) => {
+table.addEventListener('pointermove', (e) => {
   if (!drag) return;
-  const dy = (e.clientY - drag.y) / k, dx = (e.clientX - drag.x) / k;
-  const d = Math.abs(dy) >= Math.abs(dx) ? dy : -dx;
-  drag.moved = Math.max(drag.moved, Math.abs(dx), Math.abs(dy));
+  let dx = (e.clientX - drag.x) / k;
+  drag.moved = Math.max(drag.moved, Math.abs(dx), Math.abs(e.clientY - drag.y) / k);
   const now = performance.now();
-  drag.v = (d - drag.l) / Math.max(1, now - drag.t);
-  drag.l = d; drag.t = now;
-  let np = drag.p0 - d / (R * STEP);
-  const max = list.length - 1;
-  if (np < 0) np *= 0.35; else if (np > max) np = max + (np - max) * 0.35;
-  p = np; place();
+  drag.v = ((e.clientX - drag.lx) / k) / Math.max(1, now - drag.t);
+  drag.lx = e.clientX; drag.t = now;
+  const atEnd = (dx < 0 && idx === list.length - 1) || (dx > 0 && idx === 0);
+  if (atEnd) dx *= 0.3;
+  served.style.transform = `translate(${dx}px,${-Math.abs(dx) * 0.04}px) rotate(${dx * 0.07}deg)`;
 });
 const release = (e) => {
   if (!drag) return;
   const d = drag; drag = null;
+  const dx = (e.clientX - d.x) / k;
   if (d.moved < 8) {
-    const el = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.classList && n.classList.contains('plate') && n.parentNode === spin);
-    const i = el ? Number(el.dataset.i) : -1;
-    if (i >= 0 && i === Math.round(p)) { target = i; p = i; place(); openDish(); return; }
-    target = i >= 0 ? i : Math.round(p);
-  } else {
-    target = Math.round(p - Math.max(-1.4, Math.min(1.4, d.v * 0.9)));
+    const r = served.getBoundingClientRect();
+    const hit = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) < r.width / 2;
+    if (hit) { openDish(); return; }
+    settle(); return;
   }
-  target = Math.max(0, Math.min(list.length - 1, target));
-  run();
+  if (dx < -70 || d.v < -0.5) serve(idx + 1, 1);
+  else if (dx > 70 || d.v > 0.5) serve(idx - 1, -1);
+  else settle();
 };
-spin.addEventListener('pointerup', release);
-spin.addEventListener('pointercancel', release);
+table.addEventListener('pointerup', release);
+table.addEventListener('pointercancel', release);
+$('queue').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) serve(Number(b.dataset.i)); });
 scr.addEventListener('keydown', (e) => {
   if (!$('today').contains(document.activeElement) && document.activeElement !== document.body) return;
-  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { target = Math.min(list.length - 1, Math.round(target) + 1); run(); }
-  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { target = Math.max(0, Math.round(target) - 1); run(); }
+  if (e.key === 'ArrowRight') serve(idx + 1, 1);
+  if (e.key === 'ArrowLeft') serve(idx - 1, -1);
+  if (e.key === 'Enter' && document.activeElement === served) openDish();
 });
 
 const TIMES = [[999, 'Any time'], [20, '20 min'], [45, '45 min']];
@@ -462,7 +459,7 @@ $('time').addEventListener('click', () => {
   $('timeTxt').textContent = label;
   $('time').setAttribute('aria-label', 'Cooking time: ' + label);
   list = DISHES.filter((d) => d.left || d.min <= lim);
-  build(-1.4);
+  build();
 });
 
 $('heart').addEventListener('click', () => toggleLove(cur));
@@ -493,8 +490,7 @@ function openDish() {
   $('dplate').querySelector('img').src = dishImg(d.id);
   $('dheart').setAttribute('aria-pressed', loved.has(d.id));
   renderSheet();
-  const front = spin.children[Math.round(p)];
-  if (front) front.style.visibility = 'hidden';
+  served.style.visibility = 'hidden';
   const dp = $('dplate');
   dp.style.transition = 'none'; dp.style.transform = frontOffset();
   $('dish').classList.add('on');
@@ -504,7 +500,7 @@ function openDish() {
 function closeDish() {
   $('dplate').style.transform = frontOffset();
   $('dish').classList.remove('on');
-  setTimeout(place, 480);
+  setTimeout(() => { served.style.visibility = ''; }, 480);
 }
 $('back').addEventListener('click', closeDish);
 $('dheart').addEventListener('click', () => toggleLove(cur));
@@ -633,9 +629,7 @@ function fit() {
   $('wrap').style.setProperty('--k', k);
 }
 window.addEventListener('resize', fit);
-fit(); renderShop(); build(-1.6);
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(layoutTitle);
-layoutTitle();
+fit(); renderShop(); build();
 }
 </script>
 </body>
