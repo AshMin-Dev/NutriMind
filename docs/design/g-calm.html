@@ -58,7 +58,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .bigleaf{position:absolute;inset:0;z-index:0;pointer-events:none}
 .bigleaf path{fill:none;stroke:var(--doodle);stroke-width:2;stroke-linecap:round}
 .deck{position:absolute;left:0;right:0;top:186px;height:410px;z-index:4;touch-action:none;cursor:grab}
-.card{position:absolute;left:72px;top:84px;width:246px;height:348px;border-radius:36px 36px 0 36px;transition:background-color .35s,scale .14s;background:var(--card);box-shadow:0 18px 40px var(--shadow);will-change:transform,opacity;transition:background-color .35s}
+.card{position:absolute;left:72px;top:84px;width:246px;height:348px;border-radius:36px;transition:background-color .35s,scale .14s;background:var(--card);box-shadow:0 18px 40px var(--shadow);will-change:transform,opacity;transition:background-color .35s}
 .card .plate{left:28px;top:-84px;width:190px;height:190px}
 .card .txt{position:absolute;left:20px;right:20px;top:118px;transition:opacity .2s}
 .card h2{margin:0;font:600 24px/1.1 Fraunces,Georgia,serif;letter-spacing:-.2px;text-wrap:balance}
@@ -66,25 +66,17 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .card .quote{margin:8px 0 0;min-height:0;max-height:3.9em;font:italic 400 15.5px/1.3 Fraunces,Georgia,serif;color:var(--quote);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card .story{margin:8px 0 0;font-size:13px;line-height:1.42;color:var(--soft);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .card .story b{color:var(--buyInk);font-weight:700}
-.card .foot{position:absolute;left:20px;right:52px;bottom:16px;display:flex;align-items:center;gap:8px;transition:opacity .2s}
+.card .foot{position:absolute;left:20px;right:30px;bottom:16px;display:flex;align-items:center;gap:8px;transition:opacity .2s}
 .card .meta{flex:1;margin:0;font-size:12.5px;gap:4px 8px}
 .card .meta .tag{height:26px;font-size:12px;padding:0 10px;white-space:nowrap}
 .love{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
 .love{box-shadow:inset 0 0 0 1.5px var(--line)}
 .love svg{width:20px;height:20px;fill:none;stroke:var(--soft);stroke-width:2;transition:fill .2s,stroke .2s}
 .love[aria-pressed=true] svg{fill:#E0533D;stroke:#E0533D}
+.card.press{scale:.97}
+.card .more{position:absolute;right:12px;bottom:12px;width:12px;height:12px;fill:none;stroke:var(--cta);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75;pointer-events:none}
 .love.pop svg{animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
-.fold{position:absolute;right:0;bottom:0;width:42px;height:42px;overflow:visible;transform-origin:100% 100%;transition:transform .4s cubic-bezier(.2,.9,.3,1.4);pointer-events:none}
-.fold .cut{fill:var(--bg);transition:fill .35s}
-.fold .flap{fill:color-mix(in srgb,var(--cta) 24%,var(--card));stroke:color-mix(in srgb,var(--cta) 40%,transparent);stroke-width:1;stroke-linejoin:round;filter:drop-shadow(-2px -2px 2px var(--shadow))}
-.card.press{scale:.97}
-.card.lift .fold{transform:scale(1.45)}
-.card.nudge{animation:nudge 1.3s ease-in-out 2}
-.card.nudge .fold{animation:foldn 1.3s ease-in-out 2}
-@keyframes nudge{0%,60%,100%{translate:0 0}25%{translate:0 -12px}}
-@keyframes foldn{0%,60%,100%{transform:none}25%{transform:scale(1.4)}}
-.dots.tip{color:var(--cta);animation:rise .3s ease}
 .tag .ti{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;margin-left:-2px}
 .tag.left::before{display:none}
 .burst{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;pointer-events:none;opacity:0}
@@ -236,14 +228,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
     <h2>What makes it calm</h2>
     <ul>
       <li><b>One background colour</b>, soft butter in light and deep olive in dark. No gradients, no glow.</li>
-      <li><b>Herb green</b> is the only strong colour: the folded recipe corner, the brand, the buttons. Saffron marks what you need to buy.</li>
+      <li><b>Herb green</b> is the only strong colour: the brand, the buttons, the small arrow on each card. Saffron marks what you need to buy.</li>
       <li><b>A big leaf</b>, drawn in one thin line, quietly behind everything.</li>
       <li>The same fonts as before: Fraunces for names, Plus Jakarta Sans for the rest.</li>
     </ul>
     <h2>Try it</h2>
     <ol>
       <li>Swipe the cards, or tap a card at the side.</li>
-      <li>Tap the middle card to open it; the folded corner says there is more inside. Double-tap the plate to like it.</li><li>New dishes show their story, dishes you have cooked show a quote.</li>
+      <li>Tap the middle card to open it. Double-tap the plate to like it.</li><li>New dishes show their story, dishes you have cooked show a quote.</li>
       <li>On the dish page, tap a saffron tile to add it to Shop.</li>
       <li>Start cooking, try the timer, then open Shop.</li>
     </ol>
@@ -402,14 +394,14 @@ let list = DISHES.slice(), p = 0, target = 0, anim = 0, idx = -1, cur = null, k 
 
 const missing = (d) => d.ings.filter((i) => !i.home);
 function status(d) {
-  if (d.left) return `<span class="tag left"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M6 10h12M9 6.5v1.5M9 13v2.5"/></svg>${plates.karahi} ready</span>`;
+  if (d.left) return `<span class="tag left">In fridge · ${plates.karahi} ready</span>`;
   const m = missing(d);
   return m.length === 0 ? '<span class="tag ok">All at home</span>'
     : `<span class="tag buy">Buy ${m.length === 1 ? esc(m[0].name.toLowerCase()) : m.length + ' things'}</span>`;
 }
 
 function build() {
-  deck.innerHTML = list.map((d, i) => `<div class="card" data-i="${i}" role="button" aria-label="Open ${esc(d.name)}"><div class="plate"><img src="${dishImg(d.id)}" alt=""><svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.6-9.2C1 7.8 3 4.6 6.4 4.6c2.2 0 3.9 1.3 5.6 3.4 1.7-2.1 3.4-3.4 5.6-3.4 3.4 0 5.4 3.2 4 6.5-2 4.6-9.6 9.2-9.6 9.2z"/></svg></div><div class="txt"><h2>${esc(d.name)}</h2><p class="kind">${esc(d.cuisine)} · ${d.min} min</p>${line(d)}</div><div class="foot"><div class="meta">${status(d)}</div><button class="love" aria-pressed="${loved.has(d.id)}" aria-label="Favourite ${esc(d.name)}"><svg viewBox=\"0 0 24 24\"><path d=\"M12 20.3s-7.6-4.6-9.6-9.2C1 7.8 3 4.6 6.4 4.6c2.2 0 3.9 1.3 5.6 3.4 1.7-2.1 3.4-3.4 5.6-3.4 3.4 0 5.4 3.2 4 6.5-2 4.6-9.6 9.2-9.6 9.2z\"/></svg></button></div><svg class="fold" viewBox="0 0 42 42" aria-hidden="true"><path class="cut" d="M42 0V42H0Z"/><path class="flap" d="M42 0L0 42L2.5 6Q3 3 6 2.5Z"/></svg></div>`).join('');
+  deck.innerHTML = list.map((d, i) => `<div class="card" data-i="${i}" role="button" aria-label="Open ${esc(d.name)}"><div class="plate"><img src="${dishImg(d.id)}" alt=""><svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.6-9.2C1 7.8 3 4.6 6.4 4.6c2.2 0 3.9 1.3 5.6 3.4 1.7-2.1 3.4-3.4 5.6-3.4 3.4 0 5.4 3.2 4 6.5-2 4.6-9.6 9.2-9.6 9.2z"/></svg></div><div class="txt"><h2>${esc(d.name)}</h2><p class="kind">${esc(d.cuisine)} · ${d.min} min</p>${line(d)}</div><div class="foot"><div class="meta">${status(d)}</div><button class="love" aria-pressed="${loved.has(d.id)}" aria-label="Favourite ${esc(d.name)}"><svg viewBox=\"0 0 24 24\"><path d=\"M12 20.3s-7.6-4.6-9.6-9.2C1 7.8 3 4.6 6.4 4.6c2.2 0 3.9 1.3 5.6 3.4 1.7-2.1 3.4-3.4 5.6-3.4 3.4 0 5.4 3.2 4 6.5-2 4.6-9.6 9.2-9.6 9.2z\"/></svg></button></div><svg class="more" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></div>`).join('');
   p = 0; target = 0; idx = -1; place();
 }
 function place() {
@@ -431,7 +423,7 @@ function show(d) {
   cur = d;
   served = deck.children[idx].querySelector('.plate');
   scr.style.setProperty('--dc', d.color);
-  if (!tipOn) $('dots').textContent = `${idx + 1} of ${list.length}`;
+  $('dots').textContent = `${idx + 1} of ${list.length}`;
 }
 function run() {
   cancelAnimationFrame(anim);
@@ -443,22 +435,7 @@ function run() {
   };
   anim = requestAnimationFrame(tick);
 }
-let drag = null, lastTap = 0, tapT = 0, tipOn = false, tipT = 0;
-/* First time only: the middle card lifts twice and says how to open it. */
-function startTip() {
-  let seen = false;
-  try { seen = localStorage.getItem('nm-tapped') === '1'; } catch (err) { /* private mode */ }
-  if (seen) return;
-  const c = deck.children[idx]; if (!c) return;
-  c.classList.add('nudge'); tipOn = true;
-  $('dots').textContent = 'Tap a card to open it'; $('dots').classList.add('tip');
-  tipT = setTimeout(stopTip, 5200);
-}
-function stopTip() {
-  clearTimeout(tipT);
-  for (const c of deck.querySelectorAll('.nudge')) c.classList.remove('nudge');
-  if (tipOn) { tipOn = false; $('dots').classList.remove('tip'); $('dots').textContent = `${idx + 1} of ${list.length}`; }
-}
+let drag = null, lastTap = 0, tapT = 0;
 function burst() { const b = served.querySelector('.burst'); b.classList.remove('on'); void b.getBoundingClientRect(); b.classList.add('on'); }
 deck.addEventListener('pointerdown', (e) => {
   cancelAnimationFrame(anim);
@@ -479,7 +456,6 @@ deck.addEventListener('pointermove', (e) => {
   const max = list.length - 1;
   if (np < 0) np *= 0.3; else if (np > max) np = max + (np - max) * 0.3;
   p = np; place();
-  if (drag.moved > 8) stopTip();
 });
 const release = (e) => {
   if (!drag) return;
@@ -538,7 +514,7 @@ $('chefIn').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.value.trim()) { toast('The chef is thinking about “' + e.target.value.trim() + '”…'); e.target.value = ''; }
 });
 
-/* Dish page: the plate in the O lifts up to the top */
+/* Dish page: the plate lifts up to the top */
 let servings = 2;
 function frontOffset() {
   const dp = $('dplate'), sc = SIZE / dp.offsetWidth;
@@ -546,9 +522,6 @@ function frontOffset() {
 }
 function openDish() {
   const d = cur; servings = 2;
-  stopTip();
-  try { localStorage.setItem('nm-tapped', '1'); } catch (err) { /* private mode */ }
-  served.parentNode.classList.add('lift');
   $('dplate').querySelector('img').src = dishImg(d.id);
   $('dheart').setAttribute('aria-pressed', loved.has(d.id));
   renderSheet();
@@ -567,7 +540,7 @@ function closeDish() {
   $('sheet').scrollTop = 0;
   $('dplate').style.transform = frontOffset();
   clearTimeout(closeT);
-  closeT = setTimeout(() => { served.style.visibility = ''; dish.classList.remove('closing'); served.parentNode.classList.remove('lift'); }, 500);
+  closeT = setTimeout(() => { served.style.visibility = ''; dish.classList.remove('closing'); }, 500);
 }
 $('back').addEventListener('click', closeDish);
 $('dheart').addEventListener('click', () => toggleLove(cur));
@@ -700,7 +673,6 @@ function fit() {
 }
 window.addEventListener('resize', fit);
 fit(); renderShop(); build();
-setTimeout(startTip, 1100);
 }
 </script>
 </body>
