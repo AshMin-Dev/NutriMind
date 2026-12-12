@@ -78,7 +78,9 @@ export function Plate({ food, size, selected }: { food: { name: string; image?: 
 }
 
 /** The big photo of a dish. Dishes without a photo show their ingredients on a plate, never a made-up picture. */
-export function DishPlate({ dish, size, shadow, style }: { dish: { name: string; image?: number | string; ingredients?: { food: Food }[] }; size: number; shadow?: boolean; style?: StyleProp<ViewStyle> }) {
+/** `onShown` is called once the plate is really drawn (a photo needs a moment to decode on the phone). */
+export function DishPlate({ dish, size, shadow, style, onShown }: { dish: { name: string; image?: number | string; ingredients?: { food: Food }[] }; size: number; shadow?: boolean; style?: StyleProp<ViewStyle>; onShown?: () => void }) {
+  useEffect(() => { if (!dish.image) onShown?.(); }, [dish.image, onShown]);
   if (!dish.image) {
     const main = (dish.ingredients ?? []).map((i) => i.food).filter((f) => f.kind !== 'spice').slice(0, 6);
     return <FoodPlate foods={main} size={size} style={[shadow && styles.plateShadow, style]} />;
@@ -86,7 +88,7 @@ export function DishPlate({ dish, size, shadow, style }: { dish: { name: string;
   // Our photos already show the plate, so no frame around them.
   return (
     <View style={[{ width: size, height: size, borderRadius: size / 2 }, shadow && styles.plateShadow, style]}>
-      <Image source={dish.image} accessible={false} transition={0} style={{ width: size, height: size, borderRadius: size / 2 }} contentFit="cover" />
+      <Image source={dish.image} accessible={false} transition={0} onDisplay={onShown} style={{ width: size, height: size, borderRadius: size / 2 }} contentFit="cover" />
     </View>
   );
 }

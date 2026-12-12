@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { confirm } from '../../utils/say';
@@ -45,15 +45,22 @@ export default function DishScreen() {
     return lift?.id === id ? lift : null;
   });
   const open = useSharedValue(0);
-  // Start once the page is really on screen, with its plate exactly where the table plate is.
+  // Start only once this page's plate photo is really drawn, exactly where the table plate is.
   // Then the table hides its plate (no empty frame) and the plate lifts off.
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
+  const started = useRef(false);
+  const start = useCallback(() => {
+    if (started.current) return;
+    started.current = true;
+    requestAnimationFrame(() => {
       if (from) setLift({ ...from, shown: true });
       open.set(withTiming(1, OPEN));
     });
-    return () => cancelAnimationFrame(frame);
-  }, [open, from]);
+  }, [from, open]);
+  // If the photo is slow to report, start anyway.
+  useEffect(() => {
+    const t = setTimeout(start, 350);
+    return () => clearTimeout(t);
+  }, [start]);
   // However the page closes, the plate is back on the table afterwards.
   useEffect(() => () => setLift(null), []);
   const plateStyle = useAnimatedStyle(() => {
@@ -134,7 +141,7 @@ export default function DishScreen() {
       <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 20 }}>
         <View style={{ height: plateTop + PLATE + 18 }}>
           <Animated.View style={[{ position: 'absolute', left: plateLeft, top: plateTop, zIndex: 2 }, plateStyle]}>
-            <DishPlate dish={dish} size={PLATE} shadow />
+            <DishPlate dish={dish} size={PLATE} shadow onShown={start} />
           </Animated.View>
         </View>
 
