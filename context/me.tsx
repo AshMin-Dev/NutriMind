@@ -121,7 +121,8 @@ const freshFood = <T extends { food: Food; amount: number }>(item: T): T => {
   const amount = item.food.unit === 'pcs' && known.unit === 'g' ? item.amount * (known.gramsPerPiece ?? 100) : item.amount;
   return { ...item, food: known, amount };
 };
-const photoOf = (dishId: string, image?: number | string) => DISHES.find((d) => d.id === dishId)?.image ?? (typeof image === 'string' ? image : undefined);
+// Only our own plate photos: a web photo saved by an older version is no longer shown.
+const photoOf = (dishId: string, _image?: number | string) => DISHES.find((d) => d.id === dishId)?.image;
 
 const withPictures = (dish: Dish): Dish => {
   const ingredients = dish.ingredients.map(freshFood);
