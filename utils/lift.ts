@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from 'react';
 
 /** The plate that was lifted off the table into the dish page: where it was, so it can fly back there. */
-export type Lift = { id: string; x: number; y: number; size: number } | null;
+/** `shown` turns true once the dish page has drawn its own plate on the same spot: only then the table hides its plate, so nothing blinks. */
+export type Lift = { id: string; x: number; y: number; size: number; shown?: boolean } | null;
 
 let lift: Lift = null;
 const listeners = new Set<() => void>();

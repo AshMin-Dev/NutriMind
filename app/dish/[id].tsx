@@ -1,7 +1,6 @@
-import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
-import type { NavigationProp, ParamListBase } from '@react-navigation/native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { confirm } from '../../utils/say';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -35,7 +34,6 @@ export default function DishScreen() {
   const [plates, setPlates] = useState(kitchen.people);
   const [busy, setBusy] = useState(false);
   const [asking, setAsking] = useState(false);
-  const navigation = useNavigation<NavigationProp<ParamListBase>>();
   const { width: screen } = useWindowDimensions();
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
@@ -47,7 +45,15 @@ export default function DishScreen() {
     return lift?.id === id ? lift : null;
   });
   const open = useSharedValue(0);
-  useEffect(() => { open.set(withTiming(1, OPEN)); }, [open]);
+  // Start once the page is really on screen, with its plate exactly where the table plate is.
+  // Then the table hides its plate (no empty frame) and the plate lifts off.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      if (from) setLift({ ...from, shown: true });
+      open.set(withTiming(1, OPEN));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open, from]);
   // However the page closes, the plate is back on the table afterwards.
   useEffect(() => () => setLift(null), []);
   const plateStyle = useAnimatedStyle(() => {
@@ -71,17 +77,17 @@ export default function DishScreen() {
     return () => clearTimeout(t);
   }, [full]);
 
-  // Going back plays the same move in reverse: the plate lands on the table again.
+  // Back plays the same move in reverse first, then leaves: the plate lands on the table again.
+  // The table shows its own plate when this page is gone, on the very same spot.
   const closing = useRef(false);
-  useEffect(() => navigation.addListener('beforeRemove', (e) => {
-    const back = e.data.action.type === 'GO_BACK' || e.data.action.type === 'POP';
-    if (closing.current || !back) { setLift(null); return; }
-    e.preventDefault();
+  const close = () => {
+    if (closing.current) return;
     closing.current = true;
-    scroll.current?.scrollTo({ y: 0, animated: true });
+    scroll.current?.scrollTo({ y: 0, animated: false });
     open.set(withTiming(0, { duration: 450, easing: Easing.bezier(0.4, 0, 0.2, 1) }));
-    setTimeout(() => { navigation.dispatch(e.data.action); setLift(null); }, 450);
-  }), [navigation, open]);
+    // Show the table plate under this one first, then leave: no empty frame on the way back either.
+    setTimeout(() => { setLift(null); requestAnimationFrame(() => router.back()); }, 460);
+  };
 
   useEffect(() => { if (pantry === 'loading') refresh(); }, [pantry, refresh]);
 
@@ -216,7 +222,7 @@ export default function DishScreen() {
       </ScrollView>
 
       <Animated.View style={[styles.buttons, { top: insets.top + 6 }, fade]} pointerEvents="box-none">
-        <Tap accessibilityLabel="Back" onPress={() => router.back()} style={styles.round}>
+        <Tap accessibilityLabel="Back" onPress={close} style={styles.round}>
           <Icon name="back" size={22} width={2.4} />
         </Tap>
         {(() => {

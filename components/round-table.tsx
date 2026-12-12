@@ -100,7 +100,7 @@ export function RoundTable({ menu, at, width, p, onTurn, onOpen }: { menu: Optio
         <View style={[styles.ring, styles.dashed, { width: (tableR - 140 * k) * 2, height: (tableR - 140 * k) * 2, left: 140 * k, top: 140 * k }]} />
       </Animated.View>
       {menu.map((option, i) => (
-        <TablePlate key={option.id} option={option} i={i} p={p} ring={ring} hidden={lifted?.id === option.id} onPress={(n) => (n === at ? box.current?.measureInWindow((x, y) => onOpen(option, { x: x + ring.cx - size / 2, y: y + 24, size })) : turnTo(n))} />
+        <TablePlate key={option.id} option={option} i={i} p={p} ring={ring} hidden={lifted?.id === option.id && !!lifted.shown} onPress={(n) => (n === at ? box.current?.measureInWindow((x, y) => onOpen(option, { x: x + ring.cx - size / 2, y: y + 24, size })) : turnTo(n))} />
       ))}
     </View>
   );
