@@ -5,17 +5,18 @@ import Animated, { FadeInDown, interpolateColor, useAnimatedStyle, useSharedValu
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Bar, Icon, Tap, Txt } from '@/components/mango';
-import { PotCard } from '@/components/pot-card';
+import { ageText, eatBy, PotSheet } from '@/components/pot-sheet';
 import { RoundTable } from '@/components/round-table';
 import { WishField } from '@/components/wish-field';
-import { C, F } from '@/constants/mango';
+import { C, DARK_MODE, F } from '@/constants/mango';
 import { useCook } from '@/context/cook';
 import { mealsOn, useMe } from '@/context/me';
 import { usePantry } from '@/context/pantry';
 import { DISH_COLOURS } from '@/data/dishes';
 import { mealAt } from '@/utils/dishes';
 import { mix, setLift } from '@/utils/lift';
-import { buyLine, linkTo, menuFor } from '@/utils/options';
+import { euro, useBudget } from '@/utils/budget';
+import { buyLine, linkTo, menuFor, potOption, type Option } from '@/utils/options';
 
 const TIMES = [{ minutes: 20, label: '20 min' }, { minutes: 45, label: '45 min' }, { minutes: 999, label: 'Any time' }];
 
@@ -42,7 +43,9 @@ export default function TodayScreen() {
   const { width: screen } = useWindowDimensions();
   const now = useNow();
   const { entries, kitchen, status, refresh } = usePantry();
-  const { profile, profileStatus, targets, meals, pots, dishes, taste, rate } = useMe();
+  const { profile, profileStatus, targets, meals, pots, dishes, taste, rate, eatPot, takeFromPot } = useMe();
+  const [potOpen, setPotOpen] = useState<string | null>(null);
+  const money = useBudget(now);
   const { feed } = useCook();
   const [minutes, setMinutes] = useState(45);
   const [at, setAt] = useState(0);
@@ -64,11 +67,14 @@ export default function TodayScreen() {
   const today = mealsOn(meals, now);
   const protein = targets ? targets.protein - today.protein : 0;
   const ideas = Object.values(feed).flat();
-  const menu = ready ? menuFor({ dishes, ideas, profile, entries, kitchen, minutes, breakfast: meal === 'Breakfast', now, meals, pots, needsProtein: protein > 40, taste }) : [];
-  const current = menu[Math.min(at, menu.length - 1)];
+  const fresh = ready ? menuFor({ dishes, ideas, profile, entries, kitchen, minutes, breakfast: meal === 'Breakfast', now, meals, pots, needsProtein: protein > 40, taste }) : [];
+  // Leftovers sit on the table first, then the new dishes.
   const waiting = pots.filter((pot) => pot.left > 0);
+  const menu: Option[] = [...waiting.map((pot) => potOption(pot, dishes.find((d) => d.id === pot.dishId)?.cuisine ?? '')), ...fresh];
+  const current = menu[Math.min(at, menu.length - 1)];
+  const colourOf = (o: Option) => DISH_COLOURS[o.pot?.dishId ?? o.id] ?? C.accent;
   // The light behind the table takes the colour of the dish in front.
-  const colours = menu.length ? menu.map((o) => mix(DISH_COLOURS[o.id] ?? C.accent, C.page, 0.2)) : [C.page];
+  const colours = menu.length ? menu.map((o) => mix(colourOf(o), C.page, 0.2)) : [C.page];
   // Worked out here, not inside the animation: code on the animation thread may only use plain values.
   const steps = colours.map((_, i) => i);
   const glow = useAnimatedStyle(() => ({
@@ -81,6 +87,14 @@ export default function TodayScreen() {
     rate(current.id, loved ? null : 'loved');
     if (!loved) heart.set(withSequence(withTiming(1.35, { duration: 160 }), withTiming(1, { duration: 260 })));
   };
+
+  // A leftover opens its choices; a dish lifts its plate into the dish page.
+  const open = (o: Option, from: { x: number; y: number; size: number }) => {
+    if (o.pot) { setPotOpen(o.pot.id); return; }
+    if (!o.idea) setLift({ id: o.id, ...from });
+    router.push(linkTo(o));
+  };
+  const openPot = waiting.find((pot) => pot.id === potOpen);
 
   if (profileStatus === 'ready' && !profile.started) return <Redirect href="/welcome" />;
 
@@ -96,7 +110,7 @@ export default function TodayScreen() {
         </Animated.View>
         <View style={[styles.hero, { paddingTop: insets.top + 6 }]}>
           <View style={styles.head}>
-            <Txt size={17} weight="medium">{dayText(now)}</Txt>
+            <Txt size={17} weight="medium">{money.budget ? `${dayText(now)} · ${euro(Math.max(0, money.left), false)} left this week` : dayText(now)}</Txt>
             <Tap accessibilityLabel="Your profile" onPress={() => router.navigate('/profile')} style={styles.me}>
               {profile.name
                 ? <Txt size={17} weight="bold" color={C.white}>{profile.name.charAt(0).toUpperCase()}</Txt>
@@ -104,8 +118,6 @@ export default function TodayScreen() {
             </Tap>
           </View>
           <Txt size={37} weight="bold" accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit style={styles.title}>{meal === 'Breakfast' ? 'What’s for breakfast?' : 'What’s for dinner?'}</Txt>
-
-          {waiting.map((pot) => <PotCard key={pot.id} pot={pot} now={now} />)}
 
           <View style={styles.times}>
             {TIMES.map((t) => {
@@ -122,24 +134,46 @@ export default function TodayScreen() {
 
         {menu.length > 0 ? (
           <View>
-            <RoundTable menu={menu} at={Math.min(at, menu.length - 1)} width={screen} p={p} onTurn={setAt} onOpen={(o, from) => { if (!o.idea) setLift({ id: o.id, ...from }); router.push(linkTo(o)); }} />
+            <RoundTable menu={menu} at={Math.min(at, menu.length - 1)} width={screen} p={p} onTurn={setAt} onOpen={(o, from) => open(o, from)} />
             {current && (
               <Animated.View style={styles.info} key={current.id} entering={FadeInDown.duration(350)}>
                 <Txt size={30} weight="bold" numberOfLines={2} accessibilityRole="header" style={{ letterSpacing: -0.3 }}>{current.name}</Txt>
                 {!!current.line && <Txt size={17} color={C.quote} numberOfLines={2} style={{ fontFamily: F.quote, marginTop: 4 }}>{current.line}</Txt>}
-                <View style={styles.meta}>
-                  <View style={[styles.tag, current.missing.length ? { backgroundColor: C.tint } : { backgroundColor: C.greenl }]}>
-                    <View style={[styles.dot, { backgroundColor: current.missing.length ? C.tintInk : C.green }]} />
-                    <Txt size={14} weight="bold" color={current.missing.length ? C.tintInk : C.green} numberOfLines={1}>{buyLine(current)}</Txt>
+                {current.pot ? (
+                  <View style={styles.meta}>
+                    <View style={[styles.tag, { backgroundColor: C.ink }]}>
+                      <Txt size={14} weight="bold" color={C.page} numberOfLines={1}>{`In fridge · ${current.pot.left} ready`}</Txt>
+                    </View>
+                    <Txt size={14} weight={ageText(current.pot, now).old ? 'bold' : 'regular'} color={ageText(current.pot, now).old ? C.warn : C.muted}>{ageText(current.pot, now).hint || eatBy(current.pot, now)}</Txt>
                   </View>
-                  <Txt size={14} color={C.muted}>{[current.cuisine, `${current.minutes} min`].join(' · ')}</Txt>
-                </View>
+                ) : (
+                  <View style={styles.meta}>
+                    <View style={[styles.tag, current.missing.length ? { backgroundColor: C.tint } : { backgroundColor: C.greenl }]}>
+                      <View style={[styles.dot, { backgroundColor: current.missing.length ? C.tintInk : C.green }]} />
+                      <Txt size={14} weight="bold" color={current.missing.length ? C.tintInk : C.green} numberOfLines={1}>{buyLine(current)}</Txt>
+                    </View>
+                    <Txt size={14} color={C.muted}>{[current.cuisine, `${current.minutes} min`, money.budget && current.cost ? `≈ ${euro(current.cost)} a plate` : ''].filter(Boolean).join(' · ')}</Txt>
+                  </View>
+                )}
                 <View style={styles.acts}>
-                  <Tap onPress={() => router.push(linkTo(current))} style={styles.start}>
-                    <Txt size={18} weight="bold" color={C.white}>Cook this</Txt>
-                    <Icon name="pot" size={24} color={C.white} width={2.2} />
-                  </Tap>
-                  {!current.idea && (
+                  {current.pot ? (
+                    ageText(current.pot, now).old ? (
+                      <Tap onPress={() => takeFromPot(current.pot!, current.pot!.left)} style={[styles.start, { backgroundColor: C.ink }]}>
+                        <Txt size={18} weight="bold" color={C.white}>Clear it</Txt>
+                      </Tap>
+                    ) : (
+                      <Tap onPress={() => eatPot(current.pot!)} style={styles.start}>
+                        <Txt size={18} weight="bold" color={C.white}>I ate a plate</Txt>
+                        <Icon name="pot" size={24} color={C.white} width={2.2} />
+                      </Tap>
+                    )
+                  ) : (
+                    <Tap onPress={() => router.push(linkTo(current))} style={styles.start}>
+                      <Txt size={18} weight="bold" color={C.white}>Cook this</Txt>
+                      <Icon name="pot" size={24} color={C.white} width={2.2} />
+                    </Tap>
+                  )}
+                  {!current.idea && !current.pot && (
                     <Tap accessibilityLabel={loved ? 'Remove from favourites' : 'Add to favourites'} accessibilityState={{ selected: loved }} onPress={love} style={styles.heart}>
                       <Animated.View style={heartStyle}><Icon name="heart" size={24} width={2.2} color={loved ? C.warn : C.ink} fill={loved ? C.warn : 'none'} /></Animated.View>
                     </Tap>
@@ -167,6 +201,7 @@ export default function TodayScreen() {
           <View style={styles.add}><Icon name="plus" size={18} color={C.white} width={3} /><Txt weight="bold" color={C.white}>Add</Txt></View>
         </Tap>
       </ScrollView>
+      {openPot && <PotSheet pot={openPot} now={now} visible onClose={() => setPotOpen(null)} />}
     </View>
   );
 }
@@ -176,7 +211,7 @@ const styles = StyleSheet.create({
   above: { position: 'absolute', top: -600, left: 0, right: 0, height: 600, backgroundColor: C.page },
   hero: {},
   glow: { position: 'absolute', top: 0, left: 0, right: 0 },
-  sheen: { ...StyleSheet.absoluteFill, backgroundImage: 'radial-gradient(ellipse 120% 70% at 50% 62%, rgba(255, 253, 240, 0.5) 0%, rgba(255, 253, 240, 0) 70%)' },
+  sheen: { ...StyleSheet.absoluteFill, backgroundImage: `radial-gradient(ellipse 120% 70% at 50% 62%, rgba(255, 253, 240, ${DARK_MODE ? 0.07 : 0.5}) 0%, rgba(255, 253, 240, 0) 70%)` },
   acts: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   heart: { width: 58, height: 58, borderRadius: 29, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center', boxShadow: '0px 0px 0px 1.5px #E2DBBF' },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 22 },

@@ -9,7 +9,7 @@ import { AskedCard, AskSheet } from '@/components/ask-sheet';
 import { BigButton, DishPlate, Heading, Icon, Plate, Stepper, Tap, Txt } from '@/components/mango';
 import { C, F } from '@/constants/mango';
 import { useCook } from '@/context/cook';
-import { DISH_COLOURS } from '@/data/dishes';
+import { DISH_COLOURS, STORIES } from '@/data/dishes';
 import { getLift, mix, setLift } from '@/utils/lift';
 import { useMe } from '@/context/me';
 import { usePantry } from '@/context/pantry';
@@ -117,9 +117,17 @@ export default function DishScreen() {
   const wanted = toBuy(missing);
   const allListed = missing.every((n) => isOnList(n.food, shopping));
 
+  const main = needs.filter((n) => n.food.kind !== 'spice');
+  const mainMissing = main.filter((n) => n.state === 'short');
   const buy = async () => {
     setBusy(true);
     await addToShopping(wanted);
+    setBusy(false);
+  };
+  const addOne = async (n: Need) => {
+    if (isOnList(n.food, shopping)) return;
+    setBusy(true);
+    await addToShopping(toBuy([n]));
     setBusy(false);
   };
 
@@ -153,30 +161,54 @@ export default function DishScreen() {
           {!!dish.credit && <Txt size={13} color={C.muted} style={{ marginTop: 6 }}>Photo: {dish.credit}</Txt>}
           <Stepper label="Plates" value={String(plates)} lessDisabled={plates <= 1} onLess={() => setPlates(plates - 1)} onMore={() => setPlates(Math.min(12, plates + 1))} />
 
-          {pantry === 'ready' && missing.length > 0 && (
-            <View style={styles.buy}>
-              <View style={{ flex: 1 }}>
-                <Txt size={17} weight="bold">Still to buy</Txt>
-                <Txt size={15}>{missing.map((n) => n.food.name).join(', ')}</Txt>
-              </View>
-              <Tap onPress={buy} disabled={busy || allListed} style={styles.buyButton}>
-                <Txt weight="bold" color={C.white}>{allListed ? 'On your list' : 'Add to Shop'}</Txt>
-              </Tap>
+          {!!STORIES[dish.id] && (
+            <View style={styles.story}>
+              <Txt size={11} weight="bold" color={C.tintInk} style={{ letterSpacing: 0.9 }}>DID YOU KNOW</Txt>
+              <Txt size={14} color={C.muted} style={{ marginTop: 2, lineHeight: 20 }}>{STORIES[dish.id]}</Txt>
             </View>
           )}
 
           {full && (<>
-          <Heading style={{ marginTop: 20, marginBottom: 4 }}>Ingredients</Heading>
-          {needs.filter((n) => n.food.kind !== 'spice').map((n) => (
-            <View key={n.food.id} style={styles.ingredient}>
-              <Plate food={n.food} size={50} />
-              <View style={{ flex: 1 }}>
-                <Txt size={17} weight="semibold">{n.food.name}</Txt>
-                <Txt size={14} color={C.muted}>{pantry === 'ready' ? status(n) : ' '}</Txt>
-              </View>
-              <Txt weight="bold">{recipeAmount(n.amount, n.food)}</Txt>
+          {/* From your kitchen: one tile per ingredient. Saffron tiles are still to buy: tap one to put it on the list. */}
+          <View style={styles.have}>
+            <Txt size={21} weight="semibold" style={{ fontFamily: F.title }} accessibilityRole="header">From your kitchen</Txt>
+            {pantry === 'ready' && <Txt size={14} color={C.muted}>{`${main.length - mainMissing.length} of ${main.length} at home`}</Txt>}
+          </View>
+          {pantry === 'ready' && (
+            <View style={styles.bar}>
+              {main.map((n) => <View key={n.food.id} style={[styles.barPart, { backgroundColor: n.state === 'short' ? C.tint : C.green }]} />)}
             </View>
-          ))}
+          )}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tilesRow} contentContainerStyle={styles.tiles}>
+            {[...mainMissing, ...main.filter((n) => n.state !== 'short')].map((n) => {
+              const need = pantry === 'ready' && n.state === 'short';
+              const listed = need && isOnList(n.food, shopping);
+              // Only tiles still to buy are buttons; the others are plain, so they are never dimmed.
+              const Box = need ? Tap : View;
+              return (
+                <Box key={n.food.id} disabled={busy} onPress={() => addOne(n)} accessible
+                  accessibilityLabel={`${n.food.name}, ${recipeAmount(n.amount, n.food)}. ${pantry === 'ready' ? status(n) : ''}${need && !listed ? '. Tap to add to Shop' : ''}`}
+                  style={[styles.tile, need && styles.tileNeed]}>
+                  <View style={[styles.tileMark, { backgroundColor: !need || listed ? C.greenl : C.accent }]}>
+                    {pantry === 'ready' && <Txt size={11} weight="bold" color={!need || listed ? C.green : C.ink}>{!need || listed ? '✓' : '+'}</Txt>}
+                  </View>
+                  <Plate food={n.food} size={42} />
+                  <Txt size={12} weight="bold" numberOfLines={2} style={{ textAlign: 'center', lineHeight: 14 }}>{n.food.name.split(',')[0]}</Txt>
+                  <Txt size={11} color={C.muted}>{recipeAmount(n.amount, n.food)}</Txt>
+                </Box>
+              );
+            })}
+          </ScrollView>
+          {pantry === 'ready' && missing.length > 0 && (
+            <View style={styles.buyRow}>
+              <Txt size={14} color={C.muted} style={{ flex: 1 }}>{allListed ? 'Everything missing is on your list.' : 'Tap a saffron tile to add it to Shop.'}</Txt>
+              {!allListed && missing.length > 1 && (
+                <Tap onPress={buy} disabled={busy} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}>
+                  <Txt size={15} weight="bold" color={C.cta}>Add all {missing.length}</Txt>
+                </Tap>
+              )}
+            </View>
+          )}
           {swaps.length > 0 && (
             <View style={styles.swap}>
               <Txt weight="semibold" style={{ flex: 1 }}>You changed {swaps.length === 1 ? '1 ingredient' : `${swaps.length} ingredients`}</Txt>
@@ -257,9 +289,16 @@ const styles = StyleSheet.create({
   round: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
   gone: { flex: 1, padding: 24, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
   body: { minHeight: 600, paddingHorizontal: 20, paddingTop: 24, borderTopLeftRadius: 30, borderTopRightRadius: 30, backgroundColor: C.page },
-  buy: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8, padding: 14, paddingLeft: 18, borderRadius: 20, backgroundColor: C.soft },
-  buyButton: { minHeight: 48, paddingHorizontal: 16, borderRadius: 16, backgroundColor: C.ink, alignItems: 'center', justifyContent: 'center' },
-  ingredient: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64 },
+  story: { marginTop: 14, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 18, backgroundColor: C.white },
+  have: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 22, marginBottom: 4 },
+  bar: { flexDirection: 'row', gap: 4, marginTop: 8, marginBottom: 4 },
+  barPart: { flex: 1, height: 6, borderRadius: 3 },
+  tilesRow: { marginHorizontal: -20 },
+  tiles: { gap: 10, paddingHorizontal: 20, paddingTop: 8, paddingBottom: 12 },
+  tile: { width: 84, height: 108, borderRadius: 20, padding: 6, gap: 3, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center', boxShadow: '0px 6px 14px rgba(70, 60, 20, 0.08)' },
+  tileNeed: { borderWidth: 2, borderColor: C.accent },
+  tileMark: { position: 'absolute', top: 6, right: 6, width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  buyRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   swap: { flexDirection: 'row', alignItems: 'center', marginTop: 8, paddingHorizontal: 16, paddingVertical: 4, borderRadius: 18, backgroundColor: C.soft },
   spices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   spice: { flexDirection: 'row', alignItems: 'center', gap: 7, minHeight: 46, maxWidth: '100%', paddingLeft: 4, paddingRight: 13, borderRadius: 23, borderWidth: 1, borderColor: C.soft, backgroundColor: C.soft },

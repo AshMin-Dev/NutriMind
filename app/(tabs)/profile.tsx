@@ -5,7 +5,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 
 import { EatenList } from '@/components/eaten-list';
+import { BudgetSheet } from '@/components/budget-sheet';
 import { KitchenSheet, peopleText } from '@/components/kitchen-sheet';
+import { check, euro, GOALS as MONEY_GOALS, useBudget, type Budget } from '@/utils/budget';
 import { useReminder } from '@/components/low-food';
 import { Bar, BigButton, Heading, Icon, Stepper, Tap, Txt } from '@/components/mango';
 import { C } from '@/constants/mango';
@@ -78,12 +80,15 @@ export default function ProfileScreen() {
   const { kitchen } = usePantry();
   const reminder = useReminder();
   const [kitchenOpen, setKitchenOpen] = useState(false);
+  const [budgetOpen, setBudgetOpen] = useState(false);
   const [now, setNow] = useState(() => new Date());
   useFocusEffect(useCallback(() => setNow(new Date()), []));
 
   const today = mealsOn(meals, now);
   const goal = GOALS.find((g) => g.value === profile.goal)?.label;
   const edit = () => router.push('/edit-profile');
+  const money = useBudget(now);
+  const budgetStart: Budget = money.budget ?? { amount: 60, per: 'week', people: Math.max(1, Math.round(kitchen.people || 1)), goal: profile.goal === 'gain' ? 'muscle' : profile.goal === 'lose' ? 'lose' : 'save' };
 
   if (profileStatus === 'error') {
     return (
@@ -140,6 +145,21 @@ export default function ProfileScreen() {
           <EatenList meals={today.list} />
 
           <View style={styles.kitchen}>
+            <Heading>Your food budget</Heading>
+            <Tap onPress={() => setBudgetOpen(true)} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight="bold" color={C.cta}>{money.budget ? 'Change' : 'Set it'}</Txt></Tap>
+          </View>
+          {money.budget ? (
+            <>
+              <Row label="Budget" value={`${euro(money.budget.amount, false)} a ${money.budget.per}`} />
+              <Row label="For" value={`${MONEY_GOALS.find((g) => g.value === money.budget!.goal)?.label}, ${money.budget.people === 1 ? '1 person' : `${money.budget.people} people`}`} />
+              <Row label="Left this week" value={`≈ ${euro(Math.max(0, money.left), false)} of ${euro(money.week, false)}`} />
+              {check(money.budget).tight && <Txt size={14} color={C.tintInk} style={{ marginTop: 8 }}>This budget is very tight for the goal. We lean on cheap, filling food.</Txt>}
+            </>
+          ) : (
+            <Txt color={C.muted} style={{ marginTop: 4 }}>Tell us what you want to spend on food, and we plan meals and shopping to fit it.</Txt>
+          )}
+
+          <View style={styles.kitchen}>
             <Heading>Your kitchen</Heading>
             <Tap onPress={() => setKitchenOpen(true)} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight="bold" color={C.cta}>Change</Txt></Tap>
           </View>
@@ -178,6 +198,7 @@ export default function ProfileScreen() {
         </View>
       </ScrollView>
       <KitchenSheet visible={kitchenOpen} onClose={() => setKitchenOpen(false)} />
+      {budgetOpen && <BudgetSheet visible start={budgetStart} saved={!!money.budget} onClose={() => setBudgetOpen(false)} />}
     </View>
   );
 }

@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import { C } from '@/constants/mango';
+import { C, DARK_MODE } from '@/constants/mango';
 import { buyLine, type Option } from '@/utils/options';
 
 import { FoodPlate } from './food-plate';
@@ -9,7 +9,7 @@ import { DishPlate, Tap, Txt } from './mango';
 const LOOKS = [
   { bg: C.tint, fg: C.ink, track: C.white, fill: C.ink },
   { bg: C.soft, fg: C.ink, track: C.edge, fill: C.cta },
-  { bg: C.ink, fg: C.white, track: '#3A4A3B', fill: C.accent },
+  { bg: C.ink, fg: C.white, track: DARK_MODE ? '#C9CDB8' : '#3A4A3B', fill: C.accent },
 ];
 
 /** One big card in the feed. The photo is real, or it shows the ingredients. */

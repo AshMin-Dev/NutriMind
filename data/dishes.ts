@@ -349,6 +349,16 @@ const PLATES: Record<string, number> = {
   schnitzel: require('../assets/plates/schnitzel.jpg'),
 };
 
+/** A short true story about the dish, shown as "Did you know" on its page. */
+export const STORIES: Record<string, string> = {
+  karahi: 'Named after the karahi, the round iron pan it is cooked and served in. A favourite of roadside dhabas across Pakistan.',
+  daalchawal: '"Tarka" means tempering: spices sizzled in hot ghee and poured over at the last moment. The sizzle is part of the recipe.',
+  shakshuka: 'Born in North Africa, most likely Tunisia. Its name is often said to mean "all mixed up".',
+  schnitzel: 'In Austria, only veal may be called Wiener Schnitzel. Chicken is the everyday version loved all over Germany.',
+  biryani: 'Its name likely comes from the Persian "birian", fried before cooking. The Mughal kitchens made it a feast.',
+  omelette: 'The roadside breakfast of Pakistan and India: onion, tomato and green chilli beaten right into the eggs.',
+};
+
 /** The colour of each photo, for the light behind the table. */
 export const DISH_COLOURS: Record<string, string> = { karahi: '#F2A65A', daalchawal: '#F5C04A', shakshuka: '#F08A5D', schnitzel: '#F4B860', biryani: '#EDB45E', omelette: '#F3BC5B' };
 

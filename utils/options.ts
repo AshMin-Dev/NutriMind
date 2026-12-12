@@ -2,6 +2,7 @@ import type { Meal, Pot, Taste } from '../context/me';
 import type { Dish } from '../data/dishes';
 import type { Food } from '../data/foods';
 import { atHome, coverage, type Idea } from './ai';
+import { plateCost } from './budget';
 import { fits, missingFor } from './dishes';
 import type { Kitchen, PantryEntry } from './pantry';
 import type { Profile } from './nutrition';
@@ -23,12 +24,22 @@ export type Option = {
   idea?: Idea;
   /** One sentence about the taste, for dishes we know. */
   line?: string;
+  /** About the cost of one plate in euros, for dishes with amounts. */
+  cost?: number;
+  /** Already cooked: plates of it wait in the fridge. */
+  pot?: Pot;
 };
+
+/** Leftovers sit on the table first: they are ready in 3 minutes and must be eaten before they spoil. */
+export const potOption = (pot: Pot, cuisine: string): Option => ({
+  id: `pot-${pot.id}`, name: pot.name, cuisine, minutes: 3, image: pot.image, foods: pot.foods, kcal: pot.kcal, protein: pot.protein,
+  have: pot.foods.length, all: pot.foods.length, missing: [], pot,
+});
 
 export const mainFoods = (dish: Dish) => dish.ingredients.map((i) => i.food).filter((f) => f.kind !== 'spice').slice(0, 6);
 
 export const dishOption = (d: Dish, plates: number, entries: PantryEntry[]): Option => ({
-  id: d.id, name: d.name, cuisine: d.cuisine, minutes: d.minutes, image: d.image, credit: d.credit, foods: mainFoods(d), kcal: d.kcal, protein: d.protein, line: d.line,
+  id: d.id, name: d.name, cuisine: d.cuisine, minutes: d.minutes, image: d.image, credit: d.credit, foods: mainFoods(d), kcal: d.kcal, protein: d.protein, line: d.line, cost: plateCost(d.ingredients),
   ...coverage(d, plates, entries), missing: missingFor(d, plates, entries).map((n) => n.food),
 });
 

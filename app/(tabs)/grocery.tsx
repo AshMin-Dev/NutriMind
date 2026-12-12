@@ -8,6 +8,7 @@ import { feelTap } from '@/utils/haptics';
 import { C, F } from '@/constants/mango';
 import { usePantry } from '@/context/pantry';
 import type { Food } from '@/data/foods';
+import { addSpend, euro, PLAN_PART, shopPrice, useBudget } from '@/utils/budget';
 import { amountToBuy, findFood, formatAmount, homeAmount, isLow, isOnList, piecesText, readWish, searchFoods, type GroceryItem } from '@/utils/pantry';
 
 const SHELVES = [
@@ -25,6 +26,7 @@ export default function ShopScreen() {
   const [openId, setOpenId] = useState<GroceryItem['id'] | null>(null);
   const [pulling, setPulling] = useState(false);
   const [busy, setBusy] = useState(false);
+  const money = useBudget();
 
   useFocusEffect(useCallback(() => { refresh(); }, [refresh]));
 
@@ -67,6 +69,13 @@ export default function ShopScreen() {
   const basket = shopping.filter((i) => i.checked);
   const open = shopping.filter((i) => !i.checked);
   const groups = [...SHELVES.map((s) => ({ title: s.title, items: open.filter((i) => s.kinds.includes(i.food.kind)) })), { title: 'In your basket', items: basket }].filter((g) => g.items.length);
+  // Money: what this list costs, and what is already spent this week.
+  const cost = (items: GroceryItem[]) => items.reduce((sum, i) => sum + (shopPrice(i.food, i.amount) ?? 0), 0);
+  const listCost = cost(shopping);
+  const basketCost = cost(basket);
+  const finish = () => run(async () => {
+    if (await putAway()) addSpend(basketCost);
+  });
   const low = entries.filter((e) => isLow(e.food, e.amount, kitchen) && !shopping.some((i) => i.food.id === e.food.id));
   const home = SHELVES.map((s) => ({ title: s.title, items: entries.filter((e) => e.amount > 0 && s.kinds.includes(e.food.kind)).sort((a, b) => a.food.name.localeCompare(b.food.name)) })).filter((g) => g.items.length);
 
@@ -104,6 +113,21 @@ export default function ShopScreen() {
             ))}
           </View>
         )}
+        {/* The week's money: spent (green), this list (saffron), and a thin line where the plan ends. */}
+        {money.budget && !text && view === 'buy' && (
+          <View style={styles.budget}>
+            <View style={styles.budgetTop}>
+              <Txt size={14} color={C.muted}>{shopping.length ? `This list ≈ ${euro(listCost)}` : 'This week'}</Txt>
+              <Txt size={17} weight="bold" color={money.left - listCost < 0 ? C.warn : C.ink}>{`${euro(Math.max(0, money.left), false)} left of ${euro(money.week, false)}`}</Txt>
+            </View>
+            <View style={styles.budgetBar}>
+              <View style={{ width: `${Math.min(100, (money.spentWeek / money.week) * 100)}%`, backgroundColor: C.cta }} />
+              <View style={{ width: `${Math.max(0, Math.min(100 - (money.spentWeek / money.week) * 100, (listCost / money.week) * 100))}%`, backgroundColor: C.accent }} />
+              <View style={[styles.planLine, { left: `${PLAN_PART * 100}%` }]} />
+            </View>
+            {money.left - listCost < 0 && <Txt size={14} color={C.warn} style={{ marginTop: 6 }}>{`This list is about ${euro(listCost - money.left)} over what is left this week.`}</Txt>}
+          </View>
+        )}
         {offline && status === 'ready' && <Txt size={15} color={C.muted} style={{ marginTop: 10 }}>No internet. This is what you last saved. Ticks are kept and sent later.</Txt>}
 
         {status === 'loading' && <ActivityIndicator color={C.cta} size="large" style={{ marginTop: 60 }} />}
@@ -133,7 +157,7 @@ export default function ShopScreen() {
                       <View style={item.checked && { opacity: 0.45 }}><Plate food={item.food} size={52} /></View>
                       <View style={{ flex: 1 }}>
                         <Txt size={18} weight="semibold" style={item.checked && { textDecorationLine: 'line-through' }}>{item.food.name}</Txt>
-                        {!item.checked && !!homeText(item.food) && <Txt size={14} color={C.muted}>{homeText(item.food)}</Txt>}
+                        {!item.checked && <Txt size={14} color={C.muted}>{[homeText(item.food), shopPrice(item.food, item.amount) !== undefined ? `≈ ${euro(shopPrice(item.food, item.amount)!)}` : ''].filter(Boolean).join(' · ')}</Txt>}
                       </View>
                     </Tap>
                     <Tap accessibilityLabel={`Change ${item.food.name}, ${formatAmount(item.amount, item.food.unit)}`} onPress={() => setOpenId(item.id)} style={styles.amount}><Txt size={16} weight="bold">{formatAmount(item.amount, item.food.unit)}</Txt></Tap>
@@ -181,7 +205,7 @@ export default function ShopScreen() {
 
       {basket.length > 0 && view === 'buy' && !text && (
         <View style={styles.footer}>
-          <BigButton label={busy ? 'One moment…' : `I’m home, put ${basket.length} in my pantry`} disabled={busy} onPress={() => run(putAway)} />
+          <BigButton label={busy ? 'One moment…' : `I’m home, put ${basket.length} in my pantry`} disabled={busy} onPress={finish} />
         </View>
       )}
 
@@ -238,6 +262,10 @@ const styles = StyleSheet.create({
   lowRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 },
   have: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 54, borderBottomWidth: 1, borderBottomColor: C.line },
   footer: { paddingHorizontal: 20, paddingVertical: 10 },
+  budget: { marginTop: 12, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 18, backgroundColor: C.page },
+  budgetTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  budgetBar: { flexDirection: 'row', height: 9, marginTop: 8, borderRadius: 5, overflow: 'hidden', backgroundColor: C.soft },
+  planLine: { position: 'absolute', top: 0, bottom: 0, width: 2, backgroundColor: C.ink, opacity: 0.4 },
   sheetHead: { flexDirection: 'row', alignItems: 'center', gap: 18, marginBottom: 12 },
   sheetButtons: { flexDirection: 'row', gap: 10, marginTop: 14 },
 });

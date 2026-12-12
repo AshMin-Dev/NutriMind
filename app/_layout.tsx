@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import 'react-native-reanimated';
 
+import { C, DARK_MODE } from '@/constants/mango';
 import { LowFood } from '@/components/low-food';
 import { CookProvider } from '@/context/cook';
 import { MeProvider } from '@/context/me';
@@ -17,6 +18,9 @@ export const unstable_settings = {
 };
 
 SplashScreen.preventAutoHideAsync();
+
+// Screens and moves between them use the app's own page colour, light or dark.
+const THEME = { ...DefaultTheme, dark: DARK_MODE, colors: { ...DefaultTheme.colors, background: C.page, card: C.page, text: C.ink, border: C.line, primary: C.cta } };
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({ PlusJakartaSans_400Regular, PlusJakartaSans_500Medium, PlusJakartaSans_600SemiBold, PlusJakartaSans_700Bold, Fraunces_600SemiBold, Fraunces_400Regular_Italic });
@@ -29,7 +33,7 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <ThemeProvider value={DefaultTheme}>
+    <ThemeProvider value={THEME}>
       <PantryProvider>
         <MeProvider>
           <CookProvider>
@@ -52,7 +56,7 @@ export default function RootLayout() {
           </CookProvider>
         </MeProvider>
       </PantryProvider>
-      <StatusBar style="dark" />
+      <StatusBar style={DARK_MODE ? 'light' : 'dark'} />
     </ThemeProvider>
   );
 }
