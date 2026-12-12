@@ -3,13 +3,16 @@ import { PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, withSpring, type SharedValue } from 'react-native-reanimated';
 
 import { C } from '@/constants/mango';
-import { mix, useLift } from '@/utils/lift';
+import { useLift } from '@/utils/lift';
 import type { Option } from '@/utils/options';
 
 import { DishPlate } from './mango';
 
 const STEP = (28 * Math.PI) / 180;
 const SPRING = { damping: 20, stiffness: 160, mass: 0.9 };
+// Like the prototype: light in the middle, a little darker at the edge, fine grain lines all round.
+const SURFACE = `radial-gradient(circle, ${C.white} 0%, ${C.white} 55%, ${C.soft} 100%)`;
+const GRAIN = Array.from({ length: 40 }, (_, n) => n * 9);
 
 type Ring = { size: number; r: number; cx: number; cy: number };
 
@@ -87,12 +90,13 @@ export function RoundTable({ menu, at, width, p, onTurn, onOpen }: { menu: Optio
 
   return (
     <View ref={box} style={{ height: 24 + size + 26 }} {...drag.panHandlers}>
-      {/* The table is drawn with plain shapes, not a picture: a picture this big would use too much memory on a phone. */}
-      <Animated.View pointerEvents="none" style={[styles.table, { width: tableR * 2, height: tableR * 2, left: ring.cx - tableR, top: ring.cy - tableR, backgroundColor: mix(C.soft, C.white, 0.6) }, spin]}>
-        {Array.from({ length: 20 }, (_, n) => (
-          <View key={n} style={[styles.grain, { height: tableR * 1.96, left: tableR - 0.75, top: tableR * 0.02, transform: [{ rotate: `${n * 9}deg` }] }]} />
+      {/* The table is drawn with plain shapes and a native gradient, not a picture: a picture this big would use too much memory.
+          The shadow sits on a part that does not turn, so turning stays smooth. */}
+      <View pointerEvents="none" style={[styles.table, styles.edge, { width: tableR * 2, height: tableR * 2, left: ring.cx - tableR, top: ring.cy - tableR }]} />
+      <Animated.View pointerEvents="none" style={[styles.table, { width: tableR * 2, height: tableR * 2, left: ring.cx - tableR, top: ring.cy - tableR, backgroundImage: SURFACE }, spin]}>
+        {GRAIN.map((deg) => (
+          <View key={deg} style={[styles.grain, { left: tableR - tableR * 0.0131, top: tableR, borderLeftWidth: tableR * 0.0131, borderRightWidth: tableR * 0.0131, borderBottomWidth: tableR, transform: [{ rotate: `${deg}deg` }] }]} />
         ))}
-        <View style={[styles.ring, { width: tableR * 1.48, height: tableR * 1.48, left: tableR * 0.26, top: tableR * 0.26, backgroundColor: C.white }]} />
         <View style={[styles.ring, styles.dashed, { width: (tableR - 140 * k) * 2, height: (tableR - 140 * k) * 2, left: 140 * k, top: 140 * k }]} />
       </Animated.View>
       {menu.map((option, i) => (
@@ -104,7 +108,9 @@ export function RoundTable({ menu, at, width, p, onTurn, onOpen }: { menu: Optio
 
 const styles = StyleSheet.create({
   table: { position: 'absolute', borderRadius: 9999, overflow: 'hidden' },
-  grain: { position: 'absolute', width: 1.5, backgroundColor: 'rgba(30, 42, 31, 0.035)' },
+  edge: { backgroundColor: C.soft, boxShadow: '0px -18px 50px rgba(90, 40, 0, 0.16)', borderTopWidth: 3, borderColor: 'rgba(255, 255, 255, 0.9)' },
+  // A thin wedge from the middle to the edge, like one line of the wood.
+  grain: { position: 'absolute', width: 0, height: 0, borderLeftColor: 'transparent', borderRightColor: 'transparent', borderBottomColor: 'rgba(120, 70, 20, 0.03)', transformOrigin: '50% 0%' },
   ring: { position: 'absolute', borderRadius: 9999 },
   dashed: { borderWidth: 1.5, borderStyle: 'dashed', borderColor: 'rgba(30, 42, 31, 0.1)' },
   plate: { position: 'absolute', left: 0, top: 0 },

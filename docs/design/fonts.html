@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutriMind: Pick the numbers font</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,500;9..40,700;9..40,800&family=Manrope:wght@500;700;800&family=Outfit:wght@500;600;700&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, honest, easy to compare. IDEA: the same phone strip in five fonts, only the font changes.
+   PICTURE: the real numbers the app shows (kcal, euros, minutes, body). COLOUR and TYPE: Calm colours, Fraunces titles.
+   LAYOUT: cards in a grid, one per font; stacked on a phone. */
+:root{--page:#F4EFD9;--card:#FBF8EC;--ink:#1E2A1F;--soft:#66705F;--cta:#2F5B3A;--tint:#F7E3B5;--tintInk:#7A4A00;--greenl:#DDEBD6;--green:#2F7A47;--line:#E2DBBF}
+*{box-sizing:border-box}
+body{margin:0;background:#E9E4CC;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) 16px}
+h1{font:600 clamp(32px,4vw,48px)/1.05 Fraunces,Georgia,serif;margin:0 0 10px}
+.intro{max-width:640px;color:#4a5446;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--page);border-radius:28px;padding:20px;box-shadow:0 0 0 1px var(--line)}
+.label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font:700 14px "Plus Jakarta Sans",sans-serif;color:var(--soft)}
+.label b{color:var(--ink);font-size:16px}
+.now{background:var(--ink);color:var(--card);border-radius:10px;padding:2px 8px;font-size:12px}
+.big{display:flex;gap:18px;margin:4px 0 14px}
+.big div{display:flex;flex-direction:column}
+.big b{font-size:34px;line-height:1;letter-spacing:-.5px;font-weight:700}
+.big small{color:var(--soft);font-size:13px;margin-top:4px}
+.kcal{font-size:46px;font-weight:800;line-height:1;letter-spacing:-1px;margin:6px 0 2px}
+.dish{font:600 26px/1.1 Fraunces,Georgia,serif;margin:14px 0 6px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;color:var(--soft)}
+.tag{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:14px;font-weight:700;font-size:14px;background:var(--tint);color:var(--tintInk)}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+.row:last-child{border:0}
+.row span{color:var(--soft)}
+.row b{font-weight:700}
+.budget{margin-top:12px;background:var(--card);border-radius:18px;padding:12px 14px}
+.budget .top{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.budget .top b{color:var(--ink);font-size:17px}
+.bar{height:9px;border-radius:5px;background:#ECE5C8;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:62%;background:var(--cta)}
+.f-jakarta{font-family:"Plus Jakarta Sans",sans-serif}
+.f-dm{font-family:"DM Sans",sans-serif}
+.f-manrope{font-family:Manrope,sans-serif}
+.f-outfit{font-family:Outfit,sans-serif}
+.f-figtree{font-family:Figtree,sans-serif}
+.f-fraunces .big b,.f-fraunces .kcal{font-family:Fraunces,Georgia,serif;font-weight:600}
+.f-fraunces{font-family:"Plus Jakarta Sans",sans-serif}
+.note{margin-top:28px;color:var(--soft);font-size:14px;max-width:640px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Which numbers feel right?</h1>
+  <p class="intro">The same piece of the app in six fonts. Titles and dish names stay in Fraunces; only the font for numbers and small text changes. Look at the big numbers, the euros and the minutes, and pick the one that feels calm and easy to read.</p>
+  <div class="grid" id="grid"></div>
+  <p class="note">The first card shows what you saw on the phone before today’s fix: big numbers in Fraunces. After the fix, numbers already use card 2 (Plus Jakarta Sans). If none of these feel right, tell me what you dislike (too round, too thin, too wide) and I will find more.</p>
+</main>
+<script>
+const FONTS = [
+  ['f-fraunces', 'Fraunces numbers', 'what you saw'],
+  ['f-jakarta', 'Plus Jakarta Sans', 'now'],
+  ['f-dm', 'DM Sans', ''],
+  ['f-manrope', 'Manrope', ''],
+  ['f-outfit', 'Outfit', ''],
+  ['f-figtree', 'Figtree', ''],
+];
+document.getElementById('grid').innerHTML = FONTS.map(([cls, name, flag], i) => `
+  <section class="card ${cls}" aria-label="${name}">
+    <div class="label"><b>${i + 1}. ${name}</b>${flag ? `<span class="now">${flag}</span>` : ''}</div>
+    <div class="big"><div><b>26</b><small>Years</small></div><div><b>175 cm</b><small>Height</small></div><div><b>73 kg</b><small>Weight</small></div></div>
+    <div class="kcal">2,500</div><div class="meta">kcal a day</div>
+    <div class="dish">Chicken karahi</div>
+    <div class="meta"><span class="tag">Buy 2 things</span><span>45 min · ≈ €2.30 a plate</span></div>
+    <div class="budget"><div class="top"><span>This week</span><b>€24 left of €60</b></div><div class="bar"><i></i></div></div>
+    <div class="row"><span>Chicken</span><b>500 g</b></div>
+    <div class="row"><span>Turn the table</span><b>1 of 5</b></div>
+  </section>`).join('');
+</script>
+</body>
+</html>

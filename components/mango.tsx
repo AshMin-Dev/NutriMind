@@ -45,11 +45,14 @@ export function Icon({ name, size = 24, color = C.ink, width = 2.1, fill = 'none
 type TxtProps = TextProps & { size?: number; weight?: keyof typeof F; color?: string };
 
 export function Txt({ size = 16, weight = 'regular', color = C.ink, style, ...rest }: TxtProps) {
+  // Big words are titles in Fraunces. Numbers never are: its digits are uneven, so they stay in the clear UI font.
+  const words = typeof rest.children === 'string' && !/\d/.test(rest.children);
+  const title = size >= 26 && (weight === 'bold' || weight === 'semibold') && words;
   return (
     <Text
       maxFontSizeMultiplier={1.3}
       {...rest}
-      style={[{ fontFamily: size >= 26 && (weight === 'bold' || weight === 'semibold') ? F.title : F[weight], fontSize: size, lineHeight: Math.round(size * (size > 24 ? 1.1 : 1.3)), color }, style]}
+      style={[{ fontFamily: title ? F.title : F[weight], fontVariant: ['tabular-nums'], fontSize: size, lineHeight: Math.round(size * (size > 24 ? 1.1 : 1.3)), color }, style]}
     />
   );
 }

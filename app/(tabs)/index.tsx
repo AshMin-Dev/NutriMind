@@ -90,7 +90,10 @@ export default function TodayScreen() {
       <ScrollView keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={pulling} onRefresh={pull} tintColor={C.ink} progressViewOffset={insets.top} />} style={{ backgroundColor: C.page }}>
         {/* Keeps the pull-down area mango instead of white. */}
         <View style={styles.above} />
-        <Animated.View style={[styles.glow, { height: insets.top + 470 }, glow]} />
+        <Animated.View style={[styles.glow, { height: insets.top + 470 }, glow]}>
+          {/* A soft light behind the plates, like the prototype. */}
+          <View style={styles.sheen} />
+        </Animated.View>
         <View style={[styles.hero, { paddingTop: insets.top + 6 }]}>
           <View style={styles.head}>
             <Txt size={17} weight="medium">{dayText(now)}</Txt>
@@ -173,6 +176,7 @@ const styles = StyleSheet.create({
   above: { position: 'absolute', top: -600, left: 0, right: 0, height: 600, backgroundColor: C.page },
   hero: {},
   glow: { position: 'absolute', top: 0, left: 0, right: 0 },
+  sheen: { ...StyleSheet.absoluteFill, backgroundImage: 'radial-gradient(ellipse 120% 70% at 50% 62%, rgba(255, 253, 240, 0.5) 0%, rgba(255, 253, 240, 0) 70%)' },
   acts: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   heart: { width: 58, height: 58, borderRadius: 29, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center', boxShadow: '0px 0px 0px 1.5px #E2DBBF' },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 22 },

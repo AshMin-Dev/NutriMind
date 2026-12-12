@@ -60,8 +60,16 @@ export default function DishScreen() {
       { scale: scale + (1 - scale) * open.value },
     ] };
   });
-  const fade = useAnimatedStyle(() => ({ opacity: open.value }));
-  const rise = useAnimatedStyle(() => ({ opacity: open.value, transform: [{ translateY: (1 - open.value) * 260 }] }));
+  // Same timing as the prototype: the colour fades in quickly, the sheet rises a little after the plate.
+  const fade = useAnimatedStyle(() => ({ opacity: Math.min(1, open.value / 0.7) }));
+  const rise = useAnimatedStyle(() => ({ opacity: Math.max(0, Math.min(1, (open.value - 0.1) / 0.6)), transform: [{ translateY: (1 - open.value) * 60 }] }));
+  // The long lists are drawn once the plate has landed, so the phone is free while it moves.
+  const [full, setFull] = useState(!from);
+  useEffect(() => {
+    if (full) return;
+    const t = setTimeout(() => setFull(true), 520);
+    return () => clearTimeout(t);
+  }, [full]);
 
   // Going back plays the same move in reverse: the plate lands on the table again.
   const closing = useRef(false);
@@ -116,9 +124,8 @@ export default function DishScreen() {
 
   return (
     <View style={styles.screen}>
-      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: C.white }, fade]} />
+      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: mix(DISH_COLOURS[dish.id] ?? C.accent, C.page, 0.2) }, fade]} />
       <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 20 }}>
-        <Animated.View style={[styles.glow, { height: plateTop + PLATE + 600, top: -600, backgroundColor: mix(DISH_COLOURS[dish.id] ?? C.accent, C.page, 0.2) }, fade]} />
         <View style={{ height: plateTop + PLATE + 18 }}>
           <Animated.View style={[{ position: 'absolute', left: plateLeft, top: plateTop, zIndex: 2 }, plateStyle]}>
             <DishPlate dish={dish} size={PLATE} shadow />
@@ -145,6 +152,7 @@ export default function DishScreen() {
             </View>
           )}
 
+          {full && (<>
           <Heading style={{ marginTop: 20, marginBottom: 4 }}>Ingredients</Heading>
           {needs.filter((n) => n.food.kind !== 'spice').map((n) => (
             <View key={n.food.id} style={styles.ingredient}>
@@ -203,6 +211,7 @@ export default function DishScreen() {
           {dish.ai && (
             <Tap onPress={remove} style={styles.remove}><Txt weight="bold" color={C.cta}>Remove this recipe</Txt></Tap>
           )}
+          </>)}
         </Animated.View>
       </ScrollView>
 
@@ -231,11 +240,10 @@ export default function DishScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  glow: { position: 'absolute', left: 0, right: 0 },
   buttons: { position: 'absolute', left: 18, right: 18, flexDirection: 'row', justifyContent: 'space-between' },
   round: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
   gone: { flex: 1, padding: 24, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
-  body: { paddingHorizontal: 20, paddingTop: 24, borderTopLeftRadius: 32, borderTopRightRadius: 32, backgroundColor: C.white },
+  body: { minHeight: 600, paddingHorizontal: 20, paddingTop: 24, borderTopLeftRadius: 30, borderTopRightRadius: 30, backgroundColor: C.page },
   buy: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8, padding: 14, paddingLeft: 18, borderRadius: 20, backgroundColor: C.soft },
   buyButton: { minHeight: 48, paddingHorizontal: 16, borderRadius: 16, backgroundColor: C.ink, alignItems: 'center', justifyContent: 'center' },
   ingredient: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64 },
@@ -246,5 +254,5 @@ const styles = StyleSheet.create({
   step: { flexDirection: 'row', gap: 14, marginBottom: 18 },
   number: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.tint, alignItems: 'center', justifyContent: 'center' },
   remove: { minHeight: 48, marginTop: 12, justifyContent: 'center' },
-  footer: { flexDirection: 'row', gap: 10, paddingHorizontal: 20, paddingTop: 12, borderTopWidth: 1, borderTopColor: C.line, backgroundColor: C.white },
+  footer: { flexDirection: 'row', gap: 10, paddingHorizontal: 20, paddingTop: 12, borderTopWidth: 1, borderTopColor: C.line, backgroundColor: C.page },
 });
