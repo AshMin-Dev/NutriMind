@@ -69,8 +69,10 @@ export default function TodayScreen() {
   const waiting = pots.filter((pot) => pot.left > 0);
   // The light behind the table takes the colour of the dish in front.
   const colours = menu.length ? menu.map((o) => mix(DISH_COLOURS[o.id] ?? C.accent, C.page, 0.2)) : [C.page];
+  // Worked out here, not inside the animation: code on the animation thread may only use plain values.
+  const steps = colours.map((_, i) => i);
   const glow = useAnimatedStyle(() => ({
-    backgroundColor: colours.length > 1 ? interpolateColor(p.value, colours.map((_, i) => i), colours) : colours[0],
+    backgroundColor: colours.length > 1 ? interpolateColor(p.value, steps, colours) : colours[0],
   }));
   const heartStyle = useAnimatedStyle(() => ({ transform: [{ scale: heart.value }] }));
   const loved = !!current && taste.loved.includes(current.id);
