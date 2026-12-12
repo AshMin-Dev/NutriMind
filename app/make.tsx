@@ -19,7 +19,7 @@ const ANY = 'Any cuisine';
 const MAX = 9;
 // With an empty pantry we show foods most people can get.
 const COMMON = ['chicken', 'eggs', 'rice', 'pasta', 'potato', 'onion', 'tomato', 'carrot', 'cheddar', 'chickpeas'];
-const LOOKS = [{ bg: C.mango, fg: C.ink }, { bg: C.soft, fg: C.ink }, { bg: C.ink, fg: C.white }];
+const LOOKS = [{ bg: C.page, fg: C.ink }, { bg: C.soft, fg: C.ink }, { bg: C.ink, fg: C.white }];
 
 export default function MakeScreen() {
   const router = useRouter();
@@ -75,7 +75,7 @@ export default function MakeScreen() {
   if (view === 'thinking') {
     return (
       <View style={styles.thinking}>
-        <Turning><FoodPlate foods={plate.length ? plate : shelf.slice(0, 5)} size={270} style={{ boxShadow: '0px 0px 0px 10px #FFD684' }} /></Turning>
+        <Turning><FoodPlate foods={plate.length ? plate : shelf.slice(0, 5)} size={270} style={{ boxShadow: '0px 0px 0px 10px #ECE5C8' }} /></Turning>
         <Txt size={34} weight="bold" accessibilityLiveRegion="polite" style={{ marginTop: 44, marginBottom: 8, letterSpacing: -0.7 }}>Cooking up ideas</Txt>
         <Txt size={18} style={{ textAlign: 'center' }}>{kind ? `${kind} food` : 'From any country'}{plate.length ? `, with your ${plate.slice(0, 2).map((f) => f.name.toLowerCase()).join(' and ')}` : ''}</Txt>
       </View>
@@ -126,7 +126,7 @@ export default function MakeScreen() {
         </ScrollView>
         <View style={styles.shelfHead}>
           <Heading>{pantry.length ? 'In your pantry' : 'Common foods'}</Heading>
-          <Tap hitSlop={8} onPress={() => setPlate(plate.length ? [] : shelf.slice(0, MAX))} style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight="bold" color={C.chili}>{plate.length ? 'Clear plate' : 'Use everything'}</Txt></Tap>
+          <Tap hitSlop={8} onPress={() => setPlate(plate.length ? [] : shelf.slice(0, MAX))} style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight="bold" color={C.cta}>{plate.length ? 'Clear plate' : 'Use everything'}</Txt></Tap>
         </View>
         <View style={styles.grid}>
           {shelf.map((food) => {
@@ -153,8 +153,8 @@ export default function MakeScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.white },
-  thinking: { flex: 1, paddingHorizontal: 30, backgroundColor: C.mango, alignItems: 'center', justifyContent: 'center' },
-  top: { paddingHorizontal: 18, paddingBottom: 22, backgroundColor: C.mango },
+  thinking: { flex: 1, paddingHorizontal: 30, backgroundColor: C.page, alignItems: 'center', justifyContent: 'center' },
+  top: { paddingHorizontal: 18, paddingBottom: 22, backgroundColor: C.page },
   head: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   back: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
   hint: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 42 },

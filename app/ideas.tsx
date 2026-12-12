@@ -48,7 +48,7 @@ export default function IdeasScreen() {
     return (
       <View style={[styles.thinking, { paddingBottom: Math.max(insets.bottom, 16) + 8 }]}>
         <View style={styles.middle}>
-          {busy && <Turning><FoodPlate foods={shown} size={260} style={{ boxShadow: '0px 0px 0px 10px #FFD684' }} /></Turning>}
+          {busy && <Turning><FoodPlate foods={shown} size={260} style={{ boxShadow: '0px 0px 0px 10px #ECE5C8' }} /></Turning>}
           <Txt size={34} weight="bold" accessibilityRole="header" accessibilityLiveRegion="polite" style={styles.title}>{busy ? 'The chef is thinking' : 'Hmm'}</Txt>
           <Txt size={18} style={{ textAlign: 'center' }}>{problem || `“${wish}”, with what you have at home`}</Txt>
         </View>
@@ -76,7 +76,7 @@ export default function IdeasScreen() {
         }}
         ListFooterComponent={(
           <View style={{ paddingHorizontal: 20 }}>
-            {!!problem && <Txt weight="semibold" color={C.chili} style={{ marginBottom: 10 }}>{problem}</Txt>}
+            {!!problem && <Txt weight="semibold" color={C.cta} style={{ marginBottom: 10 }}>{problem}</Txt>}
             <BigButton tone="plain" label={busy ? 'Thinking…' : 'Show me more'} disabled={busy} onPress={() => think(ideas)} />
             <Txt size={14} color={C.muted} style={{ marginTop: 12, textAlign: 'center' }}>Ideas by AI. Photos show the dish, not your plate. Without a photo we show the ingredients.</Txt>
           </View>
@@ -88,7 +88,7 @@ export default function IdeasScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.white },
-  thinking: { flex: 1, paddingHorizontal: 24, backgroundColor: C.mango },
+  thinking: { flex: 1, paddingHorizontal: 24, backgroundColor: C.page },
   middle: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   title: { marginTop: 40, marginBottom: 8, letterSpacing: -0.7, textAlign: 'center' },
   head: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 16, paddingHorizontal: 20 },

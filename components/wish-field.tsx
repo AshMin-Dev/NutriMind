@@ -35,6 +35,6 @@ const styles = StyleSheet.create({
   box: { gap: 12, padding: 16, borderRadius: 24, backgroundColor: C.soft, overflow: 'hidden' },
   row: { flexDirection: 'row', gap: 8 },
   input: { flex: 1, height: 54, paddingHorizontal: 16, borderRadius: 18, backgroundColor: C.white, fontFamily: F.medium, fontSize: 17, color: C.ink },
-  send: { width: 54, height: 54, borderRadius: 18, backgroundColor: C.chili, alignItems: 'center', justifyContent: 'center' },
-  chip: { height: 44, paddingHorizontal: 16, borderRadius: 22, backgroundColor: C.mango, justifyContent: 'center' },
+  send: { width: 54, height: 54, borderRadius: 18, backgroundColor: C.cta, alignItems: 'center', justifyContent: 'center' },
+  chip: { height: 44, paddingHorizontal: 16, borderRadius: 22, backgroundColor: C.page, justifyContent: 'center' },
 });

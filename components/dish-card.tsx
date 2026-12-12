@@ -7,9 +7,9 @@ import { FoodPlate } from './food-plate';
 import { DishPlate, Tap, Txt } from './mango';
 
 const LOOKS = [
-  { bg: C.mango, fg: C.ink, track: '#FFD684', fill: C.ink },
-  { bg: C.soft, fg: C.ink, track: '#F0DDB4', fill: C.chili },
-  { bg: C.ink, fg: C.white, track: '#5B433B', fill: C.mango },
+  { bg: C.tint, fg: C.ink, track: C.white, fill: C.ink },
+  { bg: C.soft, fg: C.ink, track: C.edge, fill: C.cta },
+  { bg: C.ink, fg: C.white, track: '#3A4A3B', fill: C.accent },
 ];
 
 /** One big card in the feed. The photo is real, or it shows the ingredients. */

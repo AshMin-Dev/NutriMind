@@ -339,11 +339,22 @@ const DRAFTS: Draft[] = [
   },
 ];
 
+// The new plate photos: same plate, angle and light for every dish. They replace the older photo and need no credit.
+const PLATES: Record<string, number> = {
+  biryani: require('../assets/plates/biryani.jpg'),
+  karahi: require('../assets/plates/karahi.jpg'),
+  daalchawal: require('../assets/plates/daal.jpg'),
+  omelette: require('../assets/plates/omelette.jpg'),
+  shakshuka: require('../assets/plates/shakshuka.jpg'),
+  schnitzel: require('../assets/plates/schnitzel.jpg'),
+};
+
 export const DISHES: Dish[] = [...DRAFTS, ...EAST, ...WEST, ...MORE].map((d) => {
   const ingredients = need(d.ingredients);
   // A food with no step of its own is used in the first step, where everything is prepared.
   const used = new Set(d.steps.flatMap((x) => x.uses));
   const loose = ingredients.map((i) => i.food.id).filter((id) => !used.has(id));
   const steps = loose.length ? d.steps.map((x, i) => (i ? x : { ...x, uses: [...x.uses, ...loose] })) : d.steps;
-  return { ...d, credit: CREDITS[d.id], ingredients, steps, ...nutritionOf(ingredients) };
+  const plate = PLATES[d.id];
+  return { ...d, image: plate ?? d.image, credit: plate ? undefined : CREDITS[d.id], ingredients, steps, ...nutritionOf(ingredients) };
 });

@@ -76,7 +76,7 @@ export default function ShopScreen() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         contentContainerStyle={{ paddingTop: insets.top + 8, paddingHorizontal: 20, paddingBottom: 24 }}
-        refreshControl={<RefreshControl refreshing={pulling} onRefresh={pull} tintColor={C.chili} />}>
+        refreshControl={<RefreshControl refreshing={pulling} onRefresh={pull} tintColor={C.cta} />}>
         <Txt size={40} weight="bold" accessibilityRole="header" style={styles.title}>Shop</Txt>
         <View style={styles.field}>
           <TextInput accessibilityLabel="Add to your list, or check what is at home" placeholder="Milk, 2 kg onions" placeholderTextColor={C.muted} autoCorrect={false} returnKeyType="done" submitBehavior="submit" maxLength={200} value={text} onChangeText={setText} onSubmitEditing={addTyped} style={styles.input} />
@@ -90,9 +90,9 @@ export default function ShopScreen() {
               <Plate food={food} size={48} />
               <View style={{ flex: 1 }}>
                 <Txt size={17} weight="semibold">{food.name}</Txt>
-                <Txt size={15} weight="medium" color={homeText(food).startsWith('None') ? C.chili : C.muted}>{homeText(food)}{listed ? ', on your list' : ''}</Txt>
+                <Txt size={15} weight="medium" color={homeText(food).startsWith('None') ? C.cta : C.muted}>{homeText(food)}{listed ? ', on your list' : ''}</Txt>
               </View>
-              <Icon name="plus" color={C.chili} width={2.6} />
+              <Icon name="plus" color={C.cta} width={2.6} />
             </Tap>
           );
         })}
@@ -106,7 +106,7 @@ export default function ShopScreen() {
         )}
         {offline && status === 'ready' && <Txt size={15} color={C.muted} style={{ marginTop: 10 }}>No internet. This is what you last saved. Ticks are kept and sent later.</Txt>}
 
-        {status === 'loading' && <ActivityIndicator color={C.chili} size="large" style={{ marginTop: 60 }} />}
+        {status === 'loading' && <ActivityIndicator color={C.cta} size="large" style={{ marginTop: 60 }} />}
         {status === 'error' && (
           <View style={styles.empty}>
             <Heading>Your list did not load</Heading>
@@ -169,7 +169,7 @@ export default function ShopScreen() {
                     <View key={e.key} accessible style={styles.have}>
                       <Plate food={e.food} size={40} />
                       <Txt size={17} weight="semibold" style={{ flex: 1 }}>{e.food.name}</Txt>
-                      <Txt size={16} weight={isShort ? 'bold' : 'medium'} color={isShort ? C.chili : C.ink}>{homeAmount(e.amount, e.food)}</Txt>
+                      <Txt size={16} weight={isShort ? 'bold' : 'medium'} color={isShort ? C.cta : C.ink}>{homeAmount(e.amount, e.food)}</Txt>
                     </View>
                   );
                 })}
@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
   title: { letterSpacing: -0.8, marginBottom: 14 },
   field: { flexDirection: 'row', gap: 8 },
   input: { flex: 1, height: 56, paddingHorizontal: 16, borderRadius: 18, backgroundColor: C.soft, fontFamily: F.medium, fontSize: 18, color: C.ink },
-  add: { width: 56, height: 56, borderRadius: 18, backgroundColor: C.chili, alignItems: 'center', justifyContent: 'center' },
+  add: { width: 56, height: 56, borderRadius: 18, backgroundColor: C.cta, alignItems: 'center', justifyContent: 'center' },
   match: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, borderBottomWidth: 1, borderBottomColor: C.line },
   switch: { flexDirection: 'row', marginTop: 12, padding: 4, borderRadius: 24, backgroundColor: C.soft },
   side: { flex: 1, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
@@ -231,10 +231,10 @@ const styles = StyleSheet.create({
   empty: { alignItems: 'center', paddingTop: 48 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8, borderBottomWidth: 1, borderBottomColor: C.line },
   item: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 72 },
-  circle: { width: 32, height: 32, borderRadius: 16, borderWidth: 2, borderColor: '#A58C80', alignItems: 'center', justifyContent: 'center' },
-  circleOn: { backgroundColor: C.mango, borderColor: C.mango },
+  circle: { width: 32, height: 32, borderRadius: 16, borderWidth: 2, borderColor: C.edge, alignItems: 'center', justifyContent: 'center' },
+  circleOn: { backgroundColor: C.cta, borderColor: C.cta },
   amount: { minWidth: 64, height: 44, paddingHorizontal: 12, borderRadius: 14, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' },
-  low: { marginTop: 24, padding: 16, borderRadius: 24, backgroundColor: C.mango },
+  low: { marginTop: 24, padding: 16, borderRadius: 24, backgroundColor: C.tint },
   lowRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 },
   have: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 54, borderBottomWidth: 1, borderBottomColor: C.line },
   footer: { paddingHorizontal: 20, paddingVertical: 10 },

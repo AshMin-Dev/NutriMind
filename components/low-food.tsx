@@ -111,7 +111,7 @@ export function useReminder() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 62 },
-  circle: { width: 32, height: 32, borderRadius: 16, borderWidth: 2, borderColor: '#A58C80', alignItems: 'center', justifyContent: 'center' },
-  on: { backgroundColor: C.mango, borderColor: C.mango },
+  circle: { width: 32, height: 32, borderRadius: 16, borderWidth: 2, borderColor: C.edge, alignItems: 'center', justifyContent: 'center' },
+  on: { backgroundColor: C.cta, borderColor: C.cta },
   buttons: { flexDirection: 'row', gap: 10, marginTop: 14 },
 });

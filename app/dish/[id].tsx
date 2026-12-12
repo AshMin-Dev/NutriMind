@@ -72,7 +72,7 @@ export default function DishScreen() {
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={{ paddingBottom: 20 }}>
         {/* Keeps the area above mango when the page bounces. */}
-        <View style={{ position: 'absolute', top: -600, left: 0, right: 0, height: 600, backgroundColor: C.mango }} />
+        <View style={{ position: 'absolute', top: -600, left: 0, right: 0, height: 600, backgroundColor: C.page }} />
         <View style={[styles.top, { height: 266 + insets.top }]}>
           <DishPlate dish={dish} size={272} style={[styles.plate, { top: insets.top - 22 }]} />
           <Tap accessibilityLabel="Back" onPress={() => router.back()} style={[styles.back, { top: insets.top + 6 }]}>
@@ -81,7 +81,7 @@ export default function DishScreen() {
           {(() => {
             const loved = taste.loved.includes(dish.id);
             return (
-              <Tap accessibilityLabel={loved ? 'Remove from favourites' : 'Add to favourites'} accessibilityState={{ selected: loved }} onPress={() => rate(dish.id, loved ? null : 'loved')} style={[styles.back, { top: insets.top + 6, left: 70 }, loved && { backgroundColor: C.chili }]}>
+              <Tap accessibilityLabel={loved ? 'Remove from favourites' : 'Add to favourites'} accessibilityState={{ selected: loved }} onPress={() => rate(dish.id, loved ? null : 'loved')} style={[styles.back, { top: insets.top + 6, left: 70 }, loved && { backgroundColor: C.cta }]}>
                 <Icon name="heart" size={22} width={2.2} color={loved ? C.white : C.ink} />
               </Tap>
             );
@@ -126,7 +126,7 @@ export default function DishScreen() {
           {swaps.length > 0 && (
             <View style={styles.swap}>
               <Txt weight="semibold" style={{ flex: 1 }}>You changed {swaps.length === 1 ? '1 ingredient' : `${swaps.length} ingredients`}</Txt>
-              <Tap onPress={() => undoSwaps(dish.id)} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight="bold" color={C.chili}>Undo</Txt></Tap>
+              <Tap onPress={() => undoSwaps(dish.id)} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight="bold" color={C.cta}>Undo</Txt></Tap>
             </View>
           )}
 
@@ -135,7 +135,7 @@ export default function DishScreen() {
               <Heading style={{ marginTop: 22, marginBottom: 10 }}>Spices and basics</Heading>
               <View style={styles.spices}>
                 {spices.map((n) => (
-                  <View key={n.food.id} style={[styles.spice, n.state === 'short' && { backgroundColor: C.white, borderColor: C.chili }]}>
+                  <View key={n.food.id} style={[styles.spice, n.state === 'short' && { backgroundColor: C.white, borderColor: C.cta }]}>
                     <Plate food={n.food} size={36} />
                     <Txt size={15} style={{ flexShrink: 1 }}>{n.food.name} <Txt size={15} weight="bold">{recipeAmount(n.amount, n.food)}</Txt></Txt>
                   </View>
@@ -168,7 +168,7 @@ export default function DishScreen() {
             </View>
           ))}
           {dish.ai && (
-            <Tap onPress={remove} style={styles.remove}><Txt weight="bold" color={C.chili}>Remove this recipe</Txt></Tap>
+            <Tap onPress={remove} style={styles.remove}><Txt weight="bold" color={C.cta}>Remove this recipe</Txt></Tap>
           )}
         </View>
       </ScrollView>
@@ -185,7 +185,7 @@ export default function DishScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.white },
   gone: { flex: 1, padding: 24, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
-  top: { backgroundColor: C.mango, overflow: 'hidden' },
+  top: { backgroundColor: C.page, overflow: 'hidden' },
   plate: { position: 'absolute', right: -30 },
   back: { position: 'absolute', left: 18, width: 44, height: 44, borderRadius: 22, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
   facts: { position: 'absolute', left: 22, gap: 10 },
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   spice: { flexDirection: 'row', alignItems: 'center', gap: 7, minHeight: 46, maxWidth: '100%', paddingLeft: 4, paddingRight: 13, borderRadius: 23, borderWidth: 1, borderColor: C.soft, backgroundColor: C.soft },
   ask: { flexDirection: 'row', gap: 10, minHeight: 54, marginTop: 22, marginBottom: 12, borderRadius: 18, borderWidth: 2, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },
   step: { flexDirection: 'row', gap: 14, marginBottom: 18 },
-  number: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.mango, alignItems: 'center', justifyContent: 'center' },
+  number: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.tint, alignItems: 'center', justifyContent: 'center' },
   remove: { minHeight: 48, marginTop: 12, justifyContent: 'center' },
   footer: { flexDirection: 'row', gap: 10, paddingHorizontal: 20, paddingTop: 12, borderTopWidth: 1, borderTopColor: C.line },
 });

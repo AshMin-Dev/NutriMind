@@ -55,7 +55,7 @@ export function Turning({ children }: { children: React.ReactNode }) {
 
 const styles = StyleSheet.create({
   well: { position: 'absolute', borderWidth: 2, borderColor: C.line, backgroundColor: '#FFFCF6' },
-  food: { position: 'absolute', borderColor: C.white, backgroundColor: C.mango, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  food: { position: 'absolute', borderColor: C.white, backgroundColor: C.page, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   fill: { width: '100%', height: '100%' },
   word: { fontFamily: F.bold, color: C.ink },
 });

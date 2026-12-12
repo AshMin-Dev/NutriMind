@@ -75,6 +75,6 @@ const styles = StyleSheet.create({
   back: { width: 44, height: 44, marginBottom: 12, borderRadius: 22, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -4, rowGap: 14 },
   cell: { width: '25%', paddingHorizontal: 3, alignItems: 'center', gap: 5 },
-  tick: { position: 'absolute', right: 4, top: -4, width: 28, height: 28, borderRadius: 14, borderWidth: 3, borderColor: C.white, backgroundColor: C.chili, alignItems: 'center', justifyContent: 'center' },
+  tick: { position: 'absolute', right: 4, top: -4, width: 28, height: 28, borderRadius: 14, borderWidth: 3, borderColor: C.white, backgroundColor: C.cta, alignItems: 'center', justifyContent: 'center' },
   footer: { paddingHorizontal: 20, paddingTop: 12, borderTopWidth: 1, borderTopColor: C.line },
 });

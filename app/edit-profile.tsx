@@ -65,7 +65,7 @@ export default function EditProfileScreen() {
             <View style={styles.measure}>
               <Txt size={17} weight="semibold" style={{ flex: 1 }}>{label}</Txt>
               <RoundButton icon="minus" label={`Less: ${label}`} onPress={() => step(key, -1)} />
-              <View style={[styles.number, wrong(key) && { borderColor: C.chili }]}>
+              <View style={[styles.number, wrong(key) && { borderColor: C.cta }]}>
                 <TextInput
                   accessibilityLabel={label}
                   keyboardType="number-pad"
@@ -80,7 +80,7 @@ export default function EditProfileScreen() {
               </View>
               <RoundButton icon="plus" label={`More: ${label}`} onPress={() => step(key, 1)} />
             </View>
-            {wrong(key) && <Txt size={15} color={C.chili} style={{ textAlign: 'right' }}>Between {LIMITS[key][0]} and {LIMITS[key][1]}</Txt>}
+            {wrong(key) && <Txt size={15} color={C.cta} style={{ textAlign: 'right' }}>Between {LIMITS[key][0]} and {LIMITS[key][1]}</Txt>}
           </View>
         ))}
         <View style={{ height: 16 }} />

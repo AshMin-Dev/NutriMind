@@ -87,7 +87,7 @@ export default function EatScreen() {
             {busy ? <ActivityIndicator color={C.white} /> : <Icon name="go" size={26} color={C.white} width={2.8} />}
           </Tap>
         </View>
-        {!!problem && <Txt weight="semibold" color={C.chili} style={{ marginTop: 10 }}>{problem}</Txt>}
+        {!!problem && <Txt weight="semibold" color={C.cta} style={{ marginTop: 10 }}>{problem}</Txt>}
 
         {plate.length > 0 && (
           <View style={styles.plate}>
@@ -122,7 +122,7 @@ export default function EatScreen() {
                   <Txt size={17} weight="bold">{pot.name}</Txt>
                   <Txt size={15} color={C.muted}>1 serving, {pot.kcal} kcal</Txt>
                 </View>
-                <Icon name="plus" color={C.chili} width={2.6} />
+                <Icon name="plus" color={C.cta} width={2.6} />
               </Tap>
             ))}
           </>
@@ -138,7 +138,7 @@ export default function EatScreen() {
                   <Txt weight="bold" numberOfLines={2}>{meal.foods?.map((f) => f.food.name).join(', ')}</Txt>
                   <Txt size={15} color={C.muted}>{meal.kcal} kcal</Txt>
                 </View>
-                <Icon name="plus" color={C.chili} width={2.6} />
+                <Icon name="plus" color={C.cta} width={2.6} />
               </Tap>
             ))}
           </>
@@ -178,10 +178,10 @@ const styles = StyleSheet.create({
   back: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row', gap: 8 },
   input: { flex: 1, height: 56, paddingHorizontal: 16, borderRadius: 18, backgroundColor: C.soft, fontFamily: F.medium, fontSize: 17, color: C.ink },
-  send: { width: 56, height: 56, borderRadius: 18, backgroundColor: C.chili, alignItems: 'center', justifyContent: 'center' },
-  plate: { marginTop: 14, padding: 14, borderRadius: 24, backgroundColor: C.mango, gap: 10 },
+  send: { width: 56, height: 56, borderRadius: 18, backgroundColor: C.cta, alignItems: 'center', justifyContent: 'center' },
+  plate: { marginTop: 14, padding: 14, borderRadius: 24, backgroundColor: C.page, gap: 10 },
   item: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  where: { flexDirection: 'row', marginTop: 4, padding: 4, borderRadius: 24, backgroundColor: '#FFD684' },
+  where: { flexDirection: 'row', marginTop: 4, padding: 4, borderRadius: 24, backgroundColor: C.tint },
   side: { flex: 1, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   heading: { marginTop: 24, marginBottom: 10 },
   ready: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 8, padding: 12, paddingRight: 16, borderRadius: 20, backgroundColor: C.soft },

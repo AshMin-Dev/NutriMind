@@ -114,7 +114,7 @@ export function Scene({ kind, foods, size }: { kind: Kind; foods: string[]; size
         {kind === 'bake' && (
           <G>
             <Rect x={2} y={8} width={116} height={104} rx={14} fill="#2B2320" /><Rect x={12} y={30} width={96} height={72} rx={8} fill="#5A2413" />
-            {[28, 44, 60, 76, 92].map((x) => <Circle key={x} cx={x} cy={19} r={4} fill="#FFD684" />)}
+            {[28, 44, 60, 76, 92].map((x) => <Circle key={x} cx={x} cy={19} r={4} fill="#ECE5C8" />)}
             <Ellipse cx={60} cy={70} rx={36} ry={20} fill="#E0A04A" /><Ellipse cx={60} cy={67} rx={30} ry={15} fill="#F4C877" />
           </G>
         )}

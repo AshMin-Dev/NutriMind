@@ -25,11 +25,11 @@ export default function TabLayout() {
         // A tab you are not looking at does not draw itself again.
         freezeOnBlur: true,
         tabBarButton: HapticTab,
-        tabBarActiveTintColor: C.chili,
+        tabBarActiveTintColor: C.cta,
         tabBarInactiveTintColor: C.muted,
         tabBarLabelStyle: { fontFamily: F.semibold, fontSize: 12, lineHeight: 16 },
-        tabBarBadgeStyle: { backgroundColor: C.chili, color: C.white, fontFamily: F.bold, fontSize: 12 },
-        tabBarStyle: { height: 60 + insets.bottom, paddingTop: 4, backgroundColor: C.white, borderTopWidth: 1, borderTopColor: C.line },
+        tabBarBadgeStyle: { backgroundColor: C.cta, color: C.white, fontFamily: F.bold, fontSize: 12 },
+        tabBarStyle: { height: 60 + insets.bottom, paddingTop: 4, backgroundColor: C.page, borderTopWidth: 1, borderTopColor: C.line },
       }}>
       {TABS.map(({ name, title, icon }) => (
         <Tabs.Screen

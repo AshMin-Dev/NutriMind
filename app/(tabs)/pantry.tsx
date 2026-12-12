@@ -59,21 +59,21 @@ export default function PantryScreen() {
     <View style={styles.screen}>
       <ScrollView
         contentContainerStyle={{ paddingTop: insets.top + 8, paddingHorizontal: 20, paddingBottom: 28 }}
-        refreshControl={<RefreshControl refreshing={pulling} onRefresh={pull} tintColor={C.chili} />}>
+        refreshControl={<RefreshControl refreshing={pulling} onRefresh={pull} tintColor={C.cta} />}>
         <Txt size={40} weight="bold" accessibilityRole="header" style={styles.title}>Pantry</Txt>
 
         <Tap onPress={() => router.push('/add-food')} style={styles.search}>
           <Icon name="search" size={22} color={C.muted} />
           <Txt size={17} color={C.muted} style={{ flex: 1 }}>Add or find food</Txt>
-          <Icon name="plus" color={C.chili} width={2.4} />
+          <Icon name="plus" color={C.cta} width={2.4} />
         </Tap>
 
         <Tap onPress={() => setKitchenOpen(true)} style={styles.planned}>
           <Txt>Planned for <Txt weight="bold">{peopleText(kitchen.people)}</Txt></Txt>
-          <Txt weight="bold" color={C.chili}>Change</Txt>
+          <Txt weight="bold" color={C.cta}>Change</Txt>
         </Tap>
 
-        {status === 'loading' && <ActivityIndicator color={C.chili} size="large" style={{ marginTop: 60 }} />}
+        {status === 'loading' && <ActivityIndicator color={C.cta} size="large" style={{ marginTop: 60 }} />}
 
         {status === 'error' && (
           <View style={styles.empty}>
@@ -157,8 +157,8 @@ export default function PantryScreen() {
                       <Txt size={14} color={C.muted} numberOfLines={1} adjustsFontSizeToFit style={{ marginBottom: 5 }}>
                         {need > e.amount ? `${have} of ${formatAmount(need, e.food.unit)}` : have}
                       </Txt>
-                      {spice && <Bar part={levelOf(e.food, e.amount).part} color={isLow(e.food, e.amount, kitchen) ? C.chili : C.mango} />}
-                      {need > 0 && <Bar part={e.amount / need} color={isLow(e.food, e.amount, kitchen) ? C.chili : C.mango} />}
+                      {spice && <Bar part={levelOf(e.food, e.amount).part} color={isLow(e.food, e.amount, kitchen) ? C.warn : C.accent} />}
+                      {need > 0 && <Bar part={e.amount / need} color={isLow(e.food, e.amount, kitchen) ? C.warn : C.accent} />}
                     </Tap>
                   );
                 })}
@@ -217,7 +217,7 @@ function FoodSheet({ entry, onClose }: { entry?: PantryEntry; onClose: () => voi
           <Txt size={17} style={{ marginTop: 4 }}>{food.kind === 'other' ? 'Your own food' : lasts}</Txt>
         </View>
       </View>
-      {need > 0 && <Bar part={amount / need} color={isLow(food, amount, kitchen) ? C.chili : C.mango} height={14} />}
+      {need > 0 && <Bar part={amount / need} color={isLow(food, amount, kitchen) ? C.warn : C.accent} height={14} />}
       <View style={{ height: 10 }} />
       {spice ? (
         <View style={styles.levels}>
@@ -225,7 +225,7 @@ function FoodSheet({ entry, onClose }: { entry?: PantryEntry; onClose: () => voi
             const on = levelOf(food, amount) === level;
             return (
               <Tap key={level.label} accessibilityState={{ selected: on }} onPress={() => setAmount(entry, food.pack * level.part)} style={[styles.level, on && styles.levelOn]}>
-                <View style={styles.jar}><View style={{ height: `${level.part * 100}%`, backgroundColor: level.part < 0.5 ? C.chili : on ? C.ink : C.mango }} /></View>
+                <View style={styles.jar}><View style={{ height: `${level.part * 100}%`, backgroundColor: level.part < 0.5 ? C.warn : on ? C.ink : C.accent }} /></View>
                 <Txt size={14} weight="bold" style={{ textAlign: 'center' }}>{level.label}</Txt>
               </Tap>
             );
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
   title: { letterSpacing: -0.8, marginBottom: 16 },
   search: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 54, paddingHorizontal: 16, borderRadius: 18, backgroundColor: C.soft },
   planned: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48, marginTop: 8, paddingHorizontal: 4 },
-  low: { marginTop: 4, padding: 16, borderRadius: 24, backgroundColor: C.mango, gap: 14 },
+  low: { marginTop: 4, padding: 16, borderRadius: 24, backgroundColor: C.tint, gap: 14 },
   lowHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   onList: { flexDirection: 'row', alignItems: 'center', minHeight: 54, paddingHorizontal: 16, borderRadius: 18, backgroundColor: C.soft },
   grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6, rowGap: 20 },
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
   sheetHead: { flexDirection: 'row', alignItems: 'center', gap: 18, marginBottom: 14 },
   levels: { flexDirection: 'row', gap: 8 },
   level: { flex: 1, minHeight: 112, paddingVertical: 10, paddingHorizontal: 2, gap: 8, borderRadius: 18, borderWidth: 2, borderColor: C.line, alignItems: 'center' },
-  levelOn: { borderColor: C.ink, backgroundColor: C.mango },
+  levelOn: { borderColor: C.ink, backgroundColor: C.tint },
   jar: { width: 32, height: 44, borderRadius: 8, borderWidth: 2, borderColor: C.ink, backgroundColor: C.white, overflow: 'hidden', justifyContent: 'flex-end' },
   sheetButtons: { flexDirection: 'row', gap: 10, marginTop: 14 },
 });

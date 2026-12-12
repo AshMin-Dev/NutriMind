@@ -21,12 +21,14 @@ export type Option = {
   all: number;
   missing: Food[];
   idea?: Idea;
+  /** One sentence about the taste, for dishes we know. */
+  line?: string;
 };
 
 export const mainFoods = (dish: Dish) => dish.ingredients.map((i) => i.food).filter((f) => f.kind !== 'spice').slice(0, 6);
 
 export const dishOption = (d: Dish, plates: number, entries: PantryEntry[]): Option => ({
-  id: d.id, name: d.name, cuisine: d.cuisine, minutes: d.minutes, image: d.image, credit: d.credit, foods: mainFoods(d), kcal: d.kcal, protein: d.protein,
+  id: d.id, name: d.name, cuisine: d.cuisine, minutes: d.minutes, image: d.image, credit: d.credit, foods: mainFoods(d), kcal: d.kcal, protein: d.protein, line: d.line,
   ...coverage(d, plates, entries), missing: missingFor(d, plates, entries).map((n) => n.food),
 });
 

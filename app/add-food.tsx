@@ -60,7 +60,7 @@ export default function AddFoodScreen() {
           <Icon name="back" size={22} width={2.4} />
         </Tap>
         <View style={styles.field}>
-          <Icon name="search" size={22} color={C.chili} width={2.3} />
+          <Icon name="search" size={22} color={C.cta} width={2.3} />
           <TextInput
             autoFocus
             autoCorrect={false}
@@ -96,7 +96,7 @@ export default function AddFoodScreen() {
               <Txt size={17} weight="semibold">Add “{name}”</Txt>
               <Txt size={14} color={C.muted}>As your own food</Txt>
             </View>
-            <Icon name="plus" color={C.chili} width={2.4} />
+            <Icon name="plus" color={C.cta} width={2.4} />
           </Tap>
         )}
       </ScrollView>
@@ -147,10 +147,10 @@ const styles = StyleSheet.create({
   cell: { width: '50%', paddingHorizontal: 4, alignItems: 'center' },
   center: { textAlign: 'center', marginTop: 2 },
   own: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 20, padding: 12, paddingRight: 16, borderRadius: 20, backgroundColor: C.soft, borderWidth: 2, borderColor: C.soft },
-  ownOn: { borderColor: C.chili },
+  ownOn: { borderColor: C.cta },
   panel: { paddingHorizontal: 20, paddingTop: 14, borderTopWidth: 1, borderTopColor: C.line, gap: 12 },
   units: { flexDirection: 'row', gap: 8 },
   unit: { flex: 1, minHeight: 44, borderRadius: 16, borderWidth: 2, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
-  unitOn: { borderColor: C.ink, backgroundColor: C.mango },
+  unitOn: { borderColor: C.ink, backgroundColor: C.tint },
   amount: { flexDirection: 'row', alignItems: 'center' },
 });

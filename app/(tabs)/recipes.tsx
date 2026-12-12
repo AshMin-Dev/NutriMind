@@ -88,7 +88,7 @@ export default function CookScreen() {
             <View style={{ paddingHorizontal: 20 }}>
               <Txt size={40} weight="bold" accessibilityRole="header" style={styles.title}>Cook</Txt>
               <View style={styles.field}>
-                <Icon name="search" size={22} color={C.chili} width={2.3} />
+                <Icon name="search" size={22} color={C.cta} width={2.3} />
                 <TextInput accessibilityLabel="Search dishes" placeholder="What do you feel like eating?" placeholderTextColor={C.muted} autoCorrect={false} returnKeyType="search" clearButtonMode="while-editing" maxLength={60} value={query} onChangeText={setQuery} style={styles.input} />
               </View>
             </View>
@@ -144,7 +144,7 @@ export default function CookScreen() {
         ListFooterComponent={wish ? undefined : (
           <View style={{ paddingHorizontal: 20, paddingTop: 4 }}>
             {loadingKey === key
-              ? <View style={styles.loading}><ActivityIndicator color={C.chili} /><Txt weight="semibold">Finding more {forYou ? 'dishes for you' : `${sub || picked} dishes`}…</Txt></View>
+              ? <View style={styles.loading}><ActivityIndicator color={C.cta} /><Txt weight="semibold">Finding more {forYou ? 'dishes for you' : `${sub || picked} dishes`}…</Txt></View>
               : <BigButton tone="plain" label={failedKey === key ? 'Could not load ideas, try again' : 'Show me more ideas'} disabled={!!loadingKey || !ready} onPress={() => loadIdeas(key, kinds)} />}
           </View>
         )}
@@ -170,5 +170,5 @@ const styles = StyleSheet.create({
   filter: { height: 44, paddingHorizontal: 16, borderRadius: 22, backgroundColor: C.soft, justifyContent: 'center' },
   none: { marginVertical: 20, marginHorizontal: 20, textAlign: 'center' },
   loading: { flexDirection: 'row', gap: 10, minHeight: 56, alignItems: 'center', justifyContent: 'center' },
-  make: { position: 'absolute', left: 20, right: 20, bottom: 12, minHeight: 60, paddingHorizontal: 16, flexDirection: 'row', gap: 10, alignItems: 'center', justifyContent: 'center', borderRadius: 20, backgroundColor: C.chili, boxShadow: '0px 0px 0px 6px #FFFFFF' },
+  make: { position: 'absolute', left: 20, right: 20, bottom: 12, minHeight: 60, paddingHorizontal: 16, flexDirection: 'row', gap: 10, alignItems: 'center', justifyContent: 'center', borderRadius: 20, backgroundColor: C.cta, boxShadow: '0px 0px 0px 6px #FFFFFF' },
 });

@@ -51,8 +51,8 @@ export default function EnjoyScreen() {
             {([['loved', 'Loved it'], ['never', 'Not again']] as const).map(([verdict, label]) => {
               const on = taste[verdict].includes(dish.id);
               return (
-                <Tap key={verdict} accessibilityState={{ selected: on }} onPress={() => rate(dish.id, on ? null : verdict)} style={[styles.verdict, on && { backgroundColor: verdict === 'loved' ? C.chili : C.ink }]}>
-                  {verdict === 'loved' && <Icon name="heart" size={20} width={2.2} color={on ? C.white : C.chili} />}
+                <Tap key={verdict} accessibilityState={{ selected: on }} onPress={() => rate(dish.id, on ? null : verdict)} style={[styles.verdict, on && { backgroundColor: verdict === 'loved' ? C.cta : C.ink }]}>
+                  {verdict === 'loved' && <Icon name="heart" size={20} width={2.2} color={on ? C.white : C.cta} />}
                   <Txt weight="bold" color={on ? C.white : C.ink}>{label}</Txt>
                 </Tap>
               );
@@ -63,7 +63,7 @@ export default function EnjoyScreen() {
         <View style={styles.used}>
           <View style={styles.usedHead}>
             <Txt size={18} weight="bold" style={{ flex: 1 }}>{used.length ? 'Used from your pantry' : 'Not cooked after all?'}</Txt>
-            <Tap onPress={undoDish} hitSlop={8} style={styles.undo}><Txt weight="bold" color={C.chili}>Undo</Txt></Tap>
+            <Tap onPress={undoDish} hitSlop={8} style={styles.undo}><Txt weight="bold" color={C.cta}>Undo</Txt></Tap>
           </View>
           {used.length > 0 && (
             <View style={styles.foods}>
@@ -110,7 +110,7 @@ export default function EnjoyScreen() {
 const styles = StyleSheet.create({
   verdicts: { flexDirection: 'row', gap: 10, marginTop: 12, marginBottom: 10 },
   verdict: { flex: 1, flexDirection: 'row', gap: 8, height: 50, borderRadius: 25, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
-  screen: { flex: 1, backgroundColor: C.mango },
+  screen: { flex: 1, backgroundColor: C.page },
   inner: { flexGrow: 1, paddingHorizontal: 22 },
   used: { paddingVertical: 12, paddingHorizontal: 18, borderRadius: 24, backgroundColor: C.white },
   box: { marginTop: 10, padding: 18, borderRadius: 24, backgroundColor: C.white },

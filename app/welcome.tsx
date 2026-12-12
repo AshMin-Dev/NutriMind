@@ -58,7 +58,7 @@ export default function WelcomeScreen() {
             <Txt size={37} weight="bold" accessibilityRole="header" style={styles.title}>Which food feels like home?</Txt>
             <Txt size={17} style={{ marginBottom: 16 }}>Pick one or more. Your feed starts here, and you can change it any time.</Txt>
             <View style={styles.field}>
-              <Icon name="search" size={22} color={C.chili} width={2.3} />
+              <Icon name="search" size={22} color={C.cta} width={2.3} />
               <TextInput accessibilityLabel="Search a country" placeholder="Search any country" placeholderTextColor={C.muted} autoCorrect={false} clearButtonMode="while-editing" maxLength={40} value={query} onChangeText={setQuery} style={styles.input} />
             </View>
             <View style={styles.grid}>
@@ -80,7 +80,7 @@ export default function WelcomeScreen() {
               })}
               {!wish && (
                 <Tap accessibilityState={{ selected: everything }} onPress={() => { setEverything(true); setHome([]); }} style={styles.cell}>
-                  <View style={[styles.all, everything && { borderWidth: 4, borderColor: C.chili }]}><Icon name="globe" size={36} /></View>
+                  <View style={[styles.all, everything && { borderWidth: 4, borderColor: C.cta }]}><Icon name="globe" size={36} /></View>
                   <Txt size={14} weight={everything ? 'bold' : 'medium'}>All of it</Txt>
                 </Tap>
               )}
@@ -91,7 +91,7 @@ export default function WelcomeScreen() {
                   <Txt size={17} weight="semibold">Add “{capital(wish)}”</Txt>
                   <Txt size={15} color={C.muted}>AI finds the dishes for this kitchen</Txt>
                 </View>
-                <Icon name="plus" color={C.chili} width={2.4} />
+                <Icon name="plus" color={C.cta} width={2.4} />
               </Tap>
             )}
 
@@ -127,8 +127,8 @@ const styles = StyleSheet.create({
   input: { flex: 1, height: 54, fontFamily: F.medium, fontSize: 18, color: C.ink },
   grid: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 18, marginHorizontal: -4, rowGap: 14 },
   cell: { width: '25%', paddingHorizontal: 3, alignItems: 'center', gap: 6 },
-  tick: { position: 'absolute', right: 2, top: -4, width: 28, height: 28, borderRadius: 14, borderWidth: 3, borderColor: C.white, backgroundColor: C.chili, alignItems: 'center', justifyContent: 'center' },
-  all: { width: 78, height: 78, borderRadius: 39, borderWidth: 1, borderColor: C.edge, backgroundColor: C.mango, alignItems: 'center', justifyContent: 'center' },
+  tick: { position: 'absolute', right: 2, top: -4, width: 28, height: 28, borderRadius: 14, borderWidth: 3, borderColor: C.white, backgroundColor: C.cta, alignItems: 'center', justifyContent: 'center' },
+  all: { width: 78, height: 78, borderRadius: 39, borderWidth: 1, borderColor: C.edge, backgroundColor: C.page, alignItems: 'center', justifyContent: 'center' },
   add: { flexDirection: 'row', alignItems: 'center', padding: 16, borderRadius: 20, backgroundColor: C.soft },
   chips: { paddingHorizontal: 20, gap: 8 },
   country: { height: 52, marginTop: 12, paddingHorizontal: 16, borderWidth: 2, borderColor: C.line, borderRadius: 16, fontFamily: F.medium, fontSize: 18, color: C.ink },

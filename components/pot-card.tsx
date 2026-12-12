@@ -35,7 +35,7 @@ export function PotCard({ pot, now }: { pot: Pot; now: Date }) {
         <View style={{ flex: 1 }}>
           <Txt size={17} weight="bold" numberOfLines={2}>{pot.name}</Txt>
           <Txt size={15} numberOfLines={1}>{servings(pot.left)}</Txt>
-          <Txt size={14} weight={hint ? 'bold' : 'regular'} color={hint ? C.chili : C.muted} numberOfLines={1}>{hint || when}</Txt>
+          <Txt size={14} weight={hint ? 'bold' : 'regular'} color={hint ? C.cta : C.muted} numberOfLines={1}>{hint || when}</Txt>
         </View>
       </Tap>
       {old
@@ -64,7 +64,7 @@ export function PotCard({ pot, now }: { pot: Pot; now: Date }) {
 const styles = StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12, marginHorizontal: 20, padding: 10, paddingRight: 12, borderRadius: 24, backgroundColor: C.white },
   info: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  eat: { minHeight: 48, paddingHorizontal: 16, borderRadius: 16, backgroundColor: C.chili, alignItems: 'center', justifyContent: 'center' },
+  eat: { minHeight: 48, paddingHorizontal: 16, borderRadius: 16, backgroundColor: C.cta, alignItems: 'center', justifyContent: 'center' },
   sheetHead: { flexDirection: 'row', alignItems: 'center', gap: 16, marginBottom: 18 },
   note: { flexDirection: 'row', gap: 10, marginTop: 14 },
 });

@@ -29,7 +29,7 @@ function Flames({ heat }: { heat: number }) {
   return (
     <View style={{ flexDirection: 'row', gap: 1 }}>
       {[1, 2, 3].map((n) => (
-        <Svg key={n} width={17} height={21} viewBox="0 0 16 20"><Path d="M8 1c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2.500-7C6 7 7 8 7 9c1.500-2 1.800-5 1-8z" fill={n <= heat ? C.chili : '#FFD684'} /></Svg>
+        <Svg key={n} width={17} height={21} viewBox="0 0 16 20"><Path d="M8 1c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2.500-7C6 7 7 8 7 9c1.500-2 1.800-5 1-8z" fill={n <= heat ? C.warn : C.tint} /></Svg>
       ))}
     </View>
   );
@@ -113,7 +113,7 @@ export default function CookingScreen() {
   const timerRow = (i: number) => {
     const left = timers[i] - now;
     return (
-      <View key={`t${i}`} style={[styles.timer, left <= 0 && { backgroundColor: C.chili }]}>
+      <View key={`t${i}`} style={[styles.timer, left <= 0 && { backgroundColor: C.cta }]}>
         <Icon name="clock" color={C.white} width={2.2} />
         <View style={{ flex: 1 }}>
           {i !== at && <Txt size={14} color={C.white} numberOfLines={1}>{dish.steps[i].title}</Txt>}
@@ -127,7 +127,7 @@ export default function CookingScreen() {
 
   const row = (i: number) => (
     <Tap key={i} accessibilityLabel={`${i < at ? 'Done' : 'Later'}: ${dish.steps[i].title}`} onPress={() => open(i)} style={[styles.row, i < at && { backgroundColor: C.soft }]}>
-      <View style={[styles.number, i < at && { backgroundColor: C.mango }]}>{i < at ? <Icon name="check" size={19} width={3} /> : <Txt weight="bold">{i + 1}</Txt>}</View>
+      <View style={[styles.number, i < at && { backgroundColor: C.accent }]}>{i < at ? <Icon name="check" size={19} width={3} /> : <Txt weight="bold">{i + 1}</Txt>}</View>
       <Txt size={17} weight="semibold" numberOfLines={1} style={{ flex: 1 }}>{dish.steps[i].title}</Txt>
       {dish.steps[i].minutes > 0 && <Txt size={15} color={C.muted}>{dish.steps[i].minutes} min</Txt>}
     </Tap>
@@ -145,7 +145,7 @@ export default function CookingScreen() {
           <DishPlate dish={dish} size={48} />
         </View>
         <View style={styles.progress}>
-          {dish.steps.map((_, i) => <View key={i} style={[styles.part, i <= at && { backgroundColor: i === at ? C.mango : C.ink }]} />)}
+          {dish.steps.map((_, i) => <View key={i} style={[styles.part, i <= at && { backgroundColor: i === at ? C.accent : C.ink }]} />)}
         </View>
       </View>
 
@@ -179,7 +179,7 @@ export default function CookingScreen() {
           {(!!step.ready || !!step.watch) && (
             <View style={styles.tips}>
               {!!step.ready && <><Txt weight="bold">It’s ready when</Txt><Txt style={{ marginTop: 1, lineHeight: 22 }}>{step.ready}</Txt></>}
-              {!!step.watch && <><Txt weight="bold" color={C.chili} style={{ marginTop: step.ready ? 10 : 0 }}>Watch out</Txt><Txt style={{ marginTop: 1, lineHeight: 22 }}>{step.watch}</Txt></>}
+              {!!step.watch && <><Txt weight="bold" color={C.cta} style={{ marginTop: step.ready ? 10 : 0 }}>Watch out</Txt><Txt style={{ marginTop: 1, lineHeight: 22 }}>{step.watch}</Txt></>}
             </View>
           )}
           {step.minutes > 0 && (end ? <View style={{ marginTop: 12 }}>{timerRow(at)}</View> : (
@@ -214,13 +214,13 @@ const styles = StyleSheet.create({
   part: { flex: 1, height: 8, borderRadius: 4, backgroundColor: C.line },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 60, paddingHorizontal: 14, borderRadius: 22 },
   number: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.line, alignItems: 'center', justifyContent: 'center' },
-  card: { padding: 18, borderRadius: 30, backgroundColor: C.mango, overflow: 'hidden' },
+  card: { padding: 18, borderRadius: 30, backgroundColor: C.page, overflow: 'hidden' },
   scene: { position: 'absolute', right: -22, top: -16 },
   title: { minHeight: 122, marginRight: 136, justifyContent: 'center' },
   heat: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8 },
   foods: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
   food: { flexDirection: 'row', alignItems: 'center', gap: 7, minHeight: 44, maxWidth: '100%', paddingLeft: 4, paddingRight: 13, borderRadius: 22, backgroundColor: C.white },
-  swap: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 18, backgroundColor: '#FFD684' },
+  swap: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 18, backgroundColor: C.tint },
   tips: { marginTop: 16, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 20, backgroundColor: C.white },
   timer: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 60, paddingLeft: 16, paddingRight: 8, borderRadius: 18, backgroundColor: C.ink },
   small: { minHeight: 44, paddingHorizontal: 14, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },

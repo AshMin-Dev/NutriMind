@@ -23,7 +23,7 @@ function Ring({ targets }: { targets: Targets }) {
   const energy = [targets.protein * 4, targets.carbs * 4, targets.fat * 9];
   const total = energy.reduce((a, b) => a + b, 0);
   const parts = energy.map((e, i) => ({
-    color: [C.chili, C.mango, C.ink][i],
+    color: [C.cta, C.accent, C.ink][i],
     length: (e / total) * around,
     start: (energy.slice(0, i).reduce((a, b) => a + b, 0) / total) * around,
   }));
@@ -99,7 +99,7 @@ export default function ProfileScreen() {
     <View style={styles.screen}>
       <ScrollView style={{ backgroundColor: C.white }}>
         {/* Keeps the area above mango when the page bounces. */}
-        <View style={{ position: 'absolute', top: -600, left: 0, right: 0, height: 600, backgroundColor: C.mango }} />
+        <View style={{ position: 'absolute', top: -600, left: 0, right: 0, height: 600, backgroundColor: C.page }} />
         <View style={[styles.top, { paddingTop: insets.top + 8 }]}>
           <View style={styles.head}>
             <Txt size={44} weight="bold" accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit style={{ flex: 1, letterSpacing: -1 }}>{profile.name || 'Hello'}</Txt>
@@ -120,8 +120,8 @@ export default function ProfileScreen() {
               <View style={styles.day}>
                 <Ring targets={targets} />
                 <View style={{ flex: 1, gap: 14 }}>
-                  <Macro label="Protein" eaten={today.protein} target={targets.protein} color={C.chili} />
-                  <Macro label="Carbs" eaten={today.carbs} target={targets.carbs} color={C.mango} />
+                  <Macro label="Protein" eaten={today.protein} target={targets.protein} color={C.cta} />
+                  <Macro label="Carbs" eaten={today.carbs} target={targets.carbs} color={C.accent} />
                   <Macro label="Fat" eaten={today.fat} target={targets.fat} color={C.ink} />
                 </View>
               </View>
@@ -141,14 +141,14 @@ export default function ProfileScreen() {
 
           <View style={styles.kitchen}>
             <Heading>Your kitchen</Heading>
-            <Tap onPress={() => setKitchenOpen(true)} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight="bold" color={C.chili}>Change</Txt></Tap>
+            <Tap onPress={() => setKitchenOpen(true)} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight="bold" color={C.cta}>Change</Txt></Tap>
           </View>
           <Row label="Cooking for" value={peopleText(kitchen.people)} />
           <Row label="Meals at home" value={`${kitchen.meals} a week`} />
           <Row label="Foods I avoid" value={profile.avoid.join(', ') || 'Nothing'} />
           <View style={styles.row}>
             <Txt size={17} color={C.muted} style={{ flex: 1 }}>Remind me before food runs out</Txt>
-            <Switch accessibilityLabel="Remind me before food runs out" value={reminder.on} onValueChange={reminder.set} trackColor={{ true: C.chili, false: C.line }} thumbColor={C.white} />
+            <Switch accessibilityLabel="Remind me before food runs out" value={reminder.on} onValueChange={reminder.set} trackColor={{ true: C.cta, false: C.line }} thumbColor={C.white} />
           </View>
           {reminder.on && (
             <>
@@ -159,7 +159,7 @@ export default function ProfileScreen() {
                 {WEEK.map(({ day, label, name }) => {
                   const on = profile.shopDays.includes(day);
                   return (
-                    <Tap key={day} accessibilityLabel={name} accessibilityState={{ selected: on }} onPress={() => savePrefs({ shopDays: on ? profile.shopDays.filter((d) => d !== day) : [...profile.shopDays, day] })} style={[styles.weekDay, on && { backgroundColor: C.mango, borderColor: C.ink }]}>
+                    <Tap key={day} accessibilityLabel={name} accessibilityState={{ selected: on }} onPress={() => savePrefs({ shopDays: on ? profile.shopDays.filter((d) => d !== day) : [...profile.shopDays, day] })} style={[styles.weekDay, on && { backgroundColor: C.page, borderColor: C.ink }]}>
                       <Txt size={15} weight="bold">{label}</Txt>
                     </Tap>
                   );
@@ -171,7 +171,7 @@ export default function ProfileScreen() {
 
           <View style={styles.kitchen}>
             <Heading>Your food</Heading>
-            <Tap onPress={() => router.push({ pathname: '/welcome', params: { edit: '1' } })} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight="bold" color={C.chili}>Change</Txt></Tap>
+            <Tap onPress={() => router.push({ pathname: '/welcome', params: { edit: '1' } })} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight="bold" color={C.cta}>Change</Txt></Tap>
           </View>
           <Row label="Feels like home" value={profile.home.join(', ') || 'A bit of everything'} />
           <Row label="I live in" value={profile.country || 'Not set'} />
@@ -185,9 +185,9 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   ate: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 30, marginBottom: 8 },
   add: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 44, paddingLeft: 12, paddingRight: 16, borderRadius: 22, backgroundColor: C.ink },
-  screen: { flex: 1, backgroundColor: C.mango },
+  screen: { flex: 1, backgroundColor: C.page },
   failed: { flex: 1, padding: 24, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
-  top: { paddingHorizontal: 20, paddingBottom: 24, backgroundColor: C.mango },
+  top: { paddingHorizontal: 20, paddingBottom: 24, backgroundColor: C.page },
   head: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   edit: { height: 44, paddingHorizontal: 20, borderRadius: 22, backgroundColor: C.ink, justifyContent: 'center' },
   stats: { flexDirection: 'row', gap: 12 },

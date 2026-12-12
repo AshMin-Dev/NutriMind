@@ -49,7 +49,7 @@ export function Txt({ size = 16, weight = 'regular', color = C.ink, style, ...re
     <Text
       maxFontSizeMultiplier={1.3}
       {...rest}
-      style={[{ fontFamily: F[weight], fontSize: size, lineHeight: Math.round(size * (size > 24 ? 1.1 : 1.3)), color }, style]}
+      style={[{ fontFamily: size >= 26 && (weight === 'bold' || weight === 'semibold') ? F.title : F[weight], fontSize: size, lineHeight: Math.round(size * (size > 24 ? 1.1 : 1.3)), color }, style]}
     />
   );
 }
@@ -62,7 +62,7 @@ export function Plate({ food, size, selected }: { food: { name: string; image?: 
   const ring = selected ? 4 : 1;
   const inner = size - 2 * Math.max(3, Math.round(size * 0.045)) - 2 * ring;
   return (
-    <View style={[styles.plate, { width: size, height: size, borderRadius: size / 2, borderWidth: ring, borderColor: selected ? C.chili : C.edge }]}>
+    <View style={[styles.plate, { width: size, height: size, borderRadius: size / 2, borderWidth: ring, borderColor: selected ? C.cta : C.edge }]}>
       {food.image ? (
         <Image source={food.image} style={{ width: inner, height: inner, borderRadius: inner / 2 }} contentFit="cover" />
       ) : (
@@ -149,7 +149,7 @@ export function BigButton({ label, onPress, disabled, tone = 'main', style }: { 
 export function RoundButton({ icon, label, onPress, disabled }: { icon: IconName; label: string; onPress: () => void; disabled?: boolean }) {
   return (
     <Tap accessibilityLabel={label} onPress={() => { feelTap(); onPress(); }} disabled={disabled} style={styles.round}>
-      <Icon name={icon} size={22} color={C.chili} width={2.6} />
+      <Icon name={icon} size={22} color={C.cta} width={2.6} />
     </Tap>
   );
 }
@@ -215,15 +215,15 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.7 },
   disabled: { opacity: 0.45 },
   plate: { backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
-  plateShadow: { boxShadow: '0px 11px 0px -3px #E79A0C' },
+  plateShadow: { boxShadow: '0px 14px 24px rgba(30, 42, 31, 0.18)' },
   choices: { marginBottom: 18 },
   choiceRow: { flexDirection: 'row', flexWrap: 'wrap', margin: -4 },
   choice: { minHeight: 52, paddingHorizontal: 6, borderRadius: 16, borderWidth: 2, borderColor: C.line, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
-  choiceOn: { borderColor: C.ink, backgroundColor: C.mango },
+  choiceOn: { borderColor: C.ink, backgroundColor: C.tint },
   chip: { height: 44, paddingHorizontal: 16, borderRadius: 22, borderWidth: 2, borderColor: C.line, backgroundColor: C.white, justifyContent: 'center' },
-  letter: { backgroundColor: C.mango, alignItems: 'center', justifyContent: 'center' },
+  letter: { backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' },
   bar: { width: '100%', backgroundColor: C.line, overflow: 'hidden' },
-  big: { minHeight: 56, borderRadius: 18, paddingHorizontal: 16, backgroundColor: C.chili, alignItems: 'center', justifyContent: 'center' },
+  big: { minHeight: 56, borderRadius: 18, paddingHorizontal: 16, backgroundColor: C.cta, alignItems: 'center', justifyContent: 'center' },
   bigDark: { backgroundColor: C.ink, minHeight: 48, borderRadius: 16 },
   bigPlain: { backgroundColor: C.white, borderWidth: 2, borderColor: C.ink },
   round: { width: 48, height: 48, borderRadius: 16, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' },
@@ -232,6 +232,6 @@ const styles = StyleSheet.create({
   sheetWrap: { flex: 1, justifyContent: 'flex-end' },
   grab: { height: 40, marginTop: -22, marginBottom: 0, marginHorizontal: -20, alignItems: 'center', justifyContent: 'center' },
   handle: { width: 40, height: 5, borderRadius: 3, backgroundColor: C.line },
-  dim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(42, 21, 16, 0.55)' },
+  dim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(30, 42, 31, 0.55)' },
   sheet: { backgroundColor: C.white, borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 24 },
 });

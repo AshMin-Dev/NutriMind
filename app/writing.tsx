@@ -57,8 +57,8 @@ export default function WritingScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, paddingHorizontal: 22, backgroundColor: C.mango },
+  screen: { flex: 1, paddingHorizontal: 22, backgroundColor: C.page },
   middle: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  plate: { boxShadow: '0px 0px 0px 10px #FFD684' },
+  plate: { boxShadow: '0px 0px 0px 10px #ECE5C8' },
   title: { marginTop: 40, marginBottom: 8, textAlign: 'center', letterSpacing: -0.7 },
 });

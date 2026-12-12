@@ -84,10 +84,10 @@ export function AskSheet({ dish, step, plates, onClose }: { dish: Dish; step: nu
         {!!busy && (
           <View style={styles.answer}>
             <Txt weight="bold">{busy}</Txt>
-            <View style={styles.wait}><ActivityIndicator color={C.chili} /><Txt>One moment…</Txt></View>
+            <View style={styles.wait}><ActivityIndicator color={C.cta} /><Txt>One moment…</Txt></View>
           </View>
         )}
-        {!!problem && <Txt color={C.chili} weight="semibold" style={{ marginBottom: 12 }}>{problem}</Txt>}
+        {!!problem && <Txt color={C.cta} weight="semibold" style={{ marginBottom: 12 }}>{problem}</Txt>}
         {answers.map((a, i) => <AskedCard key={list.length - i} dish={dish} asked={a} plates={plates} onUse={onClose} />)}
         {!busy && !answers.length && (
           <View style={styles.quick}>
@@ -108,12 +108,12 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 },
   close: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' },
   quick: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 14 },
-  chip: { minHeight: 44, paddingHorizontal: 16, borderRadius: 22, backgroundColor: C.mango, justifyContent: 'center' },
+  chip: { minHeight: 44, paddingHorizontal: 16, borderRadius: 22, backgroundColor: C.tint, justifyContent: 'center' },
   answer: { marginBottom: 12, padding: 16, borderRadius: 20, backgroundColor: C.soft },
   wait: { flexDirection: 'row', gap: 10, marginTop: 10 },
   swap: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 12 },
   used: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 12 },
   row: { flexDirection: 'row', gap: 8 },
   input: { flex: 1, height: 54, paddingHorizontal: 16, borderWidth: 2, borderColor: C.line, borderRadius: 18, fontFamily: F.medium, fontSize: 17, color: C.ink },
-  send: { width: 54, height: 54, borderRadius: 18, backgroundColor: C.chili, alignItems: 'center', justifyContent: 'center' },
+  send: { width: 54, height: 54, borderRadius: 18, backgroundColor: C.cta, alignItems: 'center', justifyContent: 'center' },
 });
