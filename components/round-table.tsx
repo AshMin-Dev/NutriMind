@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, withSpring, type SharedValue } from 'react-native-reanimated';
-import Svg, { Circle, Defs, Line, RadialGradient, Stop } from 'react-native-svg';
 
 import { C } from '@/constants/mango';
-import { useLift } from '@/utils/lift';
+import { mix, useLift } from '@/utils/lift';
 import type { Option } from '@/utils/options';
 
 import { DishPlate } from './mango';
@@ -33,8 +32,8 @@ function TablePlate({ option, i, p, ring, hidden, onPress }: { option: Option; i
   });
   return (
     // While the plate is lifted into the dish page, its place on the table stays empty.
-    <Animated.View style={[styles.plate, { width: ring.size, height: ring.size }, style, hidden && { visibility: 'hidden' } as object]}>
-      <Pressable accessibilityRole="button" accessibilityLabel={option.name} onPress={() => onPress(i)}>
+    <Animated.View style={[styles.plate, { width: ring.size, height: ring.size }, style]}>
+      <Pressable accessibilityRole="button" accessibilityLabel={option.name} onPress={() => onPress(i)} style={hidden && { opacity: 0 }}>
         <DishPlate dish={{ ...option, ingredients: option.foods.map((food) => ({ food })) }} size={ring.size} shadow />
       </Pressable>
     </Animated.View>
@@ -88,21 +87,13 @@ export function RoundTable({ menu, at, width, p, onTurn, onOpen }: { menu: Optio
 
   return (
     <View ref={box} style={{ height: 24 + size + 26 }} {...drag.panHandlers}>
-      <Animated.View pointerEvents="none" style={[styles.table, { width: tableR * 2, height: tableR * 2, left: ring.cx - tableR, top: ring.cy - tableR }, spin]}>
-        <Svg width={tableR * 2} height={tableR * 2}>
-          <Defs>
-            <RadialGradient id="wood" cx="50%" cy="50%" r="50%">
-              <Stop offset="0.55" stopColor={C.white} />
-              <Stop offset="1" stopColor={C.soft} />
-            </RadialGradient>
-          </Defs>
-          <Circle cx={tableR} cy={tableR} r={tableR} fill="url(#wood)" />
-          {Array.from({ length: 40 }, (_, n) => {
-            const a = (n * Math.PI * 2) / 40;
-            return <Line key={n} x1={tableR + Math.sin(a) * tableR * 0.74} y1={tableR - Math.cos(a) * tableR * 0.74} x2={tableR + Math.sin(a) * tableR * 0.98} y2={tableR - Math.cos(a) * tableR * 0.98} stroke={C.ink} strokeOpacity={0.035} strokeWidth={1.5} />;
-          })}
-          <Circle cx={tableR} cy={tableR} r={tableR - 140 * k} fill="none" stroke={C.ink} strokeOpacity={0.1} strokeWidth={1.5} strokeDasharray="6 7" />
-        </Svg>
+      {/* The table is drawn with plain shapes, not a picture: a picture this big would use too much memory on a phone. */}
+      <Animated.View pointerEvents="none" style={[styles.table, { width: tableR * 2, height: tableR * 2, left: ring.cx - tableR, top: ring.cy - tableR, backgroundColor: mix(C.soft, C.white, 0.6) }, spin]}>
+        {Array.from({ length: 20 }, (_, n) => (
+          <View key={n} style={[styles.grain, { height: tableR * 1.96, left: tableR - 0.75, top: tableR * 0.02, transform: [{ rotate: `${n * 9}deg` }] }]} />
+        ))}
+        <View style={[styles.ring, { width: tableR * 1.48, height: tableR * 1.48, left: tableR * 0.26, top: tableR * 0.26, backgroundColor: C.white }]} />
+        <View style={[styles.ring, styles.dashed, { width: (tableR - 140 * k) * 2, height: (tableR - 140 * k) * 2, left: 140 * k, top: 140 * k }]} />
       </Animated.View>
       {menu.map((option, i) => (
         <TablePlate key={option.id} option={option} i={i} p={p} ring={ring} hidden={lifted?.id === option.id} onPress={(n) => (n === at ? box.current?.measureInWindow((x, y) => onOpen(option, { x: x + ring.cx - size / 2, y: y + 24, size })) : turnTo(n))} />
@@ -112,6 +103,9 @@ export function RoundTable({ menu, at, width, p, onTurn, onOpen }: { menu: Optio
 }
 
 const styles = StyleSheet.create({
-  table: { position: 'absolute', borderRadius: 9999, overflow: 'hidden', boxShadow: '0px -18px 40px rgba(30, 42, 31, 0.08)' },
+  table: { position: 'absolute', borderRadius: 9999, overflow: 'hidden' },
+  grain: { position: 'absolute', width: 1.5, backgroundColor: 'rgba(30, 42, 31, 0.035)' },
+  ring: { position: 'absolute', borderRadius: 9999 },
+  dashed: { borderWidth: 1.5, borderStyle: 'dashed', borderColor: 'rgba(30, 42, 31, 0.1)' },
   plate: { position: 'absolute', left: 0, top: 0 },
 });
