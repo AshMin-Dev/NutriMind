@@ -4,7 +4,7 @@ import { s, type Draft } from './step';
 export const MORE: Draft[] = [
   {
     id: 'quesadilla', cuisine: 'Mexican', name: 'Chicken quesadilla', short: 'quesadilla', line: 'Crisp tortillas filled with chicken, pepper and melted cheese.', aliases: ['tortilla', 'Hähnchen', 'Käse', 'quick'],
-    image: require('../assets/dishes/quesadilla.webp'), minutes: 20, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A wide pan.',
+    minutes: 20, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A wide pan.',
     ingredients: 'tortilla 2, chicken 110, cheddar 45, bellpepper 0.5, onion 0.25, oil 2 tsp, paprika 0.5 tsp, cumin 0.5 tsp, chillipowder 0.25 tsp, salt 0.25 tsp',
     steps: [
       s('fry', 3, 8, 'Fry the filling', 'chicken bellpepper onion oil paprika cumin chillipowder salt', 'Cut the chicken, pepper and onion into thin strips. Fry the chicken in the oil for 5 minutes, then add the vegetables and spices.', 'The chicken is white inside and the pepper still has some bite.', 'Cut the chicken small, so it stays inside the tortilla.'),
@@ -14,7 +14,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'burrito', cuisine: 'Mexican', name: 'Bean burrito', short: 'burrito', line: 'A warm wrap with beans, rice, cheese and avocado.', aliases: ['wrap', 'tortilla', 'Bohnen', 'vegetarian'],
-    image: require('../assets/dishes/burrito.webp'), minutes: 30, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'A pan and a pot with a lid.',
+    minutes: 30, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'A pan and a pot with a lid.',
     ingredients: 'tortilla 2, kidneybeans 120, rice 35, cheddar 25, avocado 0.5, tomato 0.5, onion 0.25, garlic 1 cloves, oil 1 tsp, cumin 0.5 tsp, paprika 0.5 tsp, lime 0.25, salt 0.25 tsp',
     steps: [
       s('boil', 1, 12, 'Cook the rice', 'rice', 'Bring the rice to the boil with double the water, cover and use the lowest heat.', 'All the water is gone.', 'Rice from yesterday works too. Heat it until it steams.'),
@@ -25,7 +25,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'falafel', cuisine: 'Middle Eastern', name: 'Falafel plate', short: 'falafel', line: 'Crisp chickpea balls with yoghurt sauce and salad.', aliases: ['Kichererbsen', 'chickpeas', 'vegetarian'],
-    image: require('../assets/dishes/falafel.webp'), minutes: 35, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'A blender or fork and a pan.',
+    minutes: 35, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'A blender or fork and a pan.',
     ingredients: 'chickpeas 200, flour 18, onion 0.25, garlic 2 cloves, parsley 10, yoghurt 60, tomato 0.5, cucumber 0.25, lemon 0.25, oil 2 tbsp, cumin 1 tsp, corianderpowder 1 tsp, paprika 0.25 tsp, salt 0.5 tsp',
     steps: [
       s('mix', 0, 0, 'Make the mix', 'chickpeas flour onion garlic parsley cumin corianderpowder salt', 'Dry the drained chickpeas well. Blend them roughly with the onion, garlic, parsley, flour, spices and salt.', 'It is crumbly but holds when you press it.', 'Don’t blend it to a smooth paste, or they fall apart.'),
@@ -36,7 +36,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'hummus', cuisine: 'Middle Eastern', name: 'Hummus with warm bread', short: 'hummus', line: 'Creamy chickpeas with lemon, garlic and olive oil.', aliases: ['Kichererbsen', 'dip', 'vegan', 'no cooking'],
-    image: require('../assets/dishes/hummus.webp'), minutes: 15, when: ['breakfast', 'main'], contains: ['Gluten'], tools: 'A blender.',
+    minutes: 15, when: ['breakfast', 'main'], contains: ['Gluten'], tools: 'A blender.',
     ingredients: 'chickpeas 170, bread 90, lemon 0.5, garlic 0.5 cloves, parsley 2, oliveoil 1.5 tbsp, cumin 0.25 tsp, paprika 0.25 tsp, salt 0.25 tsp',
     steps: [
       s('boil', 2, 5, 'Warm the chickpeas', 'chickpeas', 'Heat the chickpeas in their water, then drain them and keep some of the water.', 'You can crush one with two fingers.', 'Warm chickpeas get much creamier.'),
@@ -46,7 +46,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'fattoush', cuisine: 'Middle Eastern', name: 'Fattoush salad', short: 'fattoush', line: 'A crunchy salad with toasted bread and lemon.', aliases: ['salad', 'Salat', 'light', 'vegan'],
-    image: require('../assets/dishes/fattoush.webp'), minutes: 20, when: ['main'], contains: ['Gluten'], tools: 'A pan and a big bowl.',
+    minutes: 20, when: ['main'], contains: ['Gluten'], tools: 'A pan and a big bowl.',
     ingredients: 'lettuce 0.5, tomato 1.5, cucumber 0.5, springonion 1, bread 80, chickpeas 80, parsley 6, lemon 0.5, oliveoil 1.5 tbsp, paprika 0.25 tsp, salt 0.25 tsp',
     steps: [
       s('fry', 2, 6, 'Toast the bread', 'bread', 'Tear thin bread into pieces and toast it in a third of the oil.', 'It is golden and crisp.', 'Old pita or any flatbread is perfect.'),
@@ -56,7 +56,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'kofta', cuisine: 'Middle Eastern', name: 'Beef kofta', short: 'kofta', line: 'Spiced minced beef skewers with yoghurt and bread.', aliases: ['kebab', 'Hackfleisch', 'grill', 'protein'],
-    image: require('../assets/dishes/kofta.webp'), minutes: 30, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A grill pan or wide pan.',
+    minutes: 30, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A grill pan or wide pan.',
     ingredients: 'mincedbeef 140, onion 0.25, parsley 6, garlic 1 cloves, tomato 1, yoghurt 60, bread 60, oil 1 tsp, cumin 0.75 tsp, corianderpowder 0.5 tsp, paprika 0.5 tsp, cinnamon 0.125 tsp, salt 0.5 tsp',
     steps: [
       s('mix', 0, 0, 'Mix the meat', 'mincedbeef onion parsley garlic cumin corianderpowder paprika cinnamon salt', 'Grate the onion and squeeze out the juice. Knead it into the meat with the chopped parsley, garlic, spices and salt for 2 minutes.', 'The meat is sticky and holds together.', 'Onion juice makes it fall apart, so squeeze well.'),
@@ -67,7 +67,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'koshari', cuisine: 'Middle Eastern', name: 'Koshari', short: 'koshari', line: 'Egypt’s favourite: rice, lentils and pasta with tomato sauce.', aliases: ['koshary', 'Linsen', 'Reis', 'Nudeln', 'cheap', 'vegan'],
-    image: require('../assets/dishes/koshari.webp'), minutes: 55, when: ['main'], contains: ['Gluten'], tools: 'Two pots and a pan.',
+    minutes: 55, when: ['main'], contains: ['Gluten'], tools: 'Two pots and a pan.',
     ingredients: 'rice 35, brownlentils 35, pasta 35, chickpeas 60, tinnedtomato 130, onion 1, garlic 2 cloves, oil 1.5 tbsp, vinegar 1 tbsp, cumin 0.75 tsp, chilliflakes 0.25 tsp, salt 0.5 tsp',
     steps: [
       s('fry', 2, 15, 'Crisp the onions', 'onion oil', 'Cut the onions into thin rings and fry them in the oil. Take them out and keep the oil.', 'They are dark gold and crisp.', 'The oil now tastes of onion. You need it for the sauce.'),
@@ -79,7 +79,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'shawarma', cuisine: 'Middle Eastern', name: 'Chicken shawarma wrap', short: 'shawarma', line: 'Spiced chicken, garlic yoghurt and salad in a warm wrap.', aliases: ['döner', 'wrap', 'kebab', 'Hähnchen', 'protein'],
-    image: require('../assets/dishes/shawarma.webp'), minutes: 35, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A wide pan.',
+    minutes: 35, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A wide pan.',
     ingredients: 'chicken 160, tortilla 2, yoghurt 70, cucumber 0.25, tomato 0.5, lettuce 0.125, garlic 2 cloves, lemon 0.25, oil 2 tsp, cumin 0.5 tsp, paprika 1 tsp, turmeric 0.25 tsp, cinnamon 0.125 tsp, salt 0.5 tsp',
     steps: [
       s('mix', 0, 15, 'Marinate the chicken', 'chicken lemon cumin paprika turmeric cinnamon', 'Cut the chicken into thin strips. Mix it with the spices, lemon juice, a third of the yoghurt and half of the salt.', 'Every strip is yellow and red.', 'Overnight in the fridge is even better.'),
@@ -90,7 +90,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'burger', cuisine: 'American', name: 'Cheeseburger', short: 'burger', line: 'A juicy beef burger with melted cheese.', aliases: ['hamburger', 'Hackfleisch', 'comfort', 'quick'],
-    image: require('../assets/dishes/burger.webp'), minutes: 20, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A heavy pan and a spatula.',
+    minutes: 20, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A heavy pan and a spatula.',
     ingredients: 'mincedbeef 140, bread 70, cheddar 25, lettuce 0.125, tomato 0.5, onion 0.25, mustard 1 tsp, oil 1 tsp, pepper 0.25 tsp, salt 0.25 tsp',
     steps: [
       s('mix', 0, 0, 'Shape the patties', 'mincedbeef', 'Form flat patties, a little wider than the bun, and press a small dent in the middle. Slice the vegetables.', 'They are about 1.5 cm thick.', 'Don’t knead the meat, or it gets tough.'),
@@ -101,7 +101,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'macncheese', cuisine: 'American', name: 'Mac and cheese', short: 'mac and cheese', line: 'Pasta in a thick, creamy cheese sauce.', aliases: ['pasta', 'Nudeln', 'Käse', 'comfort', 'quick'],
-    image: require('../assets/dishes/macncheese.webp'), minutes: 25, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'Two pots and a whisk.',
+    minutes: 25, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'Two pots and a whisk.',
     ingredients: 'pasta 85, cheddar 55, milk 150, butter 8, flour 8, mustard 0.5 tsp, pepper 0.25 tsp, salt 0.25 tsp',
     steps: [
       s('boil', 3, 9, 'Cook the pasta', 'pasta', 'Boil the pasta in salted water and drain it.', 'It still has a little bite.', 'It gets softer in the sauce.'),
@@ -112,7 +112,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'friedchicken', cuisine: 'American', name: 'Crispy fried chicken', short: 'fried chicken', line: 'Crunchy outside, juicy inside, with a warm potato salad.', aliases: ['Hähnchen', 'crispy', 'comfort'],
-    image: require('../assets/dishes/friedchicken.webp'), minutes: 45, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A deep pan, a pot and two bowls.',
+    minutes: 45, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A deep pan, a pot and two bowls.',
     ingredients: 'chicken 170, yoghurt 40, flour 35, potato 1.5, oil 2.5 tbsp, vinegar 2 tsp, mustard 1 tsp, paprika 1 tsp, pepper 0.5 tsp, bakingpowder 0.25 tsp, salt 0.75 tsp',
     steps: [
       s('boil', 2, 20, 'Boil the potatoes', 'potato', 'Boil the potatoes in pieces in salted water.', 'A knife slides in easily.', 'Start here.'),
@@ -124,7 +124,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'chicknoodle', cuisine: 'American', name: 'Chicken noodle soup', short: 'chicken soup', line: 'A warm bowl for cold days and tired evenings.', aliases: ['Hühnersuppe', 'soup', 'Suppe', 'Hähnchen', 'light'],
-    image: require('../assets/dishes/chicknoodle.webp'), minutes: 40, when: ['main'], contains: ['Meat', 'Eggs', 'Gluten'], tools: 'One big pot.',
+    minutes: 40, when: ['main'], contains: ['Meat', 'Eggs', 'Gluten'], tools: 'One big pot.',
     ingredients: 'chicken 130, eggnoodles 45, carrot 1, onion 0.5, garlic 1 cloves, ginger 5, parsley 4, oil 1 tsp, stock 1.5 tsp, pepper 0.25 tsp, lemon 0.125',
     steps: [
       s('fry', 2, 6, 'Soften the vegetables', 'onion carrot oil garlic ginger', 'Fry the chopped onion and sliced carrot in the oil. Add the garlic and ginger for the last minute.', 'The onion is soft, not brown.', 'Cut the carrot thin, so it cooks in time.'),
@@ -135,7 +135,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'grilledcheese', cuisine: 'American', name: 'Grilled cheese and tomato soup', short: 'grilled cheese', line: 'A crisp cheese sandwich to dip into tomato soup.', aliases: ['sandwich', 'toast', 'Käse', 'Suppe', 'quick'],
-    image: require('../assets/dishes/grilledcheese.webp'), minutes: 20, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'A pan and a small pot.',
+    minutes: 20, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'A pan and a small pot.',
     ingredients: 'bread 80, cheddar 45, butter 8, tinnedtomato 200, onion 0.25, garlic 1 cloves, milk 40, oil 1 tsp, stock 0.5 tsp, sugar 0.5 tsp',
     steps: [
       s('simmer', 2, 12, 'Make the soup', 'tinnedtomato onion garlic oil stock sugar', 'Fry the chopped onion and garlic in the oil for 3 minutes. Add the tomatoes, stock, sugar and 80 ml of water for each plate.', 'It is thick and no longer sour.', 'Blend it if you like it smooth.'),
@@ -146,7 +146,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'frenchtoast', cuisine: 'American', name: 'French toast', short: 'French toast', line: 'Old bread made golden, soft and sweet.', aliases: ['Arme Ritter', 'Brot', 'Eier', 'sweet'],
-    image: require('../assets/dishes/frenchtoast.webp'), minutes: 15, when: ['breakfast'], contains: ['Milk', 'Eggs', 'Gluten'], tools: 'A pan and a flat bowl.',
+    minutes: 15, when: ['breakfast'], contains: ['Milk', 'Eggs', 'Gluten'], tools: 'A pan and a flat bowl.',
     ingredients: 'bread 90, eggs 1.5, milk 60, butter 8, honey 2 tsp, cinnamon 0.25 tsp, salt 0.0625 tsp',
     steps: [
       s('mix', 0, 2, 'Soak the bread', 'eggs milk cinnamon salt bread', 'Beat the eggs, milk, cinnamon and salt. Lay the bread in it and turn it once.', 'The bread is heavy but does not break.', 'Bread from yesterday soaks better than fresh bread.'),
@@ -156,7 +156,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'scrambled', cuisine: 'American', name: 'Scrambled eggs on toast', short: 'scrambled eggs', line: 'Soft, creamy eggs on crisp toast.', aliases: ['Rührei', 'Eier', 'quick', 'protein'],
-    image: require('../assets/dishes/scrambled.webp'), minutes: 10, when: ['breakfast'], contains: ['Milk', 'Eggs', 'Gluten'], tools: 'A non-stick pan.',
+    minutes: 10, when: ['breakfast'], contains: ['Milk', 'Eggs', 'Gluten'], tools: 'A non-stick pan.',
     ingredients: 'eggs 3, bread 70, butter 8, milk 15, parsley 1, pepper 0.125 tsp, salt 0.125 tsp',
     steps: [
       s('mix', 0, 0, 'Beat the eggs', 'eggs milk salt pepper', 'Beat the eggs with the milk, salt and pepper. Toast the bread.', 'You see no streaks of white.', 'Toast first, the eggs don’t wait.'),
@@ -166,7 +166,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'avotoast', cuisine: 'American', name: 'Avocado toast', short: 'avocado toast', line: 'Crisp bread with avocado, lemon and a little chilli.', aliases: ['Brot', 'quick', 'vegan', 'light'],
-    image: require('../assets/dishes/avotoast.webp'), minutes: 8, when: ['breakfast'], contains: ['Gluten'], tools: 'A toaster or pan.',
+    minutes: 8, when: ['breakfast'], contains: ['Gluten'], tools: 'A toaster or pan.',
     ingredients: 'bread 90, avocado 1, lemon 0.25, chilliflakes 0.125 tsp, pepper 0.125 tsp, salt 0.125 tsp',
     steps: [
       s('fry', 2, 4, 'Toast the bread', 'bread', 'Toast the bread until it is really crisp.', 'It sounds hollow when you tap it.', 'Soft toast gets soggy.'),
@@ -175,7 +175,7 @@ export const MORE: Draft[] = [
   },
   {
     id: 'muesli', cuisine: 'German', name: 'Müsli with yoghurt', short: 'Müsli', line: 'Oats, yoghurt and fruit. No cooking at all.', aliases: ['muesli', 'Joghurt', 'Haferflocken', 'quick', 'no cooking'],
-    image: require('../assets/dishes/muesli.webp'), minutes: 5, when: ['breakfast'], contains: ['Milk', 'Nuts', 'Gluten'], tools: 'A bowl.',
+    minutes: 5, when: ['breakfast'], contains: ['Milk', 'Nuts', 'Gluten'], tools: 'A bowl.',
     ingredients: 'oats 55, yoghurt 180, banana 0.5, peanuts 10, honey 1 tsp, cinnamon 0.125 tsp',
     steps: [
       s('fry', 2, 3, 'Toast the oats', 'oats peanuts', 'Toast the oats and chopped nuts in a dry pan. You can skip this when you are in a hurry.', 'They smell nutty.', 'Keep stirring, oats burn fast.'),

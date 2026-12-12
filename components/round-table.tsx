@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { PanResponder, Pressable, StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withSpring, type SharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, withSpring, type SharedValue } from 'react-native-reanimated';
 import Svg, { Circle, Defs, Line, RadialGradient, Stop } from 'react-native-svg';
 
 import { C } from '@/constants/mango';
+import { useLift } from '@/utils/lift';
 import type { Option } from '@/utils/options';
 
 import { DishPlate } from './mango';
@@ -14,7 +15,7 @@ const SPRING = { damping: 20, stiffness: 160, mass: 0.9 };
 type Ring = { size: number; r: number; cx: number; cy: number };
 
 /** One plate on the turning table. It grows as it comes to the front. */
-function TablePlate({ option, i, p, ring, onPress }: { option: Option; i: number; p: SharedValue<number>; ring: Ring; onPress: (i: number) => void }) {
+function TablePlate({ option, i, p, ring, hidden, onPress }: { option: Option; i: number; p: SharedValue<number>; ring: Ring; hidden: boolean; onPress: (i: number) => void }) {
   const style = useAnimatedStyle(() => {
     const a = (i - p.value) * STEP;
     const c = Math.cos(a);
@@ -31,7 +32,8 @@ function TablePlate({ option, i, p, ring, onPress }: { option: Option; i: number
     };
   });
   return (
-    <Animated.View style={[styles.plate, { width: ring.size, height: ring.size }, style]}>
+    // While the plate is lifted into the dish page, its place on the table stays empty.
+    <Animated.View style={[styles.plate, { width: ring.size, height: ring.size }, style, hidden && { visibility: 'hidden' } as object]}>
       <Pressable accessibilityRole="button" accessibilityLabel={option.name} onPress={() => onPress(i)}>
         <DishPlate dish={{ ...option, ingredients: option.foods.map((food) => ({ food })) }} size={ring.size} shadow />
       </Pressable>
@@ -43,13 +45,14 @@ function TablePlate({ option, i, p, ring, onPress }: { option: Option; i: number
  * The lazy Susan: today's dishes as plates on a round table you turn with your thumb.
  * The dish in front is `at`; tapping it opens the dish, tapping a side plate turns it to the front.
  */
-export function RoundTable({ menu, at, width, onTurn, onOpen }: { menu: Option[]; at: number; width: number; onTurn: (i: number) => void; onOpen: (option: Option) => void }) {
+export function RoundTable({ menu, at, width, p, onTurn, onOpen }: { menu: Option[]; at: number; width: number; p: SharedValue<number>; onTurn: (i: number) => void; onOpen: (option: Option, from: { x: number; y: number; size: number }) => void }) {
   const k = width / 390;
   const size = Math.round(Math.min(250 * k, 280));
   const r = 400 * k;
   const ring: Ring = { size, r, cx: width / 2, cy: 24 + size / 2 + r };
   const tableR = 540 * k;
-  const p = useSharedValue(at);
+  const box = useRef<React.ComponentRef<typeof View>>(null);
+  const lifted = useLift();
   const last = menu.length - 1;
 
   // A new menu (another time, a new day) starts again at the first dish.
@@ -84,7 +87,7 @@ export function RoundTable({ menu, at, width, onTurn, onOpen }: { menu: Option[]
   const spin = useAnimatedStyle(() => ({ transform: [{ rotate: `${-p.value * STEP}rad` }] }));
 
   return (
-    <View style={{ height: 24 + size + 26 }} {...drag.panHandlers}>
+    <View ref={box} style={{ height: 24 + size + 26 }} {...drag.panHandlers}>
       <Animated.View pointerEvents="none" style={[styles.table, { width: tableR * 2, height: tableR * 2, left: ring.cx - tableR, top: ring.cy - tableR }, spin]}>
         <Svg width={tableR * 2} height={tableR * 2}>
           <Defs>
@@ -102,7 +105,7 @@ export function RoundTable({ menu, at, width, onTurn, onOpen }: { menu: Option[]
         </Svg>
       </Animated.View>
       {menu.map((option, i) => (
-        <TablePlate key={option.id} option={option} i={i} p={p} ring={ring} onPress={(n) => (n === at ? onOpen(option) : turnTo(n))} />
+        <TablePlate key={option.id} option={option} i={i} p={p} ring={ring} hidden={lifted?.id === option.id} onPress={(n) => (n === at ? box.current?.measureInWindow((x, y) => onOpen(option, { x: x + ring.cx - size / 2, y: y + 24, size })) : turnTo(n))} />
       ))}
     </View>
   );

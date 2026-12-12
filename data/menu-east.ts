@@ -4,7 +4,7 @@ import { s, type Draft } from './step';
 export const EAST: Draft[] = [
   {
     id: 'whitekarahi', cuisine: 'Pakistani', name: 'White chicken karahi', short: 'white karahi', line: 'Tender chicken in a creamy yoghurt and black pepper sauce.', aliases: ['malai', 'handi', 'Hähnchen'],
-    image: require('../assets/dishes/whitekarahi.webp'), minutes: 45, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A wide pan or wok with a lid.',
+    minutes: 45, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A wide pan or wok with a lid.',
     ingredients: 'chicken 200, yoghurt 80, cream 30, ginger 10, garlic 3 cloves, oil 1 tbsp, pepper 0.5 tsp, cumin 0.5 tsp, corianderpowder 0.5 tsp, garammasala 0.25 tsp, coriander 3, bread 80, salt 0.5 tsp',
     steps: [
       s('chop', 0, 0, 'Prepare', '', 'Grate the garlic and half of the ginger. Cut the rest of the ginger into thin sticks and the chicken into big pieces. Whisk the yoghurt until smooth.', 'The yoghurt has no lumps.', 'Take the yoghurt out of the fridge early. Cold yoghurt splits in a hot pan.'),
@@ -16,7 +16,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'keema', cuisine: 'Pakistani', name: 'Keema matar', short: 'keema', line: 'Spiced minced beef with sweet peas, quick and filling.', aliases: ['qeema', 'mince', 'Hackfleisch', 'Erbsen'],
-    image: require('../assets/dishes/keema.webp'), minutes: 35, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wide pan with a lid.',
+    minutes: 35, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wide pan with a lid.',
     ingredients: 'mincedbeef 130, peas 70, onion 0.75, tomato 1, ginger 8, garlic 2 cloves, oil 2 tsp, cumin 0.5 tsp, corianderpowder 1 tsp, turmeric 0.25 tsp, chillipowder 0.5 tsp, garammasala 0.25 tsp, coriander 3, bread 80, salt 0.5 tsp',
     steps: [
       s('fry', 2, 8, 'Brown the onion', 'onion oil cumin', 'Chop the onion small. Heat the oil, add the cumin for 10 seconds, then the onion. Chop the tomato while it fries.', 'The onion is golden brown.', 'Stir often near the end, it browns fast.'),
@@ -28,7 +28,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'aloogosht', cuisine: 'Pakistani', name: 'Aloo gosht', short: 'aloo gosht', line: 'Slow-cooked beef and potatoes in a thin, spicy sauce.', aliases: ['curry', 'stew', 'Rind', 'Kartoffeln'],
-    image: require('../assets/dishes/aloogosht.webp'), minutes: 100, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A heavy pot with a lid.',
+    minutes: 100, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A heavy pot with a lid.',
     ingredients: 'beef 150, potato 1.25, onion 1, tomato 1, yoghurt 30, ginger 8, garlic 3 cloves, oil 1 tbsp, chillipowder 0.75 tsp, turmeric 0.25 tsp, corianderpowder 1 tsp, garammasala 0.25 tsp, coriander 3, bread 60, salt 0.75 tsp',
     steps: [
       s('fry', 2, 10, 'Brown the onion', 'onion oil', 'Slice the onion thin and fry it in the oil. Cut the beef into bite-sized pieces and the tomato into cubes meanwhile.', 'The onion is an even brown.', 'This gives the sauce its colour, so take your time.'),
@@ -40,7 +40,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'alooparatha', cuisine: 'Pakistani', name: 'Aloo paratha', short: 'paratha', line: 'Flatbread filled with spiced potato, crisp on the outside.', aliases: ['bread', 'roti', 'Kartoffel', 'Brot'],
-    image: require('../assets/dishes/alooparatha.webp'), minutes: 45, when: ['breakfast', 'main'], contains: ['Gluten', 'Milk'], tools: 'A pot, a flat pan and a rolling pin.',
+    minutes: 45, when: ['breakfast', 'main'], contains: ['Gluten', 'Milk'], tools: 'A pot, a flat pan and a rolling pin.',
     ingredients: 'flour 100, potato 1.25, onion 0.25, yoghurt 60, oil 1 tbsp, cumin 0.5 tsp, chillipowder 0.25 tsp, coriander 4, salt 0.5 tsp',
     steps: [
       s('boil', 2, 20, 'Boil the potatoes', 'potato', 'Cut the potatoes into pieces and boil them until soft. Drain them well and let the steam go.', 'A knife slides in easily.', 'Wet potatoes make a sticky filling that tears the dough.'),
@@ -52,7 +52,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'butterchicken', cuisine: 'Indian', name: 'Butter chicken', short: 'butter chicken', line: 'Soft chicken in a silky tomato, butter and cream sauce.', aliases: ['murgh makhani', 'curry', 'Hähnchen'],
-    image: require('../assets/dishes/butterchicken.webp'), minutes: 50, when: ['main'], contains: ['Meat', 'Milk'], tools: 'A wide pan and a pot with a lid.',
+    minutes: 50, when: ['main'], contains: ['Meat', 'Milk'], tools: 'A wide pan and a pot with a lid.',
     ingredients: 'chicken 170, yoghurt 40, tinnedtomato 150, butter 15, cream 30, rice 70, ginger 6, garlic 2 cloves, oil 1 tsp, paprika 1 tsp, chillipowder 0.25 tsp, cumin 0.5 tsp, garammasala 0.5 tsp, sugar 0.5 tsp, salt 0.5 tsp',
     steps: [
       s('mix', 0, 15, 'Marinate the chicken', 'chicken yoghurt paprika chillipowder cumin', 'Cut the chicken into bite-sized pieces. Mix it with the yoghurt, paprika, chilli, cumin and half of the salt.', 'Every piece is coated.', 'An hour in the fridge is even better.'),
@@ -64,7 +64,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'tikkamasala', cuisine: 'Indian', name: 'Chicken tikka masala', short: 'tikka masala', line: 'Charred chicken in a rich, spiced onion and tomato sauce.', aliases: ['curry', 'Hähnchen'],
-    image: require('../assets/dishes/tikkamasala.webp'), minutes: 55, when: ['main'], contains: ['Meat', 'Milk'], tools: 'An oven tray or pan, a wide pan and a pot with a lid.',
+    minutes: 55, when: ['main'], contains: ['Meat', 'Milk'], tools: 'An oven tray or pan, a wide pan and a pot with a lid.',
     ingredients: 'chicken 170, yoghurt 50, tinnedtomato 130, onion 0.75, cream 25, rice 70, ginger 8, garlic 3 cloves, oil 1 tbsp, paprika 1 tsp, cumin 0.5 tsp, corianderpowder 1 tsp, turmeric 0.25 tsp, chillipowder 0.5 tsp, garammasala 0.5 tsp, coriander 3, salt 0.5 tsp',
     steps: [
       s('mix', 0, 15, 'Marinate the chicken', 'chicken yoghurt paprika chillipowder', 'Cut the chicken into big cubes and mix it with the yoghurt, paprika, chilli, half of the garlic and ginger and a little salt.', 'Every piece is red and coated.', 'Heat the oven grill to the highest setting meanwhile.'),
@@ -76,7 +76,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'aloomatar', cuisine: 'Indian', name: 'Aloo matar', short: 'aloo matar', line: 'Potatoes and peas in a simple tomato curry.', aliases: ['potato', 'peas', 'Kartoffeln', 'Erbsen', 'vegan'],
-    image: require('../assets/dishes/aloomatar.webp'), minutes: 35, when: ['main'], contains: ['Gluten'], tools: 'A wide pan with a lid.',
+    minutes: 35, when: ['main'], contains: ['Gluten'], tools: 'A wide pan with a lid.',
     ingredients: 'potato 2, peas 100, onion 0.75, tomato 1.5, ginger 6, garlic 2 cloves, oil 1 tbsp, cumin 0.5 tsp, turmeric 0.25 tsp, corianderpowder 1 tsp, chillipowder 0.25 tsp, garammasala 0.25 tsp, coriander 3, bread 60, salt 0.5 tsp',
     steps: [
       s('fry', 2, 8, 'Fry the onion', 'onion oil cumin', 'Chop the onion. Heat the oil, add the cumin for 10 seconds, then the onion. Peel the potatoes and cut them into small cubes meanwhile.', 'The onion is golden.', 'Small cubes, about 2 cm, cook quickly.'),
@@ -88,7 +88,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'rajma', cuisine: 'Indian', name: 'Rajma chawal', short: 'rajma', line: 'Kidney beans in a thick, spiced sauce with white rice.', aliases: ['beans', 'Kidneybohnen', 'Reis', 'vegan'],
-    image: require('../assets/dishes/rajma.webp'), minutes: 40, when: ['main'], contains: [], tools: 'A wide pan and a pot with a lid.',
+    minutes: 40, when: ['main'], contains: [], tools: 'A wide pan and a pot with a lid.',
     ingredients: 'kidneybeans 180, rice 75, onion 0.75, tomato 1.5, ginger 8, garlic 2 cloves, oil 1 tbsp, cumin 0.5 tsp, corianderpowder 1 tsp, turmeric 0.25 tsp, chillipowder 0.5 tsp, garammasala 0.5 tsp, coriander 3, salt 0.5 tsp',
     steps: [
       s('fry', 2, 10, 'Brown the onion', 'onion oil cumin', 'Heat the oil with the cumin for 10 seconds, then fry the finely chopped onion.', 'The onion is deep golden.', 'Use tinned, cooked beans. Dry kidney beans are poisonous until they are soaked and boiled hard.'),
@@ -100,7 +100,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'dalmakhani', cuisine: 'Indian', name: 'Dal makhani', short: 'dal makhani', line: 'Black lentils cooked slowly with butter and cream.', aliases: ['daal', 'lentils', 'Linsen'],
-    image: require('../assets/dishes/dalmakhani.webp'), minutes: 80, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'A heavy pot with a lid.',
+    minutes: 80, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'A heavy pot with a lid.',
     ingredients: 'blacklentils 65, kidneybeans 50, tinnedtomato 100, butter 12, cream 25, ginger 8, garlic 3 cloves, chillipowder 0.5 tsp, cumin 0.5 tsp, garammasala 0.5 tsp, bread 70, salt 0.5 tsp',
     steps: [
       s('boil', 2, 40, 'Boil the lentils', 'blacklentils', 'Wash the lentils and boil them in 400 ml of water for each plate, half covered.', 'You can crush a lentil with two fingers.', 'Whole Indian urad lentils need a night in water and longer cooking.'),
@@ -111,7 +111,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'eggcurry', cuisine: 'Indian', name: 'Egg curry', short: 'egg curry', line: 'Boiled eggs in a red onion and tomato sauce.', aliases: ['anda', 'Eier', 'cheap'],
-    image: require('../assets/dishes/eggcurry.webp'), minutes: 35, when: ['main'], contains: ['Eggs'], tools: 'A small pot, a pan and a pot with a lid.',
+    minutes: 35, when: ['main'], contains: ['Eggs'], tools: 'A small pot, a pan and a pot with a lid.',
     ingredients: 'eggs 2, rice 75, onion 1, tomato 1.5, ginger 6, garlic 2 cloves, oil 1 tbsp, cumin 0.5 tsp, turmeric 0.25 tsp, corianderpowder 1 tsp, chillipowder 0.5 tsp, garammasala 0.25 tsp, coriander 3, salt 0.5 tsp',
     steps: [
       s('boil', 2, 9, 'Boil the eggs', 'eggs', 'Put the eggs into boiling water. Then cool them in cold water and peel them.', 'They peel easily and the yolk is firm.', 'Cold water right away stops a grey ring around the yolk.'),
@@ -123,7 +123,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'khichdi', cuisine: 'Indian', name: 'Khichdi', short: 'khichdi', line: 'Rice and lentils in one pot, soft, mild and comforting.', aliases: ['rice', 'lentils', 'Reis', 'Linsen', 'one pot'],
-    image: require('../assets/dishes/khichdi.webp'), minutes: 35, when: ['main'], contains: ['Milk'], tools: 'One pot with a lid.',
+    minutes: 35, when: ['main'], contains: ['Milk'], tools: 'One pot with a lid.',
     ingredients: 'rice 55, redlentils 45, onion 0.5, carrot 0.5, peas 40, ginger 5, butter 2 tsp, oil 1 tsp, cumin 0.5 tsp, turmeric 0.25 tsp, salt 0.5 tsp',
     steps: [
       s('chop', 0, 0, 'Wash and chop', '', 'Wash the rice and lentils together until the water is almost clear. Chop the onion and carrot small and grate the ginger.', 'The water is no longer milky.', 'Unwashed lentils foam and boil over.'),
@@ -134,7 +134,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'kungpao', cuisine: 'Chinese', name: 'Kung pao chicken', short: 'kung pao', line: 'Chicken and peanuts in a sweet, sour and hot sauce.', aliases: ['stir fry', 'Hähnchen', 'Erdnüsse'],
-    image: require('../assets/dishes/kungpao.webp'), minutes: 30, when: ['main'], contains: ['Meat', 'Nuts', 'Gluten'], tools: 'A wok or wide pan and a pot with a lid.',
+    minutes: 30, when: ['main'], contains: ['Meat', 'Nuts', 'Gluten'], tools: 'A wok or wide pan and a pot with a lid.',
     ingredients: 'chicken 160, peanuts 20, bellpepper 0.5, springonion 2, rice 75, ginger 6, garlic 2 cloves, oil 1 tbsp, soysauce 1.5 tbsp, vinegar 2 tsp, sugar 1.5 tsp, chilliflakes 0.5 tsp',
     steps: [
       s('boil', 1, 12, 'Cook the rice', 'rice', 'Wash the rice, bring it to the boil with 150 ml of water for each plate, cover and use the lowest heat.', 'All the water is gone.', 'Start here, the rest is very fast.'),
@@ -146,7 +146,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'sweetsour', cuisine: 'Chinese', name: 'Sweet and sour chicken', short: 'sweet and sour chicken', line: 'Chicken and peppers in a bright, sticky sauce.', aliases: ['süß sauer', 'Hähnchen', 'stir fry'],
-    image: require('../assets/dishes/sweetsour.webp'), minutes: 35, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wok or wide pan and a pot with a lid.',
+    minutes: 35, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wok or wide pan and a pot with a lid.',
     ingredients: 'chicken 160, flour 15, bellpepper 0.75, onion 0.5, rice 75, oil 1.5 tbsp, tomatopaste 1 tbsp, vinegar 1.5 tbsp, sugar 1 tbsp, soysauce 2 tsp, garlic 1 cloves, salt 0.25 tsp',
     steps: [
       s('boil', 1, 12, 'Cook the rice', 'rice', 'Wash the rice, bring it to the boil with 150 ml of water for each plate, cover and use the lowest heat.', 'All the water is gone.', 'Keep the lid on.'),
@@ -158,7 +158,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'mapotofu', cuisine: 'Chinese', name: 'Mapo tofu', short: 'mapo tofu', line: 'Soft tofu and beef in a hot, deep red sauce.', aliases: ['spicy', 'Hackfleisch'],
-    image: require('../assets/dishes/mapotofu.webp'), minutes: 25, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wide pan and a pot with a lid.',
+    minutes: 25, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wide pan and a pot with a lid.',
     ingredients: 'tofu 180, mincedbeef 60, springonion 1, rice 75, garlic 2 cloves, ginger 5, oil 2 tsp, misopaste 1 tbsp, chilliflakes 1 tsp, soysauce 2 tsp, sugar 0.5 tsp, flour 4',
     steps: [
       s('boil', 1, 12, 'Cook the rice', 'rice', 'Wash the rice, bring it to the boil with 150 ml of water for each plate, cover and use the lowest heat.', 'All the water is gone.', 'Keep the lid on.'),
@@ -170,7 +170,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'tomatoegg', cuisine: 'Chinese', name: 'Tomato and egg', short: 'tomato and egg', line: 'Soft eggs in a sweet tomato sauce, ready in minutes.', aliases: ['Eier', 'Tomaten', 'cheap', 'quick'],
-    image: require('../assets/dishes/tomatoegg.webp'), minutes: 20, when: ['main'], contains: ['Eggs', 'Gluten'], tools: 'A wide pan and a pot with a lid.',
+    minutes: 20, when: ['main'], contains: ['Eggs', 'Gluten'], tools: 'A wide pan and a pot with a lid.',
     ingredients: 'eggs 3, tomato 2, springonion 1, rice 75, oil 1 tbsp, sugar 1 tsp, soysauce 1 tsp, salt 0.25 tsp',
     steps: [
       s('boil', 1, 12, 'Cook the rice', 'rice', 'Wash the rice, bring it to the boil with 150 ml of water for each plate, cover and use the lowest heat.', 'All the water is gone.', 'Start here, the rest takes 8 minutes.'),
@@ -181,7 +181,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'beefbroccoli', cuisine: 'Chinese', name: 'Beef with broccoli', short: 'beef and broccoli', line: 'Thin beef and crisp broccoli in a garlic soy sauce.', aliases: ['stir fry', 'Rind', 'Brokkoli', 'protein'],
-    image: require('../assets/dishes/beefbroccoli.webp'), minutes: 25, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wok or wide pan and a pot with a lid.',
+    minutes: 25, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wok or wide pan and a pot with a lid.',
     ingredients: 'beef 160, broccoli 180, rice 75, garlic 3 cloves, ginger 6, oil 1 tbsp, soysauce 1.5 tbsp, sugar 1 tsp, flour 5, pepper 0.25 tsp',
     steps: [
       s('boil', 1, 12, 'Cook the rice', 'rice', 'Wash the rice, bring it to the boil with 150 ml of water for each plate, cover and use the lowest heat.', 'All the water is gone.', 'Keep the lid on.'),
@@ -193,7 +193,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'tomyum', cuisine: 'Thai', name: 'Tom yum soup', short: 'tom yum', line: 'A hot and sour soup with prawns and mushrooms.', aliases: ['soup', 'Garnelen', 'Suppe', 'spicy'],
-    image: require('../assets/dishes/tomyum.webp'), minutes: 25, when: ['main'], contains: ['Fish', 'Gluten'], tools: 'One pot.',
+    minutes: 25, when: ['main'], contains: ['Fish', 'Gluten'], tools: 'One pot.',
     ingredients: 'prawns 130, mushroom 80, tomato 1, lime 1, coconutmilk 50, ricenoodles 50, ginger 10, garlic 1 cloves, springonion 1, coriander 4, fishsauce 1 tbsp, soysauce 1 tsp, chilliflakes 0.5 tsp, sugar 0.5 tsp',
     steps: [
       s('boil', 2, 8, 'Make the broth', 'ginger garlic chilliflakes sugar', 'Simmer 400 ml of water for each plate with sliced ginger, crushed garlic, chilli, sugar and a strip of lime peel.', 'It smells fresh and hot.', 'If you find lemongrass and lime leaves, add them here.'),
@@ -204,7 +204,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'padkrapow', cuisine: 'Thai', name: 'Thai basil beef', short: 'pad kra pao', line: 'Minced beef with garlic and basil, topped with a fried egg.', aliases: ['pad krapow', 'Hackfleisch', 'quick', 'spicy'],
-    image: require('../assets/dishes/padkrapow.webp'), minutes: 20, when: ['main'], contains: ['Meat', 'Fish', 'Eggs', 'Gluten'], tools: 'A wide pan and a pot with a lid.',
+    minutes: 20, when: ['main'], contains: ['Meat', 'Fish', 'Eggs', 'Gluten'], tools: 'A wide pan and a pot with a lid.',
     ingredients: 'mincedbeef 120, eggs 1, rice 75, basil 10, garlic 4 cloves, onion 0.25, oil 2 tsp, chilliflakes 0.5 tsp, soysauce 2 tsp, fishsauce 1 tsp, sugar 0.5 tsp',
     steps: [
       s('boil', 1, 12, 'Cook the rice', 'rice', 'Wash the rice, bring it to the boil with 150 ml of water for each plate, cover and use the lowest heat.', 'All the water is gone.', 'Start here.'),
@@ -215,7 +215,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'massaman', cuisine: 'Thai', name: 'Massaman curry', short: 'massaman', line: 'Mild, sweet curry with beef, potatoes and peanuts.', aliases: ['curry', 'Rind', 'Kokos'],
-    image: require('../assets/dishes/massaman.webp'), minutes: 90, when: ['main'], contains: ['Meat', 'Fish', 'Nuts'], tools: 'A heavy pot with a lid.',
+    minutes: 90, when: ['main'], contains: ['Meat', 'Fish', 'Nuts'], tools: 'A heavy pot with a lid.',
     ingredients: 'beef 140, potato 1.5, onion 0.5, coconutmilk 130, peanuts 12, rice 50, garlic 2 cloves, ginger 8, oil 1 tsp, currypowder 1.5 tsp, cinnamon 0.25 tsp, chilliflakes 0.25 tsp, fishsauce 2 tsp, sugar 1 tsp, lime 0.25',
     steps: [
       s('fry', 3, 8, 'Brown the beef', 'beef oil', 'Cut the beef into cubes and brown it in the oil on all sides.', 'It has a dark crust.', 'Leave space between the pieces.'),
@@ -227,7 +227,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'greencurry', cuisine: 'Thai', name: 'Thai green curry', short: 'green curry', line: 'Chicken and vegetables in a fresh, hot coconut sauce.', aliases: ['curry', 'Kokos', 'Hähnchen'],
-    image: require('../assets/dishes/greencurry.webp'), minutes: 35, when: ['main'], contains: ['Meat', 'Fish'], tools: 'A blender or knife, a wide pan and a pot with a lid.',
+    minutes: 35, when: ['main'], contains: ['Meat', 'Fish'], tools: 'A blender or knife, a wide pan and a pot with a lid.',
     ingredients: 'chicken 150, coconutmilk 130, bellpepper 0.5, courgette 0.5, rice 70, coriander 12, basil 5, springonion 2, ginger 10, garlic 2 cloves, lime 0.5, oil 1 tsp, cumin 0.25 tsp, chilliflakes 0.5 tsp, fishsauce 2 tsp, sugar 1 tsp',
     steps: [
       s('boil', 1, 12, 'Cook the rice', 'rice', 'Wash the rice, bring it to the boil with 150 ml of water for each plate, cover and use the lowest heat.', 'All the water is gone.', 'Keep the lid on.'),
@@ -239,7 +239,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'katsucurry', cuisine: 'Japanese', name: 'Katsu curry', short: 'katsu curry', line: 'Crisp chicken with rice and a mild, thick curry sauce.', aliases: ['Hähnchen', 'curry', 'Schnitzel'],
-    image: require('../assets/dishes/katsucurry.webp'), minutes: 50, when: ['main'], contains: ['Meat', 'Eggs', 'Gluten', 'Milk'], tools: 'A pot, a wide pan and a pot with a lid for the rice.',
+    minutes: 50, when: ['main'], contains: ['Meat', 'Eggs', 'Gluten', 'Milk'], tools: 'A pot, a wide pan and a pot with a lid for the rice.',
     ingredients: 'chicken 140, breadcrumbs 25, flour 12, eggs 0.5, rice 70, carrot 0.5, onion 0.5, butter 8, oil 1.5 tbsp, currypowder 1.5 tsp, soysauce 2 tsp, honey 1 tsp, stock 1 tsp, salt 0.25 tsp',
     steps: [
       s('fry', 2, 8, 'Start the sauce', 'butter onion carrot', 'Melt the butter and fry the sliced onion and carrot.', 'The onion is soft and golden.', 'Thin slices cook faster.'),
@@ -251,7 +251,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'oyakodon', cuisine: 'Japanese', name: 'Oyakodon', short: 'oyakodon', line: 'Chicken and soft egg over rice, sweet and salty.', aliases: ['rice bowl', 'Hähnchen', 'Eier', 'quick'],
-    image: require('../assets/dishes/oyakodon.webp'), minutes: 25, when: ['main'], contains: ['Meat', 'Eggs', 'Gluten'], tools: 'A small pan with a lid and a pot for the rice.',
+    minutes: 25, when: ['main'], contains: ['Meat', 'Eggs', 'Gluten'], tools: 'A small pan with a lid and a pot for the rice.',
     ingredients: 'chicken 130, eggs 2, onion 0.5, rice 80, springonion 0.5, soysauce 1.5 tbsp, sugar 2 tsp, stock 0.5 tsp',
     steps: [
       s('boil', 1, 12, 'Cook the rice', 'rice', 'Wash the rice, bring it to the boil with 150 ml of water for each plate, cover and use the lowest heat.', 'All the water is gone.', 'Let it rest for 5 minutes.'),
@@ -262,7 +262,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'gyudon', cuisine: 'Japanese', name: 'Gyudon beef bowl', short: 'gyudon', line: 'Thin beef and sweet onions over warm rice.', aliases: ['rice bowl', 'Rind', 'quick'],
-    image: require('../assets/dishes/gyudon.webp'), minutes: 25, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wide pan and a pot with a lid.',
+    minutes: 25, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wide pan and a pot with a lid.',
     ingredients: 'beef 150, onion 1, rice 85, ginger 5, oil 1 tsp, soysauce 2 tbsp, sugar 2 tsp, stock 0.5 tsp',
     steps: [
       s('boil', 1, 12, 'Cook the rice', 'rice', 'Wash the rice, bring it to the boil with 150 ml of water for each plate, cover and use the lowest heat.', 'All the water is gone.', 'Keep the lid on.'),
@@ -273,7 +273,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'yakisoba', cuisine: 'Japanese', name: 'Yakisoba', short: 'yakisoba', line: 'Fried noodles with pork, cabbage and a sweet, dark sauce.', aliases: ['noodles', 'Nudeln', 'stir fry'],
-    image: require('../assets/dishes/yakisoba.webp'), minutes: 25, when: ['main'], contains: ['Meat', 'Pork', 'Eggs', 'Gluten'], tools: 'A wok or wide pan and a pot.',
+    minutes: 25, when: ['main'], contains: ['Meat', 'Pork', 'Eggs', 'Gluten'], tools: 'A wok or wide pan and a pot.',
     ingredients: 'eggnoodles 85, pork 100, cabbage 120, carrot 0.5, onion 0.25, oil 1 tbsp, soysauce 1.5 tbsp, tomatopaste 1 tsp, vinegar 1 tsp, sugar 1.5 tsp',
     steps: [
       s('boil', 3, 4, 'Cook the noodles', 'eggnoodles', 'Boil the noodles for a minute less than the packet says. Rinse them with cold water.', 'They are still a bit firm.', 'Rinsing stops them from sticking.'),
@@ -285,7 +285,7 @@ export const EAST: Draft[] = [
   },
   {
     id: 'misosoup', cuisine: 'Japanese', name: 'Miso soup with tofu', short: 'miso soup', line: 'A light, salty soup, warm and ready in ten minutes.', aliases: ['soup', 'Suppe', 'light', 'quick'],
-    image: require('../assets/dishes/misosoup.webp'), minutes: 12, when: ['breakfast', 'main'], contains: ['Gluten'], tools: 'One small pot.',
+    minutes: 12, when: ['breakfast', 'main'], contains: ['Gluten'], tools: 'One small pot.',
     ingredients: 'tofu 130, misopaste 1.5 tbsp, springonion 1, spinach 40, mushroom 40, stock 0.5 tsp',
     steps: [
       s('simmer', 2, 5, 'Make the broth', 'stock mushroom', 'Bring 350 ml of water for each plate to a simmer with the stock and sliced mushrooms.', 'The mushrooms are soft.', 'If you have dashi powder, use it instead of the stock.'),

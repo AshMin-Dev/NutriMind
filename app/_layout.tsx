@@ -43,7 +43,8 @@ export default function RootLayout() {
               <Stack.Screen name="writing" options={{ animation: 'fade' }} />
               <Stack.Screen name="add-food" />
               <Stack.Screen name="edit-profile" />
-              <Stack.Screen name="dish/[id]" />
+              {/* The dish page draws over Today, so the plate can lift off the table into it. */}
+              <Stack.Screen name="dish/[id]" options={{ presentation: 'transparentModal', animation: 'none' }} />
               <Stack.Screen name="cooking/[id]" options={{ animation: 'fade' }} />
               <Stack.Screen name="enjoy" options={{ animation: 'fade', gestureEnabled: false }} />
             </Stack>

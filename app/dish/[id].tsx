@@ -1,13 +1,17 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import type { NavigationProp, ParamListBase } from '@react-navigation/native';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { confirm } from '../../utils/say';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AskedCard, AskSheet } from '@/components/ask-sheet';
-import { BigButton, DishPlate, Fact, Heading, Icon, Plate, Stepper, Tap, Txt } from '@/components/mango';
-import { C } from '@/constants/mango';
+import { BigButton, DishPlate, Heading, Icon, Plate, Stepper, Tap, Txt } from '@/components/mango';
+import { C, F } from '@/constants/mango';
 import { useCook } from '@/context/cook';
+import { DISH_COLOURS } from '@/data/dishes';
+import { getLift, mix, setLift } from '@/utils/lift';
 import { useMe } from '@/context/me';
 import { usePantry } from '@/context/pantry';
 import { needsFor, toBuy, type Need } from '@/utils/dishes';
@@ -17,6 +21,9 @@ const status = (n: Need) =>
   n.state === 'home' ? 'At home'
     : n.state === 'other' ? 'At home, check the amount'
       : n.have > 0 ? `Only ${formatAmount(n.have, n.food.unit)} at home` : 'To buy';
+
+const PLATE = 250;
+const OPEN = { duration: 500, easing: Easing.bezier(0.2, 0.8, 0.2, 1) };
 
 export default function DishScreen() {
   const router = useRouter();
@@ -28,6 +35,45 @@ export default function DishScreen() {
   const [plates, setPlates] = useState(kitchen.people);
   const [busy, setBusy] = useState(false);
   const [asking, setAsking] = useState(false);
+  const navigation = useNavigation<NavigationProp<ParamListBase>>();
+  const { width: screen } = useWindowDimensions();
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+
+  // The plate flies up from the table (or just appears, when the dish was opened from somewhere else).
+  const plateTop = insets.top + 56;
+  const plateLeft = (screen - PLATE) / 2;
+  const [from] = useState(() => {
+    const lift = getLift();
+    return lift?.id === id ? lift : null;
+  });
+  const open = useSharedValue(0);
+  useEffect(() => { open.set(withTiming(1, OPEN)); }, [open]);
+  // However the page closes, the plate is back on the table afterwards.
+  useEffect(() => () => setLift(null), []);
+  const plateStyle = useAnimatedStyle(() => {
+    const k = 1 - open.value;
+    if (!from) return { opacity: open.value, transform: [{ translateY: k * 40 }, { scale: 1 - k * 0.1 }] };
+    const scale = from.size / PLATE;
+    return { transform: [
+      { translateX: k * (from.x - plateLeft) },
+      { translateY: k * (from.y - plateTop + (from.size - PLATE) / 2) },
+      { scale: scale + (1 - scale) * open.value },
+    ] };
+  });
+  const fade = useAnimatedStyle(() => ({ opacity: open.value }));
+  const rise = useAnimatedStyle(() => ({ opacity: open.value, transform: [{ translateY: (1 - open.value) * 260 }] }));
+
+  // Going back plays the same move in reverse: the plate lands on the table again.
+  const closing = useRef(false);
+  useEffect(() => navigation.addListener('beforeRemove', (e) => {
+    const back = e.data.action.type === 'GO_BACK' || e.data.action.type === 'POP';
+    if (closing.current || !back) { setLift(null); return; }
+    e.preventDefault();
+    closing.current = true;
+    scroll.current?.scrollTo({ y: 0, animated: true });
+    open.set(withTiming(0, { duration: 450, easing: Easing.bezier(0.4, 0, 0.2, 1) }));
+    setTimeout(() => { navigation.dispatch(e.data.action); setLift(null); }, 450);
+  }), [navigation, open]);
 
   useEffect(() => { if (pantry === 'loading') refresh(); }, [pantry, refresh]);
 
@@ -70,32 +116,19 @@ export default function DishScreen() {
 
   return (
     <View style={styles.screen}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 20 }}>
-        {/* Keeps the area above mango when the page bounces. */}
-        <View style={{ position: 'absolute', top: -600, left: 0, right: 0, height: 600, backgroundColor: C.page }} />
-        <View style={[styles.top, { height: 266 + insets.top }]}>
-          <DishPlate dish={dish} size={272} style={[styles.plate, { top: insets.top - 22 }]} />
-          <Tap accessibilityLabel="Back" onPress={() => router.back()} style={[styles.back, { top: insets.top + 6 }]}>
-            <Icon name="back" size={22} width={2.4} />
-          </Tap>
-          {(() => {
-            const loved = taste.loved.includes(dish.id);
-            return (
-              <Tap accessibilityLabel={loved ? 'Remove from favourites' : 'Add to favourites'} accessibilityState={{ selected: loved }} onPress={() => rate(dish.id, loved ? null : 'loved')} style={[styles.back, { top: insets.top + 6, left: 70 }, loved && { backgroundColor: C.cta }]}>
-                <Icon name="heart" size={22} width={2.2} color={loved ? C.white : C.ink} />
-              </Tap>
-            );
-          })()}
-          <View style={[styles.facts, { top: insets.top + 72 }]}>
-            <Fact label="Ready in" value={`${dish.minutes} min`} />
-            <Fact label="Per plate" value={`${dish.kcal} kcal`} />
-            <Fact label="Protein" value={`${dish.protein} g`} />
-          </View>
+      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: C.white }, fade]} />
+      <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 20 }}>
+        <Animated.View style={[styles.glow, { height: plateTop + PLATE + 600, top: -600, backgroundColor: mix(DISH_COLOURS[dish.id] ?? C.accent, C.page, 0.2) }, fade]} />
+        <View style={{ height: plateTop + PLATE + 18 }}>
+          <Animated.View style={[{ position: 'absolute', left: plateLeft, top: plateTop, zIndex: 2 }, plateStyle]}>
+            <DishPlate dish={dish} size={PLATE} shadow />
+          </Animated.View>
         </View>
 
-        <View style={styles.body}>
-          <Txt size={34} weight="bold" accessibilityRole="header" style={{ letterSpacing: -0.7 }}>{dish.name}</Txt>
-          {!!dish.line && <Txt size={17} style={{ marginTop: 6 }}>{dish.line}</Txt>}
+        <Animated.View style={[styles.body, rise]}>
+          <Txt size={34} weight="bold" accessibilityRole="header" style={{ letterSpacing: -0.5 }}>{dish.name}</Txt>
+          {!!dish.line && <Txt size={17} color={C.quote} style={{ marginTop: 6, fontFamily: F.quote }}>{dish.line}</Txt>}
+          <Txt size={15} color={C.muted} style={{ marginTop: 8 }}>{`${dish.minutes} min · ${dish.kcal} kcal · ${dish.protein} g protein a plate`}</Txt>
           {dish.ai && <Txt size={15} color={C.muted} style={{ marginTop: 6 }}>Written by AI, which can be wrong.{dish.image ? '' : ' The plate shows the ingredients, not a photo.'}</Txt>}
           {!!dish.credit && <Txt size={13} color={C.muted} style={{ marginTop: 6 }}>Photo: {dish.credit}</Txt>}
           <Stepper label="Plates" value={String(plates)} lessDisabled={plates <= 1} onLess={() => setPlates(plates - 1)} onMore={() => setPlates(Math.min(12, plates + 1))} />
@@ -170,26 +203,39 @@ export default function DishScreen() {
           {dish.ai && (
             <Tap onPress={remove} style={styles.remove}><Txt weight="bold" color={C.cta}>Remove this recipe</Txt></Tap>
           )}
-        </View>
+        </Animated.View>
       </ScrollView>
 
-      <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 12) + 4 }]}>
+      <Animated.View style={[styles.buttons, { top: insets.top + 6 }, fade]} pointerEvents="box-none">
+        <Tap accessibilityLabel="Back" onPress={() => router.back()} style={styles.round}>
+          <Icon name="back" size={22} width={2.4} />
+        </Tap>
+        {(() => {
+          const loved = taste.loved.includes(dish.id);
+          return (
+            <Tap accessibilityLabel={loved ? 'Remove from favourites' : 'Add to favourites'} accessibilityState={{ selected: loved }} onPress={() => rate(dish.id, loved ? null : 'loved')} style={styles.round}>
+              <Icon name="heart" size={22} width={2.2} color={loved ? C.warn : C.ink} fill={loved ? C.warn : 'none'} />
+            </Tap>
+          );
+        })()}
+      </Animated.View>
+
+      <Animated.View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 12) + 4 }, rise]}>
         <BigButton tone="plain" label="I cooked this" onPress={cooked} />
         <BigButton label={placeOf(dish.id) ? 'Keep cooking' : 'Start cooking'} style={{ flex: 1 }} onPress={() => router.push({ pathname: '/cooking/[id]', params: { id: dish.id, plates: String(plates) } })} />
-      </View>
+      </Animated.View>
       {asking && <AskSheet dish={original} step={-1} plates={plates} onClose={() => setAsking(false)} />}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: C.white },
+  screen: { flex: 1 },
+  glow: { position: 'absolute', left: 0, right: 0 },
+  buttons: { position: 'absolute', left: 18, right: 18, flexDirection: 'row', justifyContent: 'space-between' },
+  round: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
   gone: { flex: 1, padding: 24, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
-  top: { backgroundColor: C.page, overflow: 'hidden' },
-  plate: { position: 'absolute', right: -30 },
-  back: { position: 'absolute', left: 18, width: 44, height: 44, borderRadius: 22, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
-  facts: { position: 'absolute', left: 22, gap: 10 },
-  body: { paddingHorizontal: 20, paddingTop: 22 },
+  body: { paddingHorizontal: 20, paddingTop: 24, borderTopLeftRadius: 32, borderTopRightRadius: 32, backgroundColor: C.white },
   buy: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8, padding: 14, paddingLeft: 18, borderRadius: 20, backgroundColor: C.soft },
   buyButton: { minHeight: 48, paddingHorizontal: 16, borderRadius: 16, backgroundColor: C.ink, alignItems: 'center', justifyContent: 'center' },
   ingredient: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64 },
@@ -200,5 +246,5 @@ const styles = StyleSheet.create({
   step: { flexDirection: 'row', gap: 14, marginBottom: 18 },
   number: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.tint, alignItems: 'center', justifyContent: 'center' },
   remove: { minHeight: 48, marginTop: 12, justifyContent: 'center' },
-  footer: { flexDirection: 'row', gap: 10, paddingHorizontal: 20, paddingTop: 12, borderTopWidth: 1, borderTopColor: C.line },
+  footer: { flexDirection: 'row', gap: 10, paddingHorizontal: 20, paddingTop: 12, borderTopWidth: 1, borderTopColor: C.line, backgroundColor: C.white },
 });

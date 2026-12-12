@@ -33,7 +33,7 @@ export const dishOption = (d: Dish, plates: number, entries: PantryEntry[]): Opt
 });
 
 export const ideaOption = (idea: Idea, entries: PantryEntry[]): Option => ({
-  id: idea.id, name: idea.name, cuisine: idea.cuisine, minutes: idea.minutes, image: idea.image, credit: idea.credit, foods: idea.foods, idea,
+  id: idea.id, name: idea.name, cuisine: idea.cuisine, minutes: idea.minutes, foods: idea.foods, idea,
   have: atHome(idea.foods, entries), all: idea.foods.length, missing: idea.foods.filter((f) => !entries.some((e) => e.amount > 0 && e.food.name === f.name)),
 });
 
@@ -72,10 +72,12 @@ export function menuFor({ dishes, ideas, profile, entries, kitchen, minutes, bre
   ].filter((o) => o.minutes <= minutes && !recent.has(o.id) && !taste?.never.includes(o.id));
 
   const day = now.toDateString();
-  const score = (o: Option) => Math.min(o.missing.length, 6) - (profile.home.includes(o.cuisine) ? 1.5 : 0) - (o.image ? 1 : 0) - (needsProtein && (o.protein ?? 0) >= 30 ? 1 : 0) - (taste?.loved.includes(o.id) ? 2 : 0) + dice(o.id + day) * 3;
+  const score = (o: Option) => Math.min(o.missing.length, 6) - (profile.home.includes(o.cuisine) ? 1.5 : 0) - (o.image ? 10 : 0) - (needsProtein && (o.protein ?? 0) >= 30 ? 1 : 0) - (taste?.loved.includes(o.id) ? 2 : 0) + dice(o.id + day) * 3;
   const left = options.map((o) => ({ o, score: score(o) })).sort((a, b) => a.score - b.score).map((x) => x.o);
-  // The first dish always works with what is at home, so the answer to "what can I eat now" comes first.
-  const ready = left.findIndex((o) => !o.missing.length && !o.idea);
+  // Our photo dishes come first on the table. Among them, one that works with what is at home leads,
+  // so the answer to "what can I eat now" comes first.
+  const photos = left.some((o) => o.image);
+  const ready = left.findIndex((o) => !o.missing.length && !o.idea && (!photos || o.image));
   if (ready > 0) left.unshift(...left.splice(ready, 1));
 
   // Two dishes from the same kitchen in a row are enough.
@@ -94,5 +96,5 @@ export const buyLine = (o: Option) =>
 
 /** Opens the recipe, or the page where the AI writes it first. */
 export const linkTo = (o: Option) => (o.idea
-  ? { pathname: '/writing' as const, params: { id: o.id, name: o.name, cuisine: o.cuisine, foods: o.foods.map((f) => f.name).join('|'), image: typeof o.image === 'string' ? o.image : '', credit: o.credit ?? '' } }
+  ? { pathname: '/writing' as const, params: { id: o.id, name: o.name, cuisine: o.cuisine, foods: o.foods.map((f) => f.name).join('|'), image: '', credit: '' } }
   : { pathname: '/dish/[id]' as const, params: { id: o.id } });

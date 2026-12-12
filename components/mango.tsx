@@ -33,9 +33,9 @@ const PATHS = {
 
 export type IconName = keyof typeof PATHS;
 
-export function Icon({ name, size = 24, color = C.ink, width = 2.1 }: { name: IconName; size?: number; color?: string; width?: number }) {
+export function Icon({ name, size = 24, color = C.ink, width = 2.1, fill = 'none' }: { name: IconName; size?: number; color?: string; width?: number; fill?: string }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round">
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round">
       {name === 'search' && <Circle cx={11} cy={11} r={6.5} />}
       <Path d={PATHS[name]} />
     </Svg>
@@ -80,10 +80,10 @@ export function DishPlate({ dish, size, shadow, style }: { dish: { name: string;
     const main = (dish.ingredients ?? []).map((i) => i.food).filter((f) => f.kind !== 'spice').slice(0, 6);
     return <FoodPlate foods={main} size={size} style={[shadow && styles.plateShadow, style]} />;
   }
-  const inner = size - 2 * Math.round(size * 0.042);
+  // Our photos already show the plate, so no frame around them.
   return (
-    <View style={[styles.plate, { width: size, height: size, borderRadius: size / 2 }, shadow && styles.plateShadow, style]}>
-      <Image source={dish.image} accessible={false} transition={typeof dish.image === 'number' ? 0 : 150} style={{ width: inner, height: inner, borderRadius: inner / 2, backgroundColor: C.soft }} contentFit="cover" />
+    <View style={[{ width: size, height: size, borderRadius: size / 2 }, shadow && styles.plateShadow, style]}>
+      <Image source={dish.image} accessible={false} transition={0} style={{ width: size, height: size, borderRadius: size / 2 }} contentFit="cover" />
     </View>
   );
 }
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.7 },
   disabled: { opacity: 0.45 },
   plate: { backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
-  plateShadow: { boxShadow: '0px 14px 24px rgba(30, 42, 31, 0.18)' },
+  plateShadow: { boxShadow: '0px 18px 30px rgba(70, 35, 5, 0.3)' },
   choices: { marginBottom: 18 },
   choiceRow: { flexDirection: 'row', flexWrap: 'wrap', margin: -4 },
   choice: { minHeight: 52, paddingHorizontal: 6, borderRadius: 16, borderWidth: 2, borderColor: C.line, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },

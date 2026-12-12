@@ -4,7 +4,7 @@ import { s, type Draft } from './step';
 export const WEST: Draft[] = [
   {
     id: 'bolognese', cuisine: 'Italian', name: 'Spaghetti bolognese', short: 'bolognese', line: 'The classic: pasta with a slow, meaty tomato sauce.', aliases: ['pasta', 'Nudeln', 'Hackfleisch', 'ragu'],
-    image: require('../assets/dishes/bolognese.webp'), minutes: 55, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A heavy pan with a lid and a big pot.',
+    minutes: 55, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'A heavy pan with a lid and a big pot.',
     ingredients: 'pasta 85, mincedbeef 100, tinnedtomato 150, onion 0.5, carrot 0.5, garlic 1 cloves, tomatopaste 1 tsp, parmesan 10, oliveoil 2 tsp, oregano 0.5 tsp, pepper 0.25 tsp, salt 0.5 tsp',
     steps: [
       s('fry', 2, 8, 'Soften the vegetables', 'onion carrot oliveoil', 'Chop the onion and carrot very small and fry them gently in the oil.', 'They are soft and smell sweet.', 'Small pieces melt into the sauce.'),
@@ -16,7 +16,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'carbonara', cuisine: 'Italian', name: 'Spaghetti carbonara', short: 'carbonara', line: 'Pasta in a silky egg and cheese sauce with crisp bacon.', aliases: ['pasta', 'Nudeln', 'Speck', 'quick'],
-    image: require('../assets/dishes/carbonara.webp'), minutes: 20, when: ['main'], contains: ['Meat', 'Pork', 'Eggs', 'Milk', 'Gluten'], tools: 'A big pot, a pan and a bowl.',
+    minutes: 20, when: ['main'], contains: ['Meat', 'Pork', 'Eggs', 'Milk', 'Gluten'], tools: 'A big pot, a pan and a bowl.',
     ingredients: 'pasta 95, pork 50, eggs 1.5, parmesan 25, oliveoil 1 tsp, pepper 0.5 tsp, salt 0.25 tsp',
     steps: [
       s('boil', 3, 9, 'Cook the pasta', 'pasta salt', 'Boil the pasta in salted water. Keep a cup of the water before you drain it.', 'It is soft with a little bite.', 'Use less salt than usual, cheese and bacon are salty.'),
@@ -27,7 +27,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'aglioolio', cuisine: 'Italian', name: 'Spaghetti aglio e olio', short: 'aglio e olio', line: 'Garlic, olive oil and chilli. Five things, big taste.', aliases: ['pasta', 'Nudeln', 'Knoblauch', 'cheap', 'quick', 'vegan'],
-    image: require('../assets/dishes/aglioolio.webp'), minutes: 15, when: ['main'], contains: ['Gluten'], tools: 'A big pot and a pan.',
+    minutes: 15, when: ['main'], contains: ['Gluten'], tools: 'A big pot and a pan.',
     ingredients: 'pasta 110, garlic 4 cloves, oliveoil 1.5 tbsp, chilliflakes 0.5 tsp, parsley 6, salt 0.5 tsp',
     steps: [
       s('boil', 3, 9, 'Cook the pasta', 'pasta salt', 'Boil the pasta in salted water and keep a cup of the water.', 'It still has a little bite.', 'It finishes in the pan, so drain it a minute early.'),
@@ -37,7 +37,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'pesto', cuisine: 'Italian', name: 'Pasta with pesto', short: 'pesto pasta', line: 'Fresh basil, cheese and garlic on hot pasta.', aliases: ['Nudeln', 'Basilikum', 'quick'],
-    image: require('../assets/dishes/pesto.webp'), minutes: 20, when: ['main'], contains: ['Milk', 'Nuts', 'Gluten'], tools: 'A big pot and a blender or a sharp knife.',
+    minutes: 20, when: ['main'], contains: ['Milk', 'Nuts', 'Gluten'], tools: 'A big pot and a blender or a sharp knife.',
     ingredients: 'pasta 100, basil 20, parmesan 20, peanuts 10, garlic 0.5 cloves, oliveoil 1.5 tbsp, lemon 0.125, salt 0.25 tsp',
     steps: [
       s('boil', 3, 10, 'Cook the pasta', 'pasta', 'Boil the pasta in salted water and keep a cup of the water.', 'It is soft with a little bite.', 'Make the pesto meanwhile.'),
@@ -47,7 +47,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'risotto', cuisine: 'Italian', name: 'Mushroom risotto', short: 'risotto', line: 'Creamy rice with golden mushrooms and parmesan.', aliases: ['rice', 'Reis', 'Pilze'],
-    image: require('../assets/dishes/risotto.webp'), minutes: 40, when: ['main'], contains: ['Milk'], tools: 'A wide pan and a small pot.',
+    minutes: 40, when: ['main'], contains: ['Milk'], tools: 'A wide pan and a small pot.',
     ingredients: 'rice 80, mushroom 150, onion 0.5, garlic 1 cloves, butter 12, parmesan 25, oliveoil 2 tsp, stock 1.5 tsp, pepper 0.25 tsp, parsley 3',
     steps: [
       s('fry', 3, 7, 'Brown the mushrooms', 'mushroom oliveoil', 'Slice the mushrooms and fry them in half of the oil. Take them out. Heat 400 ml of water for each plate with the stock.', 'They are golden and the water is gone.', 'Salt them only at the end, or they get wet.'),
@@ -58,7 +58,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'gnocchi', cuisine: 'Italian', name: 'Baked gnocchi', short: 'gnocchi', line: 'Soft potato dumplings with tomato and melted mozzarella.', aliases: ['sorrentina', 'Kartoffel', 'Auflauf'],
-    image: require('../assets/dishes/gnocchi.webp'), minutes: 60, when: ['main'], contains: ['Milk', 'Eggs', 'Gluten'], tools: 'Two pots and an oven dish.',
+    minutes: 60, when: ['main'], contains: ['Milk', 'Eggs', 'Gluten'], tools: 'Two pots and an oven dish.',
     ingredients: 'potato 2, flour 55, eggs 0.25, tinnedtomato 150, mozzarella 60, basil 3, garlic 1 cloves, oliveoil 2 tsp, salt 0.5 tsp',
     steps: [
       s('boil', 2, 22, 'Boil the potatoes', 'potato', 'Boil the potatoes in their skin. Peel them hot and mash them without lumps.', 'A knife slides in easily.', 'In a hurry? Use 200 g of ready gnocchi for each plate and go on with the sauce.'),
@@ -70,7 +70,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'caprese', cuisine: 'Italian', name: 'Caprese salad', short: 'caprese', line: 'Ripe tomatoes, mozzarella and basil with good oil.', aliases: ['salad', 'Salat', 'Tomate', 'light', 'no cooking'],
-    image: require('../assets/dishes/caprese.webp'), minutes: 10, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'A sharp knife.',
+    minutes: 10, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'A sharp knife.',
     ingredients: 'tomato 2, mozzarella 125, basil 5, bread 60, oliveoil 2 tsp, pepper 0.25 tsp, salt 0.25 tsp',
     steps: [
       s('chop', 0, 0, 'Slice', 'tomato mozzarella', 'Cut the tomatoes and the drained mozzarella into slices as thick as a finger.', 'The slices are about the same size.', 'Take both out of the fridge 20 minutes early. Cold tomatoes taste of nothing.'),
@@ -79,7 +79,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'minestrone', cuisine: 'Italian', name: 'Minestrone', short: 'minestrone', line: 'A thick vegetable soup that uses what is in the fridge.', aliases: ['soup', 'Suppe', 'Gemüse', 'vegetables'],
-    image: require('../assets/dishes/minestrone.webp'), minutes: 45, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'One big pot.',
+    minutes: 45, when: ['main'], contains: ['Milk', 'Gluten'], tools: 'One big pot.',
     ingredients: 'carrot 0.75, courgette 0.5, potato 0.75, onion 0.5, kidneybeans 80, pasta 30, tinnedtomato 100, garlic 1 cloves, parmesan 10, oliveoil 2 tsp, stock 1.5 tsp, oregano 0.5 tsp',
     steps: [
       s('chop', 0, 0, 'Chop the vegetables', '', 'Cut the onion, carrot, potato and courgette into small cubes of the same size.', 'They are as big as a bean.', 'Any other vegetable that must be used goes in too.'),
@@ -91,7 +91,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'kaesespaetzle', cuisine: 'German', name: 'Käsespätzle', short: 'Käsespätzle', line: 'Soft egg noodles with lots of cheese and fried onions.', aliases: ['cheese noodles', 'Käse', 'Spaetzle', 'comfort'],
-    image: require('../assets/dishes/kaesespaetzle.webp'), minutes: 40, when: ['main'], contains: ['Milk', 'Eggs', 'Gluten'], tools: 'A big pot, a pan and a grater or a colander with big holes.',
+    minutes: 40, when: ['main'], contains: ['Milk', 'Eggs', 'Gluten'], tools: 'A big pot, a pan and a grater or a colander with big holes.',
     ingredients: 'flour 85, eggs 1, milk 25, cheddar 60, onion 1, butter 10, oil 1 tsp, pepper 0.25 tsp, salt 0.5 tsp',
     steps: [
       s('fry', 1, 18, 'Fry the onions', 'onion butter oil', 'Cut the onion into thin rings and fry them slowly in the butter and oil.', 'They are deep golden and sweet.', 'Low heat. Fast onions burn before they get sweet.'),
@@ -102,7 +102,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'frikadellen', cuisine: 'German', name: 'Frikadellen', short: 'Frikadellen', line: 'Juicy fried meat patties with potatoes and mustard.', aliases: ['Buletten', 'meatballs', 'Hackfleisch', 'patties'],
-    image: require('../assets/dishes/frikadellen.webp'), minutes: 40, when: ['main'], contains: ['Meat', 'Eggs', 'Gluten'], tools: 'A wide pan, a pot and a bowl.',
+    minutes: 40, when: ['main'], contains: ['Meat', 'Eggs', 'Gluten'], tools: 'A wide pan, a pot and a bowl.',
     ingredients: 'mincedbeef 130, bread 20, eggs 0.25, onion 0.25, potato 2, parsley 3, mustard 2 tsp, oil 2 tsp, paprika 0.5 tsp, pepper 0.25 tsp, salt 0.5 tsp',
     steps: [
       s('boil', 2, 20, 'Boil the potatoes', 'potato', 'Peel the potatoes, cut them into pieces and boil them in salted water.', 'A knife slides in easily.', 'Start with cold water, so they cook evenly.'),
@@ -113,7 +113,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'bratkartoffeln', cuisine: 'German', name: 'Bratkartoffeln with eggs', short: 'Bratkartoffeln', line: 'Crisp fried potatoes with onions and two fried eggs.', aliases: ['fried potatoes', 'Kartoffeln', 'Eier', 'cheap'],
-    image: require('../assets/dishes/bratkartoffeln.webp'), minutes: 35, when: ['main'], contains: ['Eggs'], tools: 'A big non-stick pan.',
+    minutes: 35, when: ['main'], contains: ['Eggs'], tools: 'A big non-stick pan.',
     ingredients: 'potato 2.5, eggs 2, onion 0.5, oil 1.5 tbsp, paprika 0.25 tsp, pepper 0.25 tsp, parsley 2, salt 0.5 tsp',
     steps: [
       s('chop', 0, 0, 'Slice the potatoes', 'potato', 'Peel the potatoes, cut them into thin slices, rinse them and dry them very well.', 'The slices are as thick as a coin.', 'Wet potatoes don’t get crisp. Boiled ones from yesterday are even better.'),
@@ -124,7 +124,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'kartoffelsalat', cuisine: 'German', name: 'Potato salad', short: 'potato salad', line: 'Warm potatoes in a mustard and vinegar dressing.', aliases: ['Kartoffelsalat', 'salad', 'Salat', 'vegan', 'cheap'],
-    image: require('../assets/dishes/kartoffelsalat.webp'), minutes: 35, when: ['main'], contains: [], tools: 'A pot and a big bowl.',
+    minutes: 35, when: ['main'], contains: [], tools: 'A pot and a big bowl.',
     ingredients: 'potato 3, onion 0.5, parsley 5, oliveoil 1.5 tbsp, vinegar 1.5 tbsp, mustard 2 tsp, stock 0.5 tsp, sugar 0.5 tsp, pepper 0.25 tsp, salt 0.25 tsp',
     steps: [
       s('boil', 2, 20, 'Boil the potatoes', 'potato', 'Boil small potatoes in their skin, then drain them and cut them in half.', 'A knife goes in but they stay whole.', 'Firm potatoes keep their shape, floury ones fall apart.'),
@@ -134,7 +134,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'linsensuppe', cuisine: 'German', name: 'Lentil soup', short: 'lentil soup', line: 'Brown lentils with carrots and potatoes, a little sour.', aliases: ['Linsensuppe', 'soup', 'Linsen', 'Eintopf', 'cheap', 'vegan'],
-    image: require('../assets/dishes/linsensuppe.webp'), minutes: 50, when: ['main'], contains: [], tools: 'One big pot.',
+    minutes: 50, when: ['main'], contains: [], tools: 'One big pot.',
     ingredients: 'brownlentils 75, carrot 0.75, potato 1, onion 0.5, oil 2 tsp, tomatopaste 1 tsp, stock 1.5 tsp, vinegar 2 tsp, mustard 1 tsp, pepper 0.25 tsp, parsley 3',
     steps: [
       s('fry', 2, 6, 'Fry the base', 'onion carrot oil tomatopaste', 'Fry the chopped onion and carrot in the oil. Add the tomato paste for the last minute.', 'It smells sweet and the onion is soft.', 'Cut everything small, it looks and cooks better.'),
@@ -145,7 +145,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'gulasch', cuisine: 'German', name: 'Beef goulash', short: 'goulash', line: 'Tender beef in a dark paprika and onion sauce.', aliases: ['Gulasch', 'stew', 'Rind'],
-    image: require('../assets/dishes/gulasch.webp'), minutes: 120, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A heavy pot with a lid.',
+    minutes: 120, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A heavy pot with a lid.',
     ingredients: 'beef 170, onion 1.5, bellpepper 0.5, pasta 70, tomatopaste 1 tbsp, garlic 1 cloves, oil 1 tbsp, paprika 1 tbsp, stock 1 tsp, vinegar 1 tsp, pepper 0.25 tsp',
     steps: [
       s('fry', 3, 10, 'Brown the beef', 'beef oil', 'Cut the beef into cubes and brown it in the oil, in two rounds. Take it out.', 'It is dark brown on all sides.', 'A full pot boils the meat instead of browning it.'),
@@ -157,7 +157,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'reibekuchen', cuisine: 'German', name: 'Potato pancakes', short: 'potato pancakes', line: 'Crisp grated potato cakes, like at the Christmas market.', aliases: ['Reibekuchen', 'Kartoffelpuffer', 'Kartoffeln', 'cheap'],
-    image: require('../assets/dishes/reibekuchen.webp'), minutes: 35, when: ['main'], contains: ['Eggs', 'Gluten', 'Milk'], tools: 'A grater, a clean towel and a wide pan.',
+    minutes: 35, when: ['main'], contains: ['Eggs', 'Gluten', 'Milk'], tools: 'A grater, a clean towel and a wide pan.',
     ingredients: 'potato 2.5, onion 0.25, eggs 0.5, flour 12, yoghurt 60, oil 2 tbsp, pepper 0.25 tsp, salt 0.5 tsp',
     steps: [
       s('chop', 0, 0, 'Grate and squeeze', 'potato onion', 'Peel and grate the potatoes and onion. Squeeze them hard in a clean towel.', 'Almost no water comes out any more.', 'This is the step that makes them crisp.'),
@@ -168,7 +168,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'flammkuchen', cuisine: 'German', name: 'Flammkuchen', short: 'Flammkuchen', line: 'Paper-thin dough with cream, onion and bacon.', aliases: ['tarte flambée', 'pizza', 'Speck', 'Zwiebel'],
-    image: require('../assets/dishes/flammkuchen.webp'), minutes: 40, when: ['main'], contains: ['Meat', 'Pork', 'Milk', 'Gluten'], tools: 'A rolling pin, an oven tray and baking paper.',
+    minutes: 40, when: ['main'], contains: ['Meat', 'Pork', 'Milk', 'Gluten'], tools: 'A rolling pin, an oven tray and baking paper.',
     ingredients: 'flour 90, cream 35, yoghurt 35, onion 0.5, pork 45, oil 2 tsp, pepper 0.25 tsp, salt 0.5 tsp',
     steps: [
       s('mix', 0, 15, 'Make the dough', 'flour oil', 'Knead the flour, oil, half of the salt and about 45 ml of water for each plate. Cover and rest. Heat the oven with the tray to 250 °C.', 'It is smooth and soft.', 'No yeast needed. The rest makes it easy to roll.'),
@@ -179,7 +179,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'souvlaki', cuisine: 'Greek', name: 'Souvlaki', short: 'souvlaki', line: 'Grilled chicken skewers with bread and cool yoghurt.', aliases: ['skewers', 'Spieße', 'Hähnchen', 'grill', 'protein'],
-    image: require('../assets/dishes/souvlaki.webp'), minutes: 40, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'Skewers and a grill pan or wide pan.',
+    minutes: 40, when: ['main'], contains: ['Meat', 'Milk', 'Gluten'], tools: 'Skewers and a grill pan or wide pan.',
     ingredients: 'chicken 180, yoghurt 80, cucumber 0.25, bread 80, lemon 0.5, garlic 2 cloves, oliveoil 1 tbsp, oregano 1 tsp, paprika 0.5 tsp, pepper 0.25 tsp, salt 0.5 tsp',
     steps: [
       s('mix', 0, 15, 'Marinate the meat', 'chicken oregano paprika pepper lemon', 'Cut the chicken into cubes. Mix it with two thirds of the oil, the lemon juice, oregano, paprika, pepper, half of the garlic and half of the salt.', 'Every piece shines.', 'Put wooden skewers in water now, so they don’t burn.'),
@@ -190,7 +190,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'gemista', cuisine: 'Greek', name: 'Stuffed vegetables', short: 'gemista', line: 'Peppers and tomatoes filled with herby rice, baked soft.', aliases: ['stuffed peppers', 'gefüllte Paprika', 'Reis', 'vegan'],
-    image: require('../assets/dishes/gemista.webp'), minutes: 85, when: ['main'], contains: [], tools: 'A pan and an oven dish.',
+    minutes: 85, when: ['main'], contains: [], tools: 'A pan and an oven dish.',
     ingredients: 'bellpepper 1, tomato 2, rice 60, potato 1, onion 0.5, garlic 1 cloves, parsley 6, oliveoil 1.5 tbsp, oregano 0.5 tsp, pepper 0.25 tsp, salt 0.5 tsp',
     steps: [
       s('chop', 0, 0, 'Hollow them out', 'bellpepper tomato', 'Cut a lid off the pepper and tomatoes. Take out the seeds, and chop the inside of the tomatoes.', 'They stand up by themselves.', 'Keep the tomato juice, the rice needs it. Heat the oven to 190 °C.'),
@@ -201,7 +201,7 @@ export const WEST: Draft[] = [
   },
   {
     id: 'chilicarne', cuisine: 'Mexican', name: 'Chili con carne', short: 'chili', line: 'Beef and beans in a thick, smoky, spicy sauce.', aliases: ['beans', 'Hackfleisch', 'Bohnen', 'one pot'],
-    image: require('../assets/dishes/chilicarne.webp'), minutes: 50, when: ['main'], contains: ['Meat'], tools: 'A big pot and a pot for the rice.',
+    minutes: 50, when: ['main'], contains: ['Meat'], tools: 'A big pot and a pot for the rice.',
     ingredients: 'mincedbeef 100, kidneybeans 120, tinnedtomato 150, onion 0.5, bellpepper 0.5, rice 50, garlic 2 cloves, oil 1 tsp, tomatopaste 2 tsp, cumin 1 tsp, paprika 1 tsp, chillipowder 0.5 tsp, oregano 0.5 tsp, salt 0.5 tsp',
     steps: [
       s('fry', 3, 8, 'Brown the beef', 'mincedbeef oil', 'Fry the beef in the oil and break it up.', 'It is brown and no water is left.', 'Wait for the brown, it makes the taste.'),

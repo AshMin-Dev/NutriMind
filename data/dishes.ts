@@ -1,6 +1,6 @@
 import type { AVOIDS, SCENES } from '../utils/prompts';
 import { nutritionOf } from '../utils/nutrition';
-import { CREDITS } from './credits';
+
 import { FOODS, type Food } from './foods';
 import { EAST } from './menu-east';
 import { MORE } from './menu-more';
@@ -65,11 +65,11 @@ function need(text: string): Dish['ingredients'] {
   });
 }
 
-// Every recipe here was written and checked by hand. Photos: see assets/dishes/SOURCES.md.
+// Every recipe here was written and checked by hand. Only dishes in PLATES below have a photo.
 const DRAFTS: Draft[] = [
   {
     id: 'biryani', cuisine: 'Pakistani', name: 'Chicken biryani', short: 'biryani', line: 'Layers of spiced chicken and fluffy rice, steamed together.', aliases: ['meat', 'Reis'],
-    image: require('../assets/dishes/biryani.webp'), minutes: 75, when: ['main'], contains: ['Meat', 'Milk'], tools: 'A heavy pot with a tight lid, a second pot for the rice and a sieve.',
+    minutes: 75, when: ['main'], contains: ['Meat', 'Milk'], tools: 'A heavy pot with a tight lid, a second pot for the rice and a sieve.',
     ingredients: 'rice 85, chicken 180, onion 1, tomato 1, yoghurt 60, ginger 8, garlic 2 cloves, oil 1.5 tbsp, chillipowder 0.5 tsp, turmeric 0.25 tsp, corianderpowder 1 tsp, cumin 0.5 tsp, garammasala 0.5 tsp, coriander 4, salt 0.75 tsp',
     steps: [
       s('mix', 0, 15, 'Marinate the chicken', 'chicken yoghurt ginger garlic chillipowder turmeric corianderpowder', 'Grate the ginger and garlic. Cut the chicken into big pieces and mix it with the yoghurt, ginger, garlic, chilli, turmeric and ground coriander. Wash the rice until the water is clear, then let it soak in fresh water.', 'Every piece is coated and the rice grains have turned white.', 'Don’t skip soaking the rice. Dry grains break when they steam.'),
@@ -81,7 +81,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'karahi', cuisine: 'Pakistani', name: 'Chicken karahi', short: 'karahi', line: 'Chicken in a thick tomato and ginger sauce, with fresh roti.', aliases: ['curry', 'meat', 'roti', 'Hähnchen'],
-    image: require('../assets/dishes/karahi.webp'), minutes: 45, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wide pan or wok, a flat pan and a rolling pin.',
+    minutes: 45, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wide pan or wok, a flat pan and a rolling pin.',
     ingredients: 'chicken 220, tomato 3, garlic 3 cloves, ginger 15, flour 70, oil 1.5 tbsp, chillipowder 0.5 tsp, cumin 1 tsp, corianderpowder 1 tsp, pepper 0.25 tsp, garammasala 0.25 tsp, coriander 5, salt 0.75 tsp',
     steps: [
       s('mix', 0, 0, 'Make the dough', 'flour', 'Mix the flour with a pinch of salt and about 40 ml of water for each plate. Knead for 3 minutes and cover it. Grate the garlic and half of the ginger, cut the rest of the ginger into thin sticks, and halve the tomatoes.', 'The dough is soft and no longer sticks to your hands.', 'Add the water slowly. If it gets sticky, add a little more flour.'),
@@ -94,7 +94,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'daalchawal', cuisine: 'Pakistani', name: 'Daal chawal', short: 'daal chawal', line: 'Soft red lentils with sizzling garlic and cumin, over rice.', aliases: ['dal', 'Linsen', 'Reis'],
-    image: require('../assets/dishes/daal.webp'), minutes: 35, when: ['main'], contains: ['Milk'], tools: 'Two pots with lids and a small pan.',
+    minutes: 35, when: ['main'], contains: ['Milk'], tools: 'Two pots with lids and a small pan.',
     ingredients: 'redlentils 70, rice 75, tomato 1, onion 0.5, garlic 2 cloves, butter 2 tsp, oil 1 tsp, turmeric 0.25 tsp, chillipowder 0.25 tsp, cumin 0.5 tsp, coriander 3, salt 0.5 tsp',
     steps: [
       s('chop', 0, 0, 'Wash and chop', '', 'Wash the lentils and the rice separately until the water is almost clear. Chop the tomato and onion small. Slice the garlic thin.', 'The water over the lentils is no longer cloudy.', 'Unwashed lentils foam a lot and boil over.'),
@@ -107,7 +107,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'paratha', cuisine: 'Pakistani', name: 'Cheese paratha', short: 'paratha', line: 'Crisp, flaky flatbread with melted cheese and a little chilli.', aliases: ['bread', 'roti', 'Käse', 'Brot'],
-    image: require('../assets/dishes/paratha.webp'), minutes: 35, when: ['breakfast', 'main'], contains: ['Gluten', 'Milk'], tools: 'A flat pan, a rolling pin and a grater.',
+    minutes: 35, when: ['breakfast', 'main'], contains: ['Gluten', 'Milk'], tools: 'A flat pan, a rolling pin and a grater.',
     ingredients: 'flour 100, cheddar 45, chilliflakes 0.25 tsp, oil 2 tsp, salt 0.25 tsp',
     steps: [
       s('mix', 0, 15, 'Make the dough', 'flour salt', 'Mix the flour and salt with about 60 ml of water for each plate. Knead for 5 minutes, cover and let it rest.', 'The dough is smooth, and a dent springs back slowly.', 'Don’t skip the rest. Tired dough tears when you roll it.'),
@@ -118,7 +118,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'omelette', cuisine: 'Pakistani', name: 'Masala omelette', short: 'omelette', line: 'A quick, spicy omelette with onion, tomato and coriander.', aliases: ['anda', 'Eier', 'Omelett'],
-    image: require('../assets/dishes/omelette.webp'), minutes: 12, when: ['breakfast', 'main'], contains: ['Eggs', 'Milk'], tools: 'A non-stick pan, a bowl and a fork.',
+    minutes: 12, when: ['breakfast', 'main'], contains: ['Eggs', 'Milk'], tools: 'A non-stick pan, a bowl and a fork.',
     ingredients: 'eggs 3, onion 0.5, tomato 0.5, cheddar 15, coriander 4, oil 2 tsp, chillipowder 0.25 tsp, turmeric 0.125 tsp, salt 0.25 tsp',
     steps: [
       s('chop', 0, 0, 'Chop small', 'onion tomato coriander', 'Chop the onion very small. Take the wet seeds out of the tomato and chop the rest. Chop the coriander and grate the cheese.', 'Everything is smaller than a pea.', 'Wet tomato seeds make the omelette soggy.'),
@@ -129,7 +129,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'chickencurry', cuisine: 'Indian', name: 'Chicken curry with rice', short: 'chicken curry', line: 'A homely, gently spiced curry with yoghurt and tomato.', aliases: ['salan', 'meat', 'Hähnchen', 'Reis'],
-    image: require('../assets/dishes/curry.webp'), minutes: 50, when: ['main'], contains: ['Meat', 'Milk'], tools: 'A wide pot with a lid and a small pot for the rice.',
+    minutes: 50, when: ['main'], contains: ['Meat', 'Milk'], tools: 'A wide pot with a lid and a small pot for the rice.',
     ingredients: 'chicken 180, rice 75, onion 1, tomato 1.5, yoghurt 50, garlic 2 cloves, ginger 8, oil 1 tbsp, turmeric 0.25 tsp, chillipowder 0.5 tsp, corianderpowder 1 tsp, cumin 0.5 tsp, garammasala 0.25 tsp, salt 0.75 tsp',
     steps: [
       s('chop', 0, 0, 'Prepare everything', '', 'Chop the onion small, grate the garlic and ginger, chop the tomatoes and cut the chicken into big pieces. Wash the rice.', 'Everything stands ready in small bowls.', 'Use a separate board and knife for the raw chicken, and wash your hands.'),
@@ -142,7 +142,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'cholechawal', cuisine: 'Indian', name: 'Chole chawal', short: 'chole chawal', line: 'Chickpeas in a dark, tangy sauce with white rice.', aliases: ['chana', 'Kichererbsen', 'Reis'],
-    image: require('../assets/dishes/cholechawal.webp'), minutes: 40, when: ['main'], contains: [], tools: 'A wide pan and a pot with a lid.',
+    minutes: 40, when: ['main'], contains: [], tools: 'A wide pan and a pot with a lid.',
     ingredients: 'chickpeas 150, rice 75, onion 1, tomato 1.5, garlic 2 cloves, ginger 8, oil 1 tbsp, cumin 0.5 tsp, corianderpowder 1 tsp, turmeric 0.25 tsp, chillipowder 0.5 tsp, garammasala 0.25 tsp, lemon 0.25, coriander 3, salt 0.5 tsp',
     steps: [
       s('chop', 0, 0, 'Prepare everything', '', 'Chop the onion small. Grate the garlic, ginger and tomatoes. Drain and rinse the cooked chickpeas, and wash the rice.', 'The grated tomato looks like a thick juice.', 'Dry chickpeas need a night in water and an hour of boiling first. This recipe uses cooked ones.'),
@@ -155,7 +155,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'chanamasala', cuisine: 'Indian', name: 'Chana masala with roti', short: 'chana masala', line: 'Spicy chickpeas with soft bread straight from the pan.', aliases: ['curry', 'bread', 'Kichererbsen'],
-    image: require('../assets/dishes/chana.webp'), minutes: 40, when: ['main'], contains: ['Gluten'], tools: 'A wide pan, a flat pan and a rolling pin.',
+    minutes: 40, when: ['main'], contains: ['Gluten'], tools: 'A wide pan, a flat pan and a rolling pin.',
     ingredients: 'chickpeas 150, flour 80, onion 1, tomato 1, garlic 2 cloves, ginger 8, oil 1 tbsp, cumin 0.5 tsp, corianderpowder 1 tsp, turmeric 0.25 tsp, chillipowder 0.5 tsp, garammasala 0.25 tsp, salt 0.5 tsp',
     steps: [
       s('mix', 0, 0, 'Make the dough', 'flour', 'Mix the flour with a pinch of salt and about 45 ml of water for each plate. Knead for 4 minutes and cover it while you cook.', 'The dough is soft and smooth.', 'Sticky is easy to fix with flour. Dry dough makes hard roti.'),
@@ -167,7 +167,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'shakshuka', cuisine: 'Middle Eastern', name: 'Shakshuka', short: 'shakshuka', line: 'Eggs cooked softly in a warm tomato and pepper sauce.', aliases: ['anda', 'Eier', 'Tomaten'],
-    image: require('../assets/dishes/shakshuka.webp'), minutes: 35, when: ['breakfast', 'main'], contains: ['Eggs', 'Milk'], tools: 'A wide pan with a lid.',
+    minutes: 35, when: ['breakfast', 'main'], contains: ['Eggs', 'Milk'], tools: 'A wide pan with a lid.',
     ingredients: 'eggs 2, tomato 4, bellpepper 0.5, onion 0.5, garlic 2 cloves, feta 35, oliveoil 1 tbsp, cumin 0.5 tsp, paprika 1 tsp, chilliflakes 0.25 tsp, parsley 4, salt 0.25 tsp',
     steps: [
       s('chop', 0, 0, 'Chop the vegetables', '', 'Chop the onion, pepper and tomatoes into small cubes. Slice the garlic thin.', 'The cubes are about as big as a chickpea.', 'Keep the tomato juice. It becomes the sauce.'),
@@ -180,7 +180,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'spaghetti', cuisine: 'Italian', name: 'Tomato spaghetti', short: 'spaghetti', line: 'A slow, sweet tomato sauce with garlic and a little chilli.', aliases: ['noodles', 'Nudeln', 'Tomaten'],
-    image: require('../assets/dishes/spaghetti.webp'), minutes: 35, when: ['main'], contains: ['Gluten', 'Milk'], tools: 'A wide pan, a big pot, a knife and a cup.',
+    minutes: 35, when: ['main'], contains: ['Gluten', 'Milk'], tools: 'A wide pan, a big pot, a knife and a cup.',
     ingredients: 'pasta 100, tomato 3, tomatopaste 1 tbsp, onion 0.5, garlic 2 cloves, oliveoil 1 tbsp, chilliflakes 0.25 tsp, oregano 0.5 tsp, sugar 0.25 tsp, parmesan 10, salt 1.5 tsp',
     steps: [
       s('chop', 0, 0, 'Chop everything first', '', 'Cut the onion into small cubes. Slice the garlic thin. Chop the tomatoes into rough pieces and keep all the juice.', 'The onion cubes are about as big as a pea, so they cook evenly.', 'Don’t crush the garlic. Tiny bits burn much faster than slices.'),
@@ -193,7 +193,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'pizza', cuisine: 'Italian', name: 'Pizza margherita', short: 'pizza', line: 'Crisp edges, sweet tomato, soft mozzarella and fresh basil.', aliases: ['Käse', 'cheese'],
-    image: require('../assets/dishes/pizza.webp'), minutes: 100, when: ['main'], contains: ['Gluten', 'Milk'], tools: 'A big bowl, a baking tray and a very hot oven.',
+    minutes: 100, when: ['main'], contains: ['Gluten', 'Milk'], tools: 'A big bowl, a baking tray and a very hot oven.',
     ingredients: 'flour 140, yeast 0.5 tsp, sugar 0.25 tsp, oliveoil 2 tsp, tinnedtomato 80, mozzarella 90, oregano 0.25 tsp, basil 3, salt 0.5 tsp',
     steps: [
       s('mix', 0, 8, 'Knead the dough', 'flour yeast sugar salt', 'Mix the flour, yeast, sugar and most of the salt. Add about 90 ml of lukewarm water and half of the oil for each plate. Knead for 8 minutes.', 'The dough is smooth and springs back when you press it.', 'Hot water kills yeast. It should feel like your hand, not warmer.'),
@@ -206,7 +206,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'vegrice', cuisine: 'Chinese', name: 'Vegetable fried rice', short: 'fried rice', line: 'Hot, savoury rice with crunchy carrots and spring onions.', aliases: ['Reis', 'Gemüse'],
-    image: require('../assets/dishes/vegrice.webp'), minutes: 30, when: ['main'], contains: ['Gluten'], tools: 'A wok or wide pan and a pot.',
+    minutes: 30, when: ['main'], contains: ['Gluten'], tools: 'A wok or wide pan and a pot.',
     ingredients: 'rice 85, carrot 1, springonion 2, peas 40, garlic 2 cloves, oil 1 tbsp, soysauce 1 tbsp, pepper 0.125 tsp, salt 0.125 tsp',
     steps: [
       s('boil', 1, 12, 'Cook the rice', 'rice', 'Wash the rice. Add 130 ml of water for each plate, bring to the boil, cover and cook on the lowest heat.', 'The water is gone and the grains are just soft.', 'Cold rice from yesterday is even better. Keep it in the fridge and use it within one day.'),
@@ -218,7 +218,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'chowmein', cuisine: 'Chinese', name: 'Beef chow mein', short: 'chow mein', line: 'Springy noodles with tender beef and crisp cabbage.', aliases: ['noodles', 'Nudeln', 'Rind'],
-    image: require('../assets/dishes/chowmein.webp'), minutes: 30, when: ['main'], contains: ['Meat', 'Gluten', 'Eggs'], tools: 'A wok or wide pan, a pot and a small bowl.',
+    minutes: 30, when: ['main'], contains: ['Meat', 'Gluten', 'Eggs'], tools: 'A wok or wide pan, a pot and a small bowl.',
     ingredients: 'eggnoodles 90, beef 120, cabbage 80, carrot 0.5, springonion 2, garlic 2 cloves, ginger 5, soysauce 1.5 tbsp, sugar 0.5 tsp, oil 1 tbsp, pepper 0.25 tsp',
     steps: [
       s('chop', 0, 10, 'Slice and marinate', 'beef soysauce', 'Slice the beef very thin, across the lines in the meat. Mix it with one third of the soy sauce. Cut the cabbage and carrot into thin strips, the spring onions into finger-long pieces, and chop the garlic and ginger.', 'The slices are as thin as a coin.', 'Put the beef in the freezer for 15 minutes first. Firm meat is easier to slice.'),
@@ -230,7 +230,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'padthai', cuisine: 'Thai', name: 'Prawn pad thai', short: 'pad thai', line: 'Sweet, sour and salty noodles with prawns and peanuts.', aliases: ['noodles', 'shrimp', 'Garnelen', 'Nudeln'],
-    image: require('../assets/dishes/padthai.webp'), minutes: 35, when: ['main'], contains: ['Fish', 'Eggs', 'Nuts'], tools: 'A wok or wide pan, a bowl and a small cup.',
+    minutes: 35, when: ['main'], contains: ['Fish', 'Eggs', 'Nuts'], tools: 'A wok or wide pan, a bowl and a small cup.',
     ingredients: 'ricenoodles 80, prawns 120, eggs 1, beansprouts 60, springonion 2, garlic 2 cloves, peanuts 15, lime 1, fishsauce 1.5 tbsp, sugar 1 tbsp, chilliflakes 0.25 tsp, oil 1 tbsp',
     steps: [
       s('rest', 0, 20, 'Soak the noodles', 'ricenoodles', 'Cover the noodles with warm water, not boiling. Meanwhile chop the garlic and peanuts and cut the spring onions into finger-long pieces.', 'The noodles bend easily but are still firm in the middle.', 'Boiled noodles turn to glue in the pan. Only soak them.'),
@@ -243,7 +243,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'ramen', cuisine: 'Japanese', name: 'Pork ramen', short: 'ramen', line: 'Noodles in a deep miso broth with pork and a soft egg.', aliases: ['noodle soup', 'miso', 'Suppe'],
-    image: require('../assets/dishes/ramen.webp'), minutes: 40, when: ['main'], contains: ['Meat', 'Pork', 'Eggs', 'Gluten'], tools: 'Two pots and a pan.',
+    minutes: 40, when: ['main'], contains: ['Meat', 'Pork', 'Eggs', 'Gluten'], tools: 'Two pots and a pan.',
     ingredients: 'eggnoodles 90, pork 120, eggs 1, sweetcorn 30, springonion 1, garlic 2 cloves, ginger 8, misopaste 1.5 tbsp, soysauce 1 tbsp, stock 1 tsp, oil 2 tsp, chilliflakes 0.25 tsp',
     steps: [
       s('boil', 3, 7, 'Boil the eggs', 'eggs', 'Lower the eggs into boiling water. After the timer put them into ice-cold water and peel them.', 'The white is firm and the yolk is like thick honey.', 'For small children, older people or in pregnancy, boil the eggs for 10 minutes.'),
@@ -256,7 +256,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'tacos', cuisine: 'Mexican', name: 'Street tacos', short: 'tacos', line: 'Warm tortillas with spiced beef, fresh salsa and lime.', aliases: ['beef', 'mince', 'Hackfleisch'],
-    image: require('../assets/dishes/tacos.webp'), minutes: 25, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wide pan, a dry flat pan and a bowl.',
+    minutes: 25, when: ['main'], contains: ['Meat', 'Gluten'], tools: 'A wide pan, a dry flat pan and a bowl.',
     ingredients: 'tortilla 3, mincedbeef 130, tomato 1, onion 0.5, lettuce 0.125, coriander 6, lime 0.5, garlic 1 cloves, oil 1 tsp, cumin 0.5 tsp, paprika 1 tsp, chillipowder 0.25 tsp, oregano 0.25 tsp, salt 0.5 tsp',
     steps: [
       s('chop', 0, 0, 'Chop the toppings', 'lettuce', 'Chop the onion and tomato very small. Cut the lettuce into thin strips, and chop the coriander and garlic.', 'The pieces are small enough to stay in a taco.', 'Dry the lettuce well, or the taco gets wet.'),
@@ -269,7 +269,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'greeksalad', cuisine: 'Greek', name: 'Greek salad', short: 'salad', line: 'Juicy tomatoes, cucumber, olives and a big piece of feta.', aliases: ['Salat', 'feta'],
-    image: require('../assets/dishes/greeksalad.webp'), minutes: 15, when: ['main'], contains: ['Milk'], tools: 'A big bowl and a knife.',
+    minutes: 15, when: ['main'], contains: ['Milk'], tools: 'A big bowl and a knife.',
     ingredients: 'tomato 2, cucumber 0.5, onion 0.25, bellpepper 0.5, olives 30, feta 80, oliveoil 1.5 tbsp, vinegar 1 tsp, oregano 0.5 tsp, salt 0.25 tsp',
     steps: [
       s('chop', 0, 0, 'Cut the vegetables', 'cucumber bellpepper', 'Cut the tomatoes into wedges, the cucumber into thick half moons and the pepper into rings. Slice the onion very thin.', 'The pieces are big enough for a fork.', 'Onion too sharp? Put it in cold water for 5 minutes.'),
@@ -280,7 +280,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'schnitzel', cuisine: 'German', name: 'Schnitzel with potatoes', short: 'schnitzel', line: 'Thin, crisp pork with golden potatoes and lemon.', aliases: ['meat', 'Kartoffeln'],
-    image: require('../assets/dishes/schnitzel.webp'), minutes: 45, when: ['main'], contains: ['Meat', 'Pork', 'Eggs', 'Gluten'], tools: 'Two wide pans, a pot, three flat plates and something heavy and flat.',
+    minutes: 45, when: ['main'], contains: ['Meat', 'Pork', 'Eggs', 'Gluten'], tools: 'Two wide pans, a pot, three flat plates and something heavy and flat.',
     ingredients: 'pork 150, potato 2, eggs 0.5, flour 15, breadcrumbs 35, oil 2 tbsp, lemon 0.25, parsley 4, pepper 0.125 tsp, salt 0.75 tsp',
     steps: [
       s('boil', 2, 15, 'Boil the potatoes', 'potato', 'Peel the potatoes, cut them into thick slices and start them in cold water with half of the salt. Drain them and let the steam out.', 'A knife goes in, but the slices don’t fall apart.', 'Wet potatoes don’t get crisp. Let them dry for 5 minutes.'),
@@ -293,7 +293,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'bratwurst', cuisine: 'German', name: 'Bratwurst with mash', short: 'bratwurst', line: 'Browned sausages with warm sauerkraut and soft mash.', aliases: ['Wurst', 'sausage', 'Kartoffelpüree'],
-    image: require('../assets/dishes/bratwurst.webp'), minutes: 40, when: ['main'], contains: ['Meat', 'Pork', 'Milk'], tools: 'A wide pan, two pots and a potato masher.',
+    minutes: 40, when: ['main'], contains: ['Meat', 'Pork', 'Milk'], tools: 'A wide pan, two pots and a potato masher.',
     ingredients: 'sausage 2, potato 2.5, sauerkraut 150, onion 0.5, milk 50, butter 1 tbsp, oil 1 tsp, sugar 0.5 tsp, mustard 2 tsp, pepper 0.125 tsp, salt 0.5 tsp',
     steps: [
       s('boil', 2, 20, 'Boil the potatoes', 'potato salt', 'Peel the potatoes and cut them into equal pieces. Start them in cold water with the salt.', 'They fall off a knife when you lift them.', 'Pieces of different sizes cook unevenly and make lumps.'),
@@ -305,7 +305,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'potatosoup', cuisine: 'German', name: 'Potato soup', short: 'potato soup', line: 'Creamy, mild and filling, with carrots and parsley.', aliases: ['Kartoffelsuppe', 'Suppe'],
-    image: require('../assets/dishes/potatosoup.webp'), minutes: 35, when: ['main'], contains: ['Milk'], tools: 'A big pot and a hand blender or masher.',
+    minutes: 35, when: ['main'], contains: ['Milk'], tools: 'A big pot and a hand blender or masher.',
     ingredients: 'potato 2.5, carrot 1, onion 0.5, garlic 1 cloves, butter 2 tsp, cream 40, stock 1.5 tsp, parsley 4, pepper 0.125 tsp, salt 0.125 tsp',
     steps: [
       s('chop', 0, 0, 'Cut the vegetables', '', 'Peel the potatoes and the carrot and cut them into small cubes. Chop the onion and garlic.', 'The cubes are about as big as a dice.', 'Smaller cubes cook faster, so keep them even.'),
@@ -317,7 +317,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'pancakes', cuisine: 'American', name: 'Pancakes', short: 'pancakes', line: 'Thick and fluffy, with melting butter and honey.', aliases: ['breakfast', 'Pfannkuchen'],
-    image: require('../assets/dishes/pancakes.webp'), minutes: 25, when: ['breakfast'], contains: ['Gluten', 'Milk', 'Eggs'], tools: 'A non-stick pan, two bowls and a whisk.',
+    minutes: 25, when: ['breakfast'], contains: ['Gluten', 'Milk', 'Eggs'], tools: 'A non-stick pan, two bowls and a whisk.',
     ingredients: 'flour 75, milk 100, eggs 0.5, bakingpowder 1 tsp, sugar 2 tsp, butter 1 tbsp, honey 1 tbsp, salt 0.125 tsp',
     steps: [
       s('mix', 0, 0, 'Mix the dry things', 'flour bakingpowder sugar salt', 'Stir the flour, baking powder, sugar and salt together in the bigger bowl.', 'There are no lumps of baking powder.', 'Old baking powder doesn’t rise. It should fizz in hot water.'),
@@ -329,7 +329,7 @@ const DRAFTS: Draft[] = [
   },
   {
     id: 'bananaoats', cuisine: 'American', name: 'Banana oats', short: 'banana oats', line: 'Creamy porridge with cinnamon and sweet banana.', aliases: ['porridge', 'Haferflocken', 'Banane'],
-    image: require('../assets/dishes/bananaoats.webp'), minutes: 10, when: ['breakfast'], contains: ['Gluten', 'Milk'], tools: 'A small pot and a spoon.',
+    minutes: 10, when: ['breakfast'], contains: ['Gluten', 'Milk'], tools: 'A small pot and a spoon.',
     ingredients: 'oats 55, milk 250, banana 1, cinnamon 0.25 tsp, honey 1 tsp, salt 0.0625 tsp',
     steps: [
       s('simmer', 2, 3, 'Warm the milk', 'milk salt', 'Warm the milk with the pinch of salt and stir now and then.', 'Small bubbles show at the edge.', 'Stay with it. Milk boils over in a second.'),
@@ -339,7 +339,7 @@ const DRAFTS: Draft[] = [
   },
 ];
 
-// The new plate photos: same plate, angle and light for every dish. They replace the older photo and need no credit.
+// Only our own plate photos are shown (same plate, angle and light). Dishes without one show their ingredients on a plate.
 const PLATES: Record<string, number> = {
   biryani: require('../assets/plates/biryani.jpg'),
   karahi: require('../assets/plates/karahi.jpg'),
@@ -349,6 +349,9 @@ const PLATES: Record<string, number> = {
   schnitzel: require('../assets/plates/schnitzel.jpg'),
 };
 
+/** The colour of each photo, for the light behind the table. */
+export const DISH_COLOURS: Record<string, string> = { karahi: '#F2A65A', daalchawal: '#F5C04A', shakshuka: '#F08A5D', schnitzel: '#F4B860', biryani: '#EDB45E', omelette: '#F3BC5B' };
+
 export const DISHES: Dish[] = [...DRAFTS, ...EAST, ...WEST, ...MORE].map((d) => {
   const ingredients = need(d.ingredients);
   // A food with no step of its own is used in the first step, where everything is prepared.
@@ -356,5 +359,5 @@ export const DISHES: Dish[] = [...DRAFTS, ...EAST, ...WEST, ...MORE].map((d) => 
   const loose = ingredients.map((i) => i.food.id).filter((id) => !used.has(id));
   const steps = loose.length ? d.steps.map((x, i) => (i ? x : { ...x, uses: [...x.uses, ...loose] })) : d.steps;
   const plate = PLATES[d.id];
-  return { ...d, image: plate ?? d.image, credit: plate ? undefined : CREDITS[d.id], ingredients, steps, ...nutritionOf(ingredients) };
+  return { ...d, image: plate, credit: undefined, ingredients, steps, ...nutritionOf(ingredients) };
 });
